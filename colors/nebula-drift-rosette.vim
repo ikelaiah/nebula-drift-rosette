@@ -132,14 +132,14 @@ hi Float            guifg=#D4A020  ctermfg=178
 
 " Identifiers — the cool blue gas, calm and expansive
 hi Identifier       guifg=#8AB4E8  ctermfg=117
-hi Function         guifg=#8AB4E8  ctermfg=117  gui=bold cterm=bold
+hi Function         guifg=#A06DC8  ctermfg=134  gui=bold cterm=bold
 
 " Statements — stellar red, the hot heart of the nebula
 hi Statement        guifg=#C43030  ctermfg=160  gui=bold cterm=bold
 hi Conditional      guifg=#C43030  ctermfg=160
 hi Repeat           guifg=#C43030  ctermfg=160
 hi Label            guifg=#C86020  ctermfg=166
-hi Operator         guifg=#D4C8E8  ctermfg=189
+hi Operator         guifg=#C86020  ctermfg=166
 hi Keyword          guifg=#C43030  ctermfg=160  gui=bold cterm=bold
 hi Exception        guifg=#C43030  ctermfg=160  gui=bold cterm=bold
 
@@ -160,15 +160,194 @@ hi Typedef          guifg=#4A9090  ctermfg=72
 hi Special          guifg=#4A9090  ctermfg=72
 hi SpecialChar      guifg=#C86020  ctermfg=166
 hi Tag              guifg=#D4A020  ctermfg=178
-hi Delimiter        guifg=#D4C8E8  ctermfg=189
+hi Delimiter        guifg=#7B4F9E  ctermfg=97
 hi SpecialComment   guifg=#5B4870  ctermfg=240  gui=italic
 hi Debug            guifg=#C43030  ctermfg=160
+
+" Symbols — iris blue, cool and clear
+hi Symbol            guifg=#5B8FD4  ctermfg=111
 
 " Underlined & Errors
 hi Underlined       guifg=#8AB4E8  gui=underline  cterm=underline
 hi Ignore           guifg=#2E2440  ctermfg=236
 hi Error            guifg=#F4F0E8  guibg=#8B2020  ctermfg=231  ctermbg=88
 hi Todo             guifg=#0D0918  guibg=#D4A020  ctermfg=232  ctermbg=178  gui=bold cterm=bold
+
+" Tree-sitter capture links (Neovim)
+if has("nvim")
+  hi! link @variable Identifier
+  hi! link @variable.builtin Identifier
+  hi! link @variable.parameter Identifier
+  hi! link @variable.member Identifier
+  hi! link @parameter Identifier
+  hi! link @field Identifier
+  hi! link @property Identifier
+
+  hi! link @constant Constant
+  hi! link @constant.builtin Constant
+
+  hi! link @type Type
+  hi! link @type.builtin Type
+  hi! link @type.definition Type
+
+  hi! link @symbol Symbol
+
+  hi! link @function Function
+  hi! link @function.builtin Function
+  hi! link @function.call Function
+  hi! link @function.method Function
+  hi! link @function.method.call Function
+  hi! link @method Function
+  hi! link @method.call Function
+  hi! link @constructor Function
+
+  hi! link @operator Operator
+  hi! link @keyword.operator Operator
+  hi! link @punctuation.delimiter Delimiter
+  hi! link @punctuation.bracket Delimiter
+  hi! link @punctuation.special Delimiter
+
+  " LSP semantic token fallback links
+  hi! link @lsp.type.variable Identifier
+  hi! link @lsp.type.parameter Identifier
+  hi! link @lsp.type.property Identifier
+  hi! link @lsp.type.field Identifier
+  hi! link @lsp.type.function Function
+  hi! link @lsp.type.method Function
+  hi! link @lsp.type.operator Operator
+  hi! link @lsp.type.type Type
+  hi! link @lsp.type.class Type
+  hi! link @lsp.type.struct Type
+  hi! link @lsp.type.interface Type
+  hi! link @lsp.type.enum Type
+
+  " Language-specific semantic token groups used by some servers.
+  hi! link @lsp.type.variable.cpp Identifier
+  hi! link @lsp.type.function.cpp Function
+  hi! link @lsp.type.method.cpp Function
+  hi! link @lsp.type.operator.cpp Operator
+  hi! link @lsp.type.variable.go Identifier
+  hi! link @lsp.type.function.go Function
+  hi! link @lsp.type.method.go Function
+  hi! link @lsp.type.operator.go Operator
+  hi! link @lsp.type.variable.java Identifier
+  hi! link @lsp.type.function.java Function
+  hi! link @lsp.type.method.java Function
+  hi! link @lsp.type.operator.java Operator
+  hi! link @lsp.type.variable.python Identifier
+  hi! link @lsp.type.function.python Function
+  hi! link @lsp.type.method.python Function
+  hi! link @lsp.type.operator.python Operator
+  hi! link @lsp.type.variable.javascript Identifier
+  hi! link @lsp.type.function.javascript Function
+  hi! link @lsp.type.method.javascript Function
+  hi! link @lsp.type.operator.javascript Operator
+  hi! link @lsp.type.variable.typescript Identifier
+  hi! link @lsp.type.function.typescript Function
+  hi! link @lsp.type.method.typescript Function
+  hi! link @lsp.type.operator.typescript Operator
+endif
+
+" Vim syntax fallback links for function/operator groups that vary by plugin.
+" (No-op if a group is not present in the active syntax.)
+hi! link pythonFunction Function
+hi! link pythonFuncName Function
+hi! link pythonLambda Function
+hi! link pythonBuiltinFunction Function
+hi! link javaScriptFuncName Function
+hi! link javaScriptFuncCall Function
+hi! link javaScriptFunction Function
+hi! link jsFuncName Function
+hi! link jsFuncCall Function
+hi! link cFunction Function
+hi! link cUserFunction Function
+hi! link cCppOut Function
+hi! link cppFunction Function
+hi! link cppSTLfunction Function
+hi! link cppUserFunction Function
+hi! link cppMethod Function
+hi! link cppMethodCall Function
+hi! link cppMemberFunction Function
+hi! link cppGlobalFunction Function
+hi! link javaFuncDef Function
+hi! link javaFuncCall Function
+hi! link javaMethodDecl Function
+hi! link javaMethodCall Function
+hi! link javaMethod Function
+hi! link goFunctionCall Function
+hi! link goMethodCall Function
+hi! link goFuncCall Function
+hi! link cOperator Operator
+hi! link cppOperator Operator
+hi! link javaScriptOperator Operator
+hi! link jsOperator Operator
+hi! link typescriptOperator Operator
+hi! link goOperator Operator
+hi! link javaOperator Operator
+hi! link javaParen Delimiter
+hi! link javaParen1 Delimiter
+hi! link javaParen2 Delimiter
+hi! link javaParen3 Delimiter
+hi! link javaParen4 Delimiter
+hi! link javaBraces Delimiter
+hi! link javaBrackets Delimiter
+hi! link javaDot Delimiter
+hi! link javaMethodRef Operator
+hi! link javaLambdaDef Operator
+hi! link javaLambdaFunc Function
+hi! link javaIdentifier Identifier
+hi! link javaField Identifier
+hi! link javaMember Identifier
+hi! link javaVariable Identifier
+hi! link javaLocalVar Identifier
+
+" Semantic-token fallback groups used by Vim LSP/Coc ecosystems.
+" These are safe no-ops when the plugin/group is absent.
+hi! link CocSemVariable Identifier
+hi! link CocSemParameter Identifier
+hi! link CocSemProperty Identifier
+hi! link CocSemField Identifier
+hi! link CocSemFunction Function
+hi! link CocSemMethod Function
+hi! link CocSemOperator Operator
+hi! link CocSemClass Type
+hi! link CocSemStruct Type
+hi! link CocSemInterface Type
+hi! link CocSemEnum Type
+hi! link CocSemEnumMember Constant
+hi! link CocSemType Type
+hi! link CocSemTypeParameter Type
+hi! link CocSemNamespace Include
+
+hi! link LspSemanticVariable Identifier
+hi! link LspSemanticParameter Identifier
+hi! link LspSemanticProperty Identifier
+hi! link LspSemanticField Identifier
+hi! link LspSemanticFunction Function
+hi! link LspSemanticMethod Function
+hi! link LspSemanticOperator Operator
+hi! link LspSemanticClass Type
+hi! link LspSemanticStruct Type
+hi! link LspSemanticInterface Type
+hi! link LspSemanticEnum Type
+hi! link LspSemanticEnumMember Constant
+hi! link LspSemanticType Type
+hi! link LspSemanticTypeParameter Type
+hi! link LspSemanticNamespace Include
+
+hi! link LspCxxHlSymVariable Identifier
+hi! link LspCxxHlSymParameter Identifier
+hi! link LspCxxHlSymField Identifier
+hi! link LspCxxHlSymMember Identifier
+hi! link LspCxxHlSymFunction Function
+hi! link LspCxxHlSymMethod Function
+hi! link LspCxxHlSymStaticMethod Function
+hi! link LspCxxHlSymClass Type
+hi! link LspCxxHlSymStruct Type
+hi! link LspCxxHlSymTypeAlias Type
+hi! link LspCxxHlSymEnum Type
+hi! link LspCxxHlSymEnumMember Constant
+hi! link LspCxxHlSymNamespace Include
 
 " ============================================================
 " LANGUAGE-SPECIFIC EXTRAS
@@ -184,13 +363,15 @@ hi sqlOperator          guifg=#D4C8E8  ctermfg=189
 hi sqlSpecial           guifg=#A06DC8  ctermfg=134
 hi sqlNumber            guifg=#D4A020  ctermfg=178
 hi sqlComment           guifg=#4A3A6A  ctermfg=239  gui=italic
+hi sqlFunction          guifg=#A06DC8  ctermfg=134  gui=bold
+hi sqlIdentifier        guifg=#8AB4E8  ctermfg=117
 
 " ------------------------------------------------------------
 " Python
 " ------------------------------------------------------------
 hi pythonBuiltin        guifg=#4A9090  ctermfg=72
 hi pythonBuiltinObj     guifg=#4A9090  ctermfg=72
-hi pythonBuiltinFunc    guifg=#4A9090  ctermfg=72
+hi pythonBuiltinFunc    guifg=#A06DC8  ctermfg=134  gui=bold
 hi pythonDecorator      guifg=#A06DC8  ctermfg=134  gui=bold
 hi pythonDecoratorName  guifg=#A06DC8  ctermfg=134
 hi pythonDot            guifg=#D4C8E8  ctermfg=189
@@ -217,9 +398,9 @@ hi javaScriptNull       guifg=#A06DC8  ctermfg=134
 hi javaScriptBoolean    guifg=#A06DC8  ctermfg=134
 hi javaScriptRegexpString guifg=#4A9090 ctermfg=72
 hi jsFunction           guifg=#C43030  ctermfg=160  gui=bold
-hi jsFuncName           guifg=#8AB4E8  ctermfg=117  gui=bold
+hi jsFuncName           guifg=#A06DC8  ctermfg=134  gui=bold
 hi jsArrowFunction      guifg=#C43030  ctermfg=160
-hi jsFuncCall           guifg=#8AB4E8  ctermfg=117
+hi jsFuncCall           guifg=#A06DC8  ctermfg=134
 hi jsThis               guifg=#5B8FD4  ctermfg=111  gui=italic
 hi jsSuper              guifg=#5B8FD4  ctermfg=111
 hi jsReturn             guifg=#C43030  ctermfg=160  gui=bold
@@ -272,8 +453,8 @@ hi phpBacktick              guifg=#4A9090  ctermfg=72
 hi phpHereDoc               guifg=#E8D080  ctermfg=222
 hi phpNowDoc                guifg=#E8D080  ctermfg=222
 " Functions, classes, types
-hi phpFunctions             guifg=#8AB4E8  ctermfg=117
-hi phpMethods               guifg=#8AB4E8  ctermfg=117  gui=bold
+hi phpFunctions             guifg=#A06DC8  ctermfg=134  gui=bold
+hi phpMethods               guifg=#A06DC8  ctermfg=134  gui=bold
 hi phpClasses               guifg=#4A9090  ctermfg=72   gui=bold
 hi phpKeyword               guifg=#C43030  ctermfg=160  gui=bold
 hi phpType                  guifg=#4A9090  ctermfg=72
@@ -299,7 +480,7 @@ hi cType                guifg=#4A9090  ctermfg=72   gui=bold
 hi cStorageClass        guifg=#4A9090  ctermfg=72   gui=bold  " const, static, extern, register
 hi cConditional         guifg=#C43030  ctermfg=160
 hi cRepeat              guifg=#C43030  ctermfg=160
-hi cOperator            guifg=#D4C8E8  ctermfg=189
+hi cOperator            guifg=#C86020  ctermfg=166
 hi cStructure           guifg=#4A9090  ctermfg=72   gui=bold  " struct, union, enum
 hi cLabel               guifg=#C86020  ctermfg=166             " case, default labels
 " C++ — types teal, modifiers violet, keywords red
@@ -310,7 +491,7 @@ hi cppAccess            guifg=#C43030  ctermfg=160  gui=bold  " public, private,
 hi cppStatement         guifg=#C43030  ctermfg=160  gui=bold  " return, new, delete, throw
 hi cppStructure         guifg=#4A9090  ctermfg=72   gui=bold  " class, struct, namespace, template
 hi cppExceptions        guifg=#C43030  ctermfg=160            " try, catch, throw
-hi cppOperator          guifg=#D4C8E8  ctermfg=189
+hi cppOperator          guifg=#C86020  ctermfg=166
 hi cppCast              guifg=#A06DC8  ctermfg=134            " static_cast, dynamic_cast etc
 hi cppBoolean           guifg=#A06DC8  ctermfg=134            " true, false
 hi cppRawStringDelimiter guifg=#D4A020 ctermfg=178
@@ -356,9 +537,10 @@ hi rustMacroVariable    guifg=#C86020  ctermfg=166
 hi rustLifetime         guifg=#C86020  ctermfg=166  gui=italic
 hi rustLabel            guifg=#C86020  ctermfg=166
 hi rustSelf             guifg=#5B8FD4  ctermfg=111  gui=italic
-hi rustSigil            guifg=#D4C8E8  ctermfg=189
-hi rustOperator         guifg=#D4C8E8  ctermfg=189
-hi rustArrowCharacter   guifg=#D4C8E8  ctermfg=189
+hi rustFuncName         guifg=#A06DC8  ctermfg=134  gui=bold
+hi rustSigil            guifg=#5B8FD4  ctermfg=111
+hi rustOperator         guifg=#C86020  ctermfg=166
+hi rustArrowCharacter   guifg=#C86020  ctermfg=166
 hi rustFatArrowCharacter guifg=#C43030 ctermfg=160
 hi rustString           guifg=#E8D080  ctermfg=222
 hi rustStringDelimiter  guifg=#D4A020  ctermfg=178
@@ -377,17 +559,17 @@ hi goDeclaration        guifg=#C43030  ctermfg=160  gui=bold
 hi goStatement          guifg=#C43030  ctermfg=160
 hi goDeclType           guifg=#4A9090  ctermfg=72   gui=bold
 hi goType               guifg=#4A9090  ctermfg=72
-hi goBuiltins           guifg=#4A9090  ctermfg=72
-hi goBuiltinVariable    guifg=#4A9090  ctermfg=72
+hi goBuiltins           guifg=#A06DC8  ctermfg=134  gui=bold
+hi goBuiltinVariable    guifg=#8AB4E8  ctermfg=117
 hi goBoolean            guifg=#A06DC8  ctermfg=134
 hi goConst              guifg=#D4A020  ctermfg=178
 hi goVar                guifg=#8AB4E8  ctermfg=117
 hi goField              guifg=#8AB4E8  ctermfg=117
-hi goFunction           guifg=#8AB4E8  ctermfg=117  gui=bold
-hi goMethod             guifg=#8AB4E8  ctermfg=117  gui=bold
+hi goFunction           guifg=#A06DC8  ctermfg=134  gui=bold
+hi goMethod             guifg=#A06DC8  ctermfg=134  gui=bold
 hi goPackage            guifg=#A06DC8  ctermfg=134
 hi goImport             guifg=#A06DC8  ctermfg=134
-hi goOperator           guifg=#D4C8E8  ctermfg=189
+hi goOperator           guifg=#C86020  ctermfg=166
 hi goSignedInts         guifg=#4A9090  ctermfg=72
 hi goUnsignedInts       guifg=#4A9090  ctermfg=72
 hi goFloats             guifg=#4A9090  ctermfg=72
@@ -408,6 +590,10 @@ hi pascalType           guifg=#4A9090  ctermfg=72   gui=bold
 hi pascalBoolean        guifg=#A06DC8  ctermfg=134
 hi pascalOperator       guifg=#D4C8E8  ctermfg=189
 hi pascalLabel          guifg=#C86020  ctermfg=166
+hi pascalFunction       guifg=#A06DC8  ctermfg=134  gui=bold
+hi pascalProcedure      guifg=#A06DC8  ctermfg=134  gui=bold
+hi pascalIdentifier     guifg=#8AB4E8  ctermfg=117
+hi pascalSymbol         guifg=#5B8FD4  ctermfg=111
 hi pascalPreProc        guifg=#A06DC8  ctermfg=134
 hi pascalTodo           guifg=#0D0918  guibg=#D4A020  ctermfg=232  ctermbg=178  gui=bold
 
@@ -482,7 +668,7 @@ hi shDeref              guifg=#C86020  ctermfg=166
 hi shVariable           guifg=#8AB4E8  ctermfg=117
 hi shVarAssign          guifg=#8AB4E8  ctermfg=117
 hi shSpecialVar         guifg=#C86020  ctermfg=166  gui=bold
-hi shOperator           guifg=#D4C8E8  ctermfg=189
+hi shOperator           guifg=#C86020  ctermfg=166
 hi shOption             guifg=#D4C8E8  ctermfg=189
 hi shPipe               guifg=#C43030  ctermfg=160
 hi shCtrlSeq            guifg=#C86020  ctermfg=166
@@ -490,7 +676,7 @@ hi shRange              guifg=#D4A020  ctermfg=178
 hi shTestOpr            guifg=#D4C8E8  ctermfg=189
 hi shCmdSubRegion       guifg=#4A9090  ctermfg=72
 hi shFunctionKey        guifg=#C43030  ctermfg=160  gui=bold
-hi shFunction           guifg=#8AB4E8  ctermfg=117  gui=bold
+hi shFunction           guifg=#A06DC8  ctermfg=134  gui=bold
 hi shHereDoc            guifg=#E8D080  ctermfg=222
 hi shQuote              guifg=#E8D080  ctermfg=222
 hi shDoubleQuote        guifg=#E8D080  ctermfg=222
@@ -501,7 +687,7 @@ hi shComment            guifg=#4A3A6A  ctermfg=239  gui=italic
 " PowerShell
 " ------------------------------------------------------------
 hi ps1Keyword           guifg=#C43030  ctermfg=160  gui=bold
-hi ps1Function          guifg=#8AB4E8  ctermfg=117  gui=bold
+hi ps1Function          guifg=#A06DC8  ctermfg=134  gui=bold
 hi ps1Variable          guifg=#C86020  ctermfg=166
 hi ps1Boolean           guifg=#A06DC8  ctermfg=134
 hi ps1Number            guifg=#D4A020  ctermfg=178
@@ -510,9 +696,9 @@ hi ps1Type              guifg=#4A9090  ctermfg=72   gui=bold
 hi ps1CmdletBinding     guifg=#A06DC8  ctermfg=134
 hi ps1Comment           guifg=#4A3A6A  ctermfg=239  gui=italic
 hi ps1CommentDoc        guifg=#6A5A8A  ctermfg=240  gui=italic
-hi ps1Operator          guifg=#D4C8E8  ctermfg=189
+hi ps1Operator          guifg=#C86020  ctermfg=166
 hi ps1BuiltIn           guifg=#4A9090  ctermfg=72
-hi ps1Cmdlet            guifg=#8AB4E8  ctermfg=117
+hi ps1Cmdlet            guifg=#A06DC8  ctermfg=134
 hi ps1Constant          guifg=#D4A020  ctermfg=178
 hi ps1Escape            guifg=#C86020  ctermfg=166
 
@@ -520,10 +706,10 @@ hi ps1Escape            guifg=#C86020  ctermfg=166
 " LISP (Common Lisp, Emacs Lisp)
 " ------------------------------------------------------------
 hi lispKey              guifg=#C43030  ctermfg=160  gui=bold
-hi lispFunc             guifg=#8AB4E8  ctermfg=117  gui=bold
-hi lispVar              guifg=#C86020  ctermfg=166
+hi lispFunc             guifg=#A06DC8  ctermfg=134  gui=bold
+hi lispVar              guifg=#8AB4E8  ctermfg=117
 hi lispDecl             guifg=#C43030  ctermfg=160  gui=bold
-hi lispSymbol           guifg=#D4C8E8  ctermfg=189
+hi lispSymbol           guifg=#5B8FD4  ctermfg=111
 hi lispAtom             guifg=#D4A020  ctermfg=178
 hi lispString           guifg=#E8D080  ctermfg=222
 hi lispNumber           guifg=#D4A020  ctermfg=178
@@ -539,18 +725,18 @@ hi lispCommentString    guifg=#6A5A8A  ctermfg=240  gui=italic
 " ------------------------------------------------------------
 hi schemeKeyword        guifg=#C43030  ctermfg=160  gui=bold
 hi schemeSyntax         guifg=#A06DC8  ctermfg=134  gui=bold
-hi schemeFunc           guifg=#8AB4E8  ctermfg=117  gui=bold
+hi schemeFunc           guifg=#A06DC8  ctermfg=134  gui=bold
 hi schemeBoolean        guifg=#A06DC8  ctermfg=134
 hi schemeNumber         guifg=#D4A020  ctermfg=178
 hi schemeString         guifg=#E8D080  ctermfg=222
 hi schemeCharacter      guifg=#C86020  ctermfg=166
-hi schemeSymbol         guifg=#D4C8E8  ctermfg=189
+hi schemeSymbol         guifg=#5B8FD4  ctermfg=111
 hi schemeVector         guifg=#4A9090  ctermfg=72
 hi schemeParen          guifg=#C86020  ctermfg=166
 hi schemeComment        guifg=#4A3A6A  ctermfg=239  gui=italic
 hi racketKeyword        guifg=#C43030  ctermfg=160  gui=bold
 hi racketSyntax         guifg=#A06DC8  ctermfg=134
-hi racketFunc           guifg=#8AB4E8  ctermfg=117  gui=bold
+hi racketFunc           guifg=#A06DC8  ctermfg=134  gui=bold
 
 " ------------------------------------------------------------
 " Vim script
@@ -560,8 +746,8 @@ hi vimVar               guifg=#8AB4E8  ctermfg=117
 hi vimString            guifg=#E8D080  ctermfg=222
 hi vimOption            guifg=#5B8FD4  ctermfg=111
 hi vimAutoCmd           guifg=#A06DC8  ctermfg=134
-hi vimFunction          guifg=#8AB4E8  ctermfg=117  gui=bold
-hi vimUserFunc          guifg=#8AB4E8  ctermfg=117
+hi vimFunction          guifg=#A06DC8  ctermfg=134  gui=bold
+hi vimUserFunc          guifg=#A06DC8  ctermfg=134
 hi vimHighlight         guifg=#4A9090  ctermfg=72
 hi vimGroup             guifg=#5B8FD4  ctermfg=111
 hi vimHiGroup           guifg=#5B8FD4  ctermfg=111
@@ -631,7 +817,7 @@ hi cssImportant         guifg=#C43030  ctermfg=160  gui=bold
 hi cssBraces            guifg=#D4C8E8  ctermfg=189
 hi cssBracket           guifg=#D4C8E8  ctermfg=189
 hi cssUnitDecorators    guifg=#C86020  ctermfg=166
-hi cssFunctionName      guifg=#8AB4E8  ctermfg=117
+hi cssFunctionName      guifg=#A06DC8  ctermfg=134
 hi cssFunctionComma     guifg=#D4C8E8  ctermfg=189
 hi cssComment           guifg=#4A3A6A  ctermfg=239  gui=italic
 hi cssVendor            guifg=#7B4F9E  ctermfg=97
