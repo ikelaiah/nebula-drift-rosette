@@ -5,19 +5,7 @@ permissions:
 
 jobs:
   smoke:
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - name: Test Vim
-        run: vim -Nu NONE -i NONE -n -es -S tests/smoke.vim
-      - name: Test Neovim 0.11.5
-        run: |
-          curl -fsSL --retry 3 https://github.com/neovim/neovim/releases/download/v0.11.5/nvim-linux-x86_64.tar.gz -o "$RUNNER_TEMP/nvim.tar.gz"
-          echo "b2f91117be5b5ea39edd7297156dc2a4a8df4add6c95a90809a8df19e7ab6f52  $RUNNER_TEMP/nvim.tar.gz" | sha256sum -c -
-          tar -xzf "$RUNNER_TEMP/nvim.tar.gz" -C "$RUNNER_TEMP"
-          "$RUNNER_TEMP/nvim-linux-x86_64/bin/nvim" --headless -u NONE -i NONE -n -S tests/smoke.vim
+    uses: ./.github/workflows/editors.yml
 
   package:
     needs: smoke
@@ -80,3 +68,9 @@ jobs:
             --title "Nebula Drift: Rosette $VERSION" \
             --notes 'Install the plugin ZIP or copy `nebula_drift_rosette.vim` into your `colors/` directory. Activate with `:colorscheme nebula_drift_rosette`.' \
             "nebula-drift-rosette-$VERSION.zip" nebula_drift_rosette.vim SHA256SUMS
+
+  verify-release:
+    needs: publish
+    uses: ./.github/workflows/editors.yml
+    with:
+      release: ${{ github.ref_name }}

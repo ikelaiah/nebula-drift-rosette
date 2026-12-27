@@ -154,6 +154,15 @@ The release includes generated notes, the ZIP, the standalone Vim file and
 `sha256sum --check SHA256SUMS` to verify them. Publishing uses the built-in
 GitHub Actions token. No personal access token is needed.
 
+After publication, the workflow downloads the three public assets for that tag,
+checks both SHA-256 entries, compares the standalone file and ZIP contents with
+the tagged source, and reruns the Vim and Neovim tests on the downloaded plugin.
+A failed check marks the run as failed and leaves the release published.
+
+To recheck an existing release without publishing, open **Actions → Verify
+Rosette in Vim and Neovim → Run workflow**, select `main`, and enter the
+published tag (for example, `v1.0.1`).
+
 ---
 
 ## Inspiration

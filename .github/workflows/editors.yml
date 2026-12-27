@@ -1,0 +1,71 @@
+name: Verify Rosette in Vim and Neovim
+on:
+  workflow_call:
+    inputs:
+      release:
+        description: Published tag to verify (omit for source tests)
+        type: string
+        required: false
+  workflow_dispatch:
+    inputs:
+      release:
+        description: Published version tag, for example v1.0.1
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  editors:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Automated runs use the original commit even if a tag moves.
+          ref: ${{ github.event_name == 'workflow_dispatch' && format('refs/tags/{0}', inputs.release) || github.sha }}
+          persist-credentials: false
+
+      - name: Download and verify published assets
+        if: inputs.release != ''
+        env:
+          VERSION: ${{ inputs.release }}
+        shell: bash
+        run: |
+          [[ $VERSION =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          archive="nebula-drift-rosette-$VERSION.zip"
+          theme=nebula_drift_rosette.vim
+          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/$VERSION"
+          downloads=$(mktemp -d)
+          for file in "$archive" "$theme" SHA256SUMS; do
+            curl -fsSL --retry 5 --retry-all-errors --max-time 60 "$url/$file" -o "$downloads/$file"
+          done
+
+          # Require both entries, even if the downloaded manifest is incomplete.
+          (
+            cd "$downloads"
+            sha256sum "$theme" "$archive" | diff -u SHA256SUMS -
+          )
+          cmp "colors/$theme" "$downloads/$theme"
+
+          # Only install files from the ZIP. Keep the tests and samples from the tag.
+          mkdir -p installed/colors
+          git ls-files colors LICENSE | sort > "$downloads/expected"
+          unzip -Z1 "$downloads/$archive" | grep -v '/$' | sort | diff -u "$downloads/expected" -
+          while IFS= read -r path; do
+            unzip -p "$downloads/$archive" "$path" > "installed/$path"
+            cmp "$path" "installed/$path"
+          done < "$downloads/expected"
+          cp -r README.md samples tests installed/
+
+      - name: Test Vim
+        working-directory: ${{ inputs.release != '' && 'installed' || '.' }}
+        run: vim -Nu NONE -i NONE -n -es -S tests/smoke.vim
+      - name: Test Neovim 0.11.5
+        working-directory: ${{ inputs.release != '' && 'installed' || '.' }}
+        run: |
+          curl -fsSL --retry 3 https://github.com/neovim/neovim/releases/download/v0.11.5/nvim-linux-x86_64.tar.gz -o "$RUNNER_TEMP/nvim.tar.gz"
+          echo "b2f91117be5b5ea39edd7297156dc2a4a8df4add6c95a90809a8df19e7ab6f52  $RUNNER_TEMP/nvim.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/nvim.tar.gz" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/nvim-linux-x86_64/bin/nvim" --headless -u NONE -i NONE -n -S tests/smoke.vim
