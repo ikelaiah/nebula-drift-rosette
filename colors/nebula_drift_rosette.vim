@@ -22,7 +22,12 @@
 "            LISP, Scheme, Racket
 " ============================================================
 
-set background=dark
+" Honour an explicit background. Classic Vim can start in light mode even
+" in a dark terminal. Keep the original dark default for that unset case.
+if !has('nvim') && !exists('g:colors_name') && &background ==# 'light'
+      \ && exists('*execute') && execute('verbose set background?') !~# "\\n\\s*\\S.*\\n\\s*\\S"
+  set background=dark
+endif
 hi clear
 if exists("syntax_on")
   syntax reset
@@ -61,7 +66,37 @@ let s:dark = {
       \ 'diff': ['#3B5EA6', 25],
       \ }
 
-let s:palette = s:dark
+let s:light = {
+      \ 'void': ['#FAF7F5', 255],
+      \ 'text': ['#352C40', 235],
+      \ 'muted': ['#594965', 60],
+      \ 'shade': ['#F6F1EF', 255],
+      \ 'dust': ['#6D5E79', 60],
+      \ 'comment': ['#756580', 60],
+      \ 'doc': ['#694D77', 60],
+      \ 'line': ['#F0EAF3', 254],
+      \ 'panel': ['#EDE5F2', 254],
+      \ 'quiet': ['#F4EFF4', 255],
+      \ 'edge': ['#B3A5BC', 146],
+      \ 'purple': ['#D6C1E7', 183],
+      \ 'violet': ['#7742A0', 90],
+      \ 'red': ['#A52535', 124],
+      \ 'orange': ['#A34716', 130],
+      \ 'gold': ['#875100', 94],
+      \ 'yellow': ['#795900', 58],
+      \ 'blue': ['#285A91', 24],
+      \ 'iris': ['#4356A0', 25],
+      \ 'teal': ['#246B69', 23],
+      \ 'bright': ['#271930', 234],
+      \ 'selected': ['#E5D9EF', 189],
+      \ 'error': ['#F0B5B8', 217],
+      \ 'added': ['#E4F3E8', 194],
+      \ 'changed': ['#E4EFF7', 195],
+      \ 'removed': ['#FCE5E5', 224],
+      \ 'diff': ['#C4DDF1', 153],
+      \ }
+
+let s:palette = &background ==# 'light' ? s:light : s:dark
 
 " Optional arguments are GUI style, terminal style and undercurl colour.
 function! s:paint(group, fg, bg, ...) abort

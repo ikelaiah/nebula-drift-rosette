@@ -15,25 +15,28 @@ def contrast(fg, bg):
     return (hi + .05) / (lo + .05)
 
 
-groups = json.loads(Path(sys.argv[1]).read_text())
-background = groups["Normal"][1]
-errors = []
-for group, (fg, bg) in groups.items():
-    if not fg.startswith("#") or group == "VertSplit":
-        continue  # Background-only groups and decorative separators.
-    ratio = contrast(fg, bg if bg.startswith("#") else background)
-    if ratio < 4.5:
-        errors.append(f"{group}: {ratio:.2f}:1")
-for base, names in {
-    "Identifier": "phpVariable goVar shVariable ps1Variable scssVariable rustMacroVariable",
-    "Operator": "sqlOperator cppOperator pythonOperator javaOperator phpOperator",
-    "Function": "sqlFunction jsFuncCall goFunction vimFunction schemeFunc",
-    "Type": "sqlType javaType rustType goType cType cppType",
-    "Symbol": "lispSymbol schemeSymbol pascalSymbol",
-}.items():
-    for name in names.split():
-        if groups[base][0] != groups[name][0]:
-            errors.append(f"{name} should match {base}")
-if errors:
-    sys.exit("\n".join(errors))
-print(f"Checked {len(groups)} highlight groups")
+reports = json.loads(Path(sys.argv[1]).read_text())
+assert set(reports) == {"dark", "light"}
+for mode, groups in reports.items():
+    print(mode)
+    background = groups["Normal"][1]
+    errors = []
+    for group, (fg, bg) in groups.items():
+        if not fg.startswith("#") or group == "VertSplit":
+            continue  # Background-only groups and decorative separators.
+        ratio = contrast(fg, bg if bg.startswith("#") else background)
+        if ratio < 4.5:
+            errors.append(f"{group}: {ratio:.2f}:1")
+    for base, names in {
+        "Identifier": "phpVariable goVar shVariable ps1Variable scssVariable rustMacroVariable",
+        "Operator": "sqlOperator cppOperator pythonOperator javaOperator phpOperator",
+        "Function": "sqlFunction jsFuncCall goFunction vimFunction schemeFunc",
+        "Type": "sqlType javaType rustType goType cType cppType",
+        "Symbol": "lispSymbol schemeSymbol pascalSymbol",
+    }.items():
+        for name in names.split():
+            if groups[base][0] != groups[name][0]:
+                errors.append(f"{name} should match {base}")
+    if errors:
+        sys.exit("\n".join(errors))
+    print(f"Checked {len(groups)} highlight groups")

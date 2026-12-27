@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.1.0
+
+- Added Rosette Light and live switching with Vim's background option.
+- Kept both palettes and the shared highlight engine in one standalone file.
+- Extended editor, sample and contrast checks to both variants.
+
 ## v1.0.3
 
 - Centralised the dark palette and xterm colours in the standalone theme.

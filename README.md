@@ -21,7 +21,7 @@ Python and SQL in Vim 9.1 with true colour enabled.
 
 ---
 
-## Palette
+## Dark palette
 
 | Name           | Hex       | Used For                          |
 |----------------|-----------|-----------------------------------|
@@ -40,6 +40,17 @@ Python and SQL in Vim 9.1 with true colour enabled.
 
 ---
 
+## Light palette
+
+| Role | Colour | Role | Colour |
+|---|---|---|---|
+| Background | `#FAF7F5` | Foreground | `#352C40` |
+| Comment | `#756580` | Keyword | `#A52535` |
+| Function | `#7742A0` | Identifier | `#285A91` |
+| Type | `#246B69` | String | `#795900` |
+| Number | `#875100` | Operator | `#A34716` |
+| Selection | `#E5D9EF` | Cursor line | `#F0EAF3` |
+
 ## Requirements
 
 - Vim or Neovim with syntax highlighting enabled
@@ -47,7 +58,8 @@ Python and SQL in Vim 9.1 with true colour enabled.
 
 ## Installation
 
-Choose one installation method. The scheme sets a dark background automatically.
+Choose one installation method. Use `set background=dark` or `set background=light`
+before loading the theme to select a variant explicitly.
 
 ### [vim-plug](https://github.com/junegunn/vim-plug)
 
@@ -95,6 +107,7 @@ In `.vimrc` or `init.vim`:
 
 ```vim
 " Optional in a true-colour terminal: set termguicolors
+set background=dark
 colorscheme nebula_drift_rosette
 ```
 
@@ -102,6 +115,21 @@ In `init.lua`, use `vim.cmd('colorscheme nebula_drift_rosette')`.
 Plugin installs also accept the original `nebula-drift-rosette` name.
 
 ---
+
+## Switching variants
+
+Use `:set background=light` or `:set background=dark` to change the active
+theme without restarting. Both variants use the same file.
+
+```vim
+set background=light
+colorscheme nebula_drift_rosette
+```
+
+```lua
+vim.opt.background = "light"
+vim.cmd.colorscheme("nebula_drift_rosette")
+```
 
 ## Features
 
@@ -138,7 +166,7 @@ vim -Nu NONE -i NONE -n -es -S tests/smoke.vim
 nvim --headless -u NONE -i NONE -n -S tests/smoke.vim
 ```
 
-CI also exports the active highlight colours in each editor and checks text contrast
+CI checks both variants and live switching. It also exports the active highlight colours in each editor and checks text contrast
 against a 4.5:1 minimum. To run this locally, set `ROSETTE_REPORT` to a temporary
 JSON file before running either command, then run `python3 tests/contrast.py "$ROSETTE_REPORT"`.
 
