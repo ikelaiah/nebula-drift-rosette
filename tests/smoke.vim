@@ -47,6 +47,12 @@ try
     call assert_equal(s:mode ==# 'dark' ? '232' : '255', synIDattr(hlID('TabLineFill'), 'bg', 'cterm'))
     if has('nvim')
       luafile tests/lualine.lua
+      for s:item in ['CmpItemAbbr', 'CmpItemMenu', 'CmpItemKind', 'TelescopeMatching', 'BlinkCmpLabel', 'BlinkCmpLabelMatch']
+        let s:item_id = synIDtrans(hlID(s:item))
+        for s:backend in ['gui', 'cterm']
+          call assert_equal('', synIDattr(s:item_id, 'bg', s:backend), s:item . ' should inherit the row background')
+        endfor
+      endfor
       for [s:target, s:captures] in items({
             \ 'Identifier': ['@variable', '@variable.parameter', '@lsp.type.variable', '@lsp.type.property'],
             \ 'Function': ['@function.call', '@function.method', '@lsp.type.function', '@lsp.type.method.cpp'],
@@ -55,7 +61,8 @@ try
             \ 'Symbol': ['@symbol'],
             \ 'NormalFloat': ['TelescopeNormal', 'WhichKeyNormal', 'BlinkCmpDoc'],
             \ 'PmenuSel': ['TelescopeSelection', 'BlinkCmpMenuSelection'],
-            \ 'PmenuMatch': ['CmpItemAbbrMatch', 'TelescopeMatching'],
+            \ 'RosetteMatch': ['CmpItemAbbrMatch', 'CmpItemAbbrMatchFuzzy', 'TelescopeMatching', 'BlinkCmpLabelMatch'],
+            \ 'Visual': ['NeoTreeCursorLine', 'NvimTreeCursorLine'],
             \ 'GitSignsAdd': ['NeoTreeGitAdded', 'NvimTreeGitFileNewHL'],
             \ 'DiagnosticError': ['DiagnosticSignError', 'DiagnosticVirtualTextError'],
             \ 'DiagnosticWarn': ['DiagnosticFloatingWarn'],

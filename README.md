@@ -6,11 +6,13 @@
 
 > *"A stellar nursery, 5,000 light-years away, in the constellation Monoceros — the unicorn."*
 
-A Vim colour scheme drawn from the cosmic palette of the Rosette Nebula (NGC 2244),
+A Vim and Neovim colour scheme drawn from the cosmic palette of the Rosette Nebula (NGC 2244),
 captured by ESA's Herschel Space Observatory. Crimson star-forming clouds, violet gas wisps,
 celestial blue emission regions, and solar gold starlight — all at your fingertips.
 
 ---
+
+[Neovim plugin gallery](#plugin-gallery) · [Alacritty and kitty](#alacritty-and-kitty)
 
 ## Screenshots
 
@@ -156,6 +158,38 @@ require("lualine").setup({
 })
 ```
 
+#### Plugin gallery
+
+Captured in Neovim 0.11.5 running in kitty. The examples use a modified Python buffer, sample diagnostics and a small completion source. Lualine appears along the bottom. The which-key example uses text labels and hides the help footer with `show_help = false` for fonts without icon glyphs.
+
+| Rosette Dark | Rosette Light |
+|---|---|
+| **Telescope**<br>![Telescope in Rosette dark](assets/dark/telescope.png) | **Telescope**<br>![Telescope in Rosette light](assets/light/telescope.png) |
+| **Gitsigns, diagnostics and Lualine**<br>![Gitsigns, diagnostics and Lualine in Rosette dark](assets/dark/git.png) | **Gitsigns, diagnostics and Lualine**<br>![Gitsigns, diagnostics and Lualine in Rosette light](assets/light/git.png) |
+
+<details>
+<summary>File trees and which-key</summary>
+
+| Rosette Dark | Rosette Light |
+|---|---|
+| **Neo-tree**<br>![Neo-tree in Rosette dark](assets/dark/neo.png) | **Neo-tree**<br>![Neo-tree in Rosette light](assets/light/neo.png) |
+| **nvim-tree**<br>![nvim-tree in Rosette dark](assets/dark/tree.png) | **nvim-tree**<br>![nvim-tree in Rosette light](assets/light/tree.png) |
+| **which-key**<br>![which-key in Rosette dark](assets/dark/which.png) | **which-key**<br>![which-key in Rosette light](assets/light/which.png) |
+
+</details>
+
+<details>
+<summary>Completion menus and diagnostic floats</summary>
+
+| Rosette Dark | Rosette Light |
+|---|---|
+| **nvim-cmp**<br>![nvim-cmp in Rosette dark](assets/dark/cmp.png) | **nvim-cmp**<br>![nvim-cmp in Rosette light](assets/light/cmp.png) |
+| **blink.cmp**<br>![blink.cmp in Rosette dark](assets/dark/blink.png) | **blink.cmp**<br>![blink.cmp in Rosette light](assets/light/blink.png) |
+| **Neovim completion**<br>![Neovim completion in Rosette dark](assets/dark/native.png) | **Neovim completion**<br>![Neovim completion in Rosette light](assets/light/native.png) |
+| **Diagnostic float**<br>![Diagnostic float in Rosette dark](assets/dark/float.png) | **Diagnostic float**<br>![Diagnostic float in Rosette light](assets/light/float.png) |
+
+</details>
+
 ### Language Support
 
 Dedicated, language-specific highlight groups for:
@@ -175,7 +209,42 @@ For example, a basic syntax file may treat class names and variables alike.
 When Neovim receives distinct Tree-sitter captures or LSP semantic tokens,
 the theme can colour types, variables and functions separately.
 
+## Alacritty and kitty
+
+Both terminals use the same 16 ANSI colours, foreground, background, cursor and
+selection for each variant. The terminal profiles work independently of Vim.
+The plugin ZIP contains the editor theme only. Download the profile for your terminal and place it beside its main config file.
+
+| Terminal | Dark | Light |
+|---|---|---|
+| Alacritty | [rosette-dark.toml](terminals/alacritty/rosette-dark.toml) | [rosette-light.toml](terminals/alacritty/rosette-light.toml) |
+| kitty | [rosette-dark.conf](terminals/kitty/rosette-dark.conf) | [rosette-light.conf](terminals/kitty/rosette-light.conf) |
+
+**Alacritty 0.14+** — Add the import to `~/.config/alacritty/alacritty.toml`.
+If you already have a `[general]` table or an import list, merge the entry into it.
+For 0.13, put `import` at the top of the file before any table headings.
+
+```toml
+[general]
+import = ["~/.config/alacritty/rosette-dark.toml"]
+```
+
+**kitty** — Add this line to `~/.config/kitty/kitty.conf` after any other colour settings.
+
+```conf
+include rosette-dark.conf
+```
+
+Replace `dark` with `light` to switch variants and reload the terminal configuration.
+
+| Rosette Dark | Rosette Light |
+|---|---|
+| **Alacritty**<br>![Alacritty in Rosette dark](assets/dark/alacritty.png) | **Alacritty**<br>![Alacritty in Rosette light](assets/light/alacritty.png) |
+| **kitty**<br>![kitty in Rosette dark](assets/dark/kitty.png) | **kitty**<br>![kitty in Rosette light](assets/light/kitty.png) |
+
 ## Testing
+
+Run `python3 tests/terminals.py` with Python 3.11+ to check that the two terminal formats agree and match the editor palette.
 
 From the repository root, run either or both commands with Vim 9.1 or Neovim 0.11:
 

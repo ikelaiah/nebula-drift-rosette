@@ -942,12 +942,16 @@ if has('nvim')
   hi! link PmenuExtraSel PmenuSel
   hi! link PmenuBorder FloatBorder
   hi! link PmenuSelBorder FloatBorder
-  hi! link WinSeparator VertSplit
+  " Match spans must inherit the host row, including its selection colour.
+  call s:paint('RosetteMatch', 'gold', '', 'bold,underline', 'bold,underline')
+  call s:paint('RosetteLabel', 'text', '')
+  call s:paint('RosetteDetail', 'doc', '')
+  call s:paint('WinSeparator', 'dust', '')
   hi! link TelescopeNormal NormalFloat
   hi! link TelescopeBorder FloatBorder
   hi! link TelescopeTitle FloatTitle
   hi! link TelescopePromptPrefix RosetteFocus
-  hi! link TelescopeMatching PmenuMatch
+  hi! link TelescopeMatching RosetteMatch
   hi! link TelescopeSelection PmenuSel
   hi! link TelescopeSelectionCaret PmenuSel
   hi! link TelescopeMultiSelection Visual
@@ -972,12 +976,12 @@ if has('nvim')
   hi! link WhichKeyBorder FloatBorder
   hi! link WhichKeyTitle FloatTitle
   hi! link WhichKeyIcon RosetteHint
-  hi! link CmpItemAbbr NormalFloat
-  hi! link CmpItemAbbrMatch PmenuMatch
-  hi! link CmpItemAbbrMatchFuzzy PmenuMatch
+  hi! link CmpItemAbbr RosetteLabel
+  hi! link CmpItemAbbrMatch RosetteMatch
+  hi! link CmpItemAbbrMatchFuzzy RosetteMatch
   hi! link CmpItemAbbrDeprecated RosetteMuted
-  hi! link CmpItemKind PmenuKind
-  hi! link CmpItemMenu PmenuExtra
+  hi! link CmpItemKind PreProc
+  hi! link CmpItemMenu RosetteDetail
   hi! link CmpItemKindFunction Function
   hi! link CmpItemKindMethod Function
   hi! link CmpItemKindVariable Identifier
@@ -986,15 +990,15 @@ if has('nvim')
   hi! link BlinkCmpMenu Pmenu
   hi! link BlinkCmpMenuBorder FloatBorder
   hi! link BlinkCmpMenuSelection PmenuSel
-  hi! link BlinkCmpLabel NormalFloat
-  hi! link BlinkCmpLabelMatch PmenuMatch
-  hi! link BlinkCmpKind PmenuKind
+  hi! link BlinkCmpLabel RosetteLabel
+  hi! link BlinkCmpLabelMatch RosetteMatch
+  hi! link BlinkCmpKind PreProc
   hi! link BlinkCmpDoc NormalFloat
   hi! link BlinkCmpDocBorder FloatBorder
   hi! link BlinkCmpGhostText Comment
   hi! link NeoTreeNormal Normal
   hi! link NeoTreeNormalNC NormalNC
-  hi! link NeoTreeCursorLine CursorLine
+  hi! link NeoTreeCursorLine Visual
   hi! link NeoTreeRootFolder Function
   hi! link NeoTreeDirectoryName Directory
   hi! link NeoTreeDirectoryIcon RosetteAccent
@@ -1010,7 +1014,7 @@ if has('nvim')
   hi! link NeoTreeWinSeparator WinSeparator
   hi! link NvimTreeNormal Normal
   hi! link NvimTreeNormalNC NormalNC
-  hi! link NvimTreeCursorLine CursorLine
+  hi! link NvimTreeCursorLine Visual
   hi! link NvimTreeRootFolder Function
   hi! link NvimTreeFolderName Directory
   hi! link NvimTreeFolderIcon RosetteAccent

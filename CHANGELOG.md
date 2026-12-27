@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Added dark and light Alacritty and kitty profiles with checks for palette consistency.
+- Improved the active row in Neo-tree and nvim-tree and the visibility of split separators.
+- Let Telescope and completion highlights inherit the row background so selections stay continuous.
+
 ## v1.2.0
 
 - Added optional Neovim highlight groups for Telescope, Gitsigns, Neo-tree, nvim-tree, which-key, nvim-cmp and blink.cmp.

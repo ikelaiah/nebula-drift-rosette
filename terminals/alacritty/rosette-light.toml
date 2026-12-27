@@ -1,0 +1,33 @@
+# Nebula Drift: Rosette light — Alacritty 0.13+
+
+[colors.primary]
+background = "#FAF7F5"
+foreground = "#352C40"
+
+[colors.cursor]
+text = "#FAF7F5"
+cursor = "#271930"
+
+[colors.selection]
+text = "#271930"
+background = "#E5D9EF"
+
+[colors.normal]
+black = "#352C40"
+red = "#A52535"
+green = "#336A36"
+yellow = "#875100"
+blue = "#4356A0"
+magenta = "#7742A0"
+cyan = "#246B69"
+white = "#EDE5F2"
+
+[colors.bright]
+black = "#756580"
+red = "#BE233C"
+green = "#397740"
+yellow = "#985800"
+blue = "#285A91"
+magenta = "#8A3397"
+cyan = "#007979"
+white = "#FFFFFF"
