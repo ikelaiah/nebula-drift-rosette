@@ -14,12 +14,12 @@ celestial blue emission regions, and solar gold starlight — all at your finger
 
 ## Screenshots
 
-Python and SQL in Vim 9.1 with true colour enabled.
+Python and SQL in GVim. Select a preview to see it at full size.
 
-![Python dataclass and functions in Rosette](assets/screenshot_01.png)
-![SQL table definition and queries in Rosette](assets/screenshot_02.png)
-
----
+| Rosette Dark | Rosette Light |
+|---|---|
+| ![Python in Rosette Dark](assets/dark/py.png) | ![Python in Rosette Light](assets/light/py.png) |
+| ![SQL in Rosette Dark](assets/dark/sql.png) | ![SQL in Rosette Light](assets/light/sql.png) |
 
 ## Dark palette
 
