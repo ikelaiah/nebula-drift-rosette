@@ -4,11 +4,11 @@ set -euo pipefail
 theme_name="Nebula Drift: Rosette"
 colors=(stellar_red solar_gold celestial_blue violet_flame stardust nebula_teal)
 declare -A hex=(
-  [stellar_red]="#C43030"
+  [stellar_red]="#E05252"
   [solar_gold]="#D4A020"
   [celestial_blue]="#8AB4E8"
   [violet_flame]="#A06DC8"
-  [stardust]="#4A3A6A"
+  [stardust]="#9986BC"
   [nebula_teal]="#4A9090"
 )
 

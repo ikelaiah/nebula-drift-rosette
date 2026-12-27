@@ -1,8 +1,8 @@
 const palette = [
-  ["keyword", "#C43030"],
+  ["keyword", "#E05252"],
   ["string", "#E8D080"],
-  ["function", "#8AB4E8"],
-  ["comment", "#4A3A6A"],
+  ["function", "#A06DC8"],
+  ["comment", "#9986BC"],
   ["warning", "#C86020"],
   ["type", "#5B8FD4"],
 ];

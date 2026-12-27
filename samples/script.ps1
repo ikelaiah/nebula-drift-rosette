@@ -4,9 +4,9 @@ param(
 )
 
 $palette = [ordered]@{
-    keyword = "#C43030"
+    keyword = "#E05252"
     string  = "#E8D080"
-    comment = "#4A3A6A"
+    comment = "#9986BC"
     ident   = "#8AB4E8"
     warn    = "#C86020"
     number  = "#D4A020"

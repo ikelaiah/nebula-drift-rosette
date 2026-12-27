@@ -11,10 +11,10 @@
         (token 'string "\"Rosette\"" 1)))
 
 (define palette
-  (hash 'keyword "#C43030"
+  (hash 'keyword "#E05252"
         'string "#E8D080"
-        'comment "#4A3A6A"
-        'function "#8AB4E8"))
+        'comment "#9986BC"
+        'function "#A06DC8"))
 
 (define (render t)
   (match t

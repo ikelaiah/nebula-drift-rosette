@@ -61,11 +61,16 @@ jobs:
 
       - name: Test Vim
         working-directory: ${{ inputs.release != '' && 'installed' || '.' }}
-        run: vim -Nu NONE -i NONE -n -es -S tests/smoke.vim
+        run: |
+          export ROSETTE_REPORT="$RUNNER_TEMP/vim.json"
+          vim -Nu NONE -i NONE -n -es -S tests/smoke.vim
+          if test -f tests/contrast.py; then python3 tests/contrast.py "$ROSETTE_REPORT"; fi
       - name: Test Neovim 0.11.5
         working-directory: ${{ inputs.release != '' && 'installed' || '.' }}
         run: |
           curl -fsSL --retry 3 https://github.com/neovim/neovim/releases/download/v0.11.5/nvim-linux-x86_64.tar.gz -o "$RUNNER_TEMP/nvim.tar.gz"
           echo "b2f91117be5b5ea39edd7297156dc2a4a8df4add6c95a90809a8df19e7ab6f52  $RUNNER_TEMP/nvim.tar.gz" | sha256sum -c -
           tar -xzf "$RUNNER_TEMP/nvim.tar.gz" -C "$RUNNER_TEMP"
+          export ROSETTE_REPORT="$RUNNER_TEMP/nvim.json"
           "$RUNNER_TEMP/nvim-linux-x86_64/bin/nvim" --headless -u NONE -i NONE -n -S tests/smoke.vim
+          if test -f tests/contrast.py; then python3 tests/contrast.py "$ROSETTE_REPORT"; fi

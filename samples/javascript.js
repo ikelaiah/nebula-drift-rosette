@@ -1,6 +1,6 @@
 const palette = {
   bg: "#0D0918",
-  keyword: "#C43030",
+  keyword: "#E05252",
   string: "#E8D080",
   accent: "#8AB4E8",
 };

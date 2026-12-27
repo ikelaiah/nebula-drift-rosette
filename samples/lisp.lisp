@@ -4,10 +4,10 @@
 (in-package :nebula-sample)
 
 (defparameter *palette*
-  '((:keyword . "#C43030")
+  '((:keyword . "#E05252")
     (:string . "#E8D080")
-    (:comment . "#4A3A6A")
-    (:function . "#8AB4E8")))
+    (:comment . "#9986BC")
+    (:function . "#A06DC8")))
 
 (defparameter *groups*
   '((:warm :keyword :number :constant)

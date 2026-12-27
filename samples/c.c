@@ -19,9 +19,9 @@ static void print_entry(const ColorEntry *entry) {
 
 int main(void) {
     ColorEntry colors[MAX_COLORS] = {
-        {"stellar_red", "#C43030", 1},
+        {"stellar_red", "#E05252", 1},
         {"solar_gold", "#D4A020", 1},
-        {"stardust", "#4A3A6A", 0},
+        {"stardust", "#9986BC", 0},
     };
 
     size_t count = 3U;

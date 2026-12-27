@@ -17,8 +17,8 @@ fn collect_enabled(entries: &[PaletteEntry]) -> HashMap<String, String> {
 
 fn main() {
     let entries = vec![
-        PaletteEntry { name: "stellar_red".into(), hex: "#C43030".into(), enabled: true },
-        PaletteEntry { name: "stardust".into(), hex: "#4A3A6A".into(), enabled: false },
+        PaletteEntry { name: "stellar_red".into(), hex: "#E05252".into(), enabled: true },
+        PaletteEntry { name: "stardust".into(), hex: "#9986BC".into(), enabled: false },
         PaletteEntry { name: "celestial_blue".into(), hex: "#8AB4E8".into(), enabled: true },
     ];
 

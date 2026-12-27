@@ -5,9 +5,9 @@ endif
 let g:loaded_nebula_sample = 1
 
 let s:palette = {
-      \ 'keyword': '#C43030',
+      \ 'keyword': '#E05252',
       \ 'string': '#E8D080',
-      \ 'comment': '#4A3A6A',
+      \ 'comment': '#9986BC',
       \ 'identifier': '#8AB4E8',
       \ }
 

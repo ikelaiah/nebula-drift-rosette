@@ -32,20 +32,40 @@ try
   endfor
   call assert_equal('232', synIDattr(hlID('TabLineFill'), 'bg', 'cterm'))
   if has('nvim')
-    call assert_equal(hlID('Identifier'), synIDtrans(hlID('@variable')))
-    call assert_equal(hlID('Function'), synIDtrans(hlID('@lsp.type.function')))
+    for [s:target, s:captures] in items({
+          \ 'Identifier': ['@variable', '@variable.parameter', '@lsp.type.variable', '@lsp.type.property'],
+          \ 'Function': ['@function.call', '@function.method', '@lsp.type.function', '@lsp.type.method.cpp'],
+          \ 'Type': ['@type', '@type.builtin', '@lsp.type.class', '@lsp.type.struct'],
+          \ 'Operator': ['@operator', '@lsp.type.operator'],
+          \ 'Symbol': ['@symbol']})
+      for s:capture in s:captures
+        call assert_equal(hlID(s:target), synIDtrans(hlID(s:capture)), s:capture)
+      endfor
+    endfor
   endif
 
-  " Every explicit GUI colour should have a 256-colour equivalent.
+  " Inspect actual editor attributes, including each language's overrides.
+  let s:colours = {}
   for s:line in readfile('colors/nebula_drift_rosette.vim')
-    if s:line =~# '^hi '
-      for s:attr in ['fg', 'bg']
-        if s:line =~# 'gui' . s:attr . '=#'
-          call assert_match('cterm' . s:attr . '=\d\+', s:line)
-        endif
-      endfor
+    let s:group = matchstr(s:line, "^call s:paint('\\zs\\w\\+")
+    if empty(s:group)
+      continue
     endif
+    let s:id = hlID(s:group)
+    let s:colours[s:group] = []
+    for s:attr in ['fg', 'bg']
+      let s:rgb = synIDattr(s:id, s:attr . '#', 'gui')
+      let s:index = synIDattr(s:id, s:attr, 'cterm')
+      if s:rgb =~# '^#'
+        call assert_match('^\d\+$', s:index, s:group)
+      endif
+      call add(s:colours[s:group], s:rgb)
+    endfor
   endfor
+  call assert_true(len(s:colours) > 300)
+  if !empty($ROSETTE_REPORT)
+    call writefile([json_encode(s:colours)], $ROSETTE_REPORT)
+  endif
 
   let s:files = filter(glob('samples/**/*', 0, 1), 'filereadable(v:val)')
   call assert_false(empty(s:files))

@@ -2,10 +2,10 @@ theme:
   name: "Nebula Drift: Rosette"
   background: "#0D0918"
   accents:
-    keyword: "#C43030"
+    keyword: "#E05252"
     string: "#E8D080"
-    function: "#8AB4E8"
-    comment: "#4A3A6A"
+    function: "#A06DC8"
+    comment: "#9986BC"
   features:
     - diff
     - gitgutter
@@ -19,7 +19,7 @@ preview:
   opacity: 0.95
   cursorline: true
   statusline:
-    mode: "#C43030"
+    mode: "#E05252"
     file: "#8AB4E8"
     branch: "#4A9090"
     warning: "#C86020"
@@ -36,13 +36,13 @@ languages:
     strings: "#E8D080"
     decorators: "#A06DC8"
   sql:
-    keywords: "#C43030"
-    functions: "#8AB4E8"
+    keywords: "#E05252"
+    functions: "#A06DC8"
     numbers: "#D4A020"
   markdown:
     heading: "#F4F0E8"
     code: "#8AB4E8"
-    quote: "#4A3A6A"
+    quote: "#9986BC"
 automation:
   screenshot:
     command: "nvim -u NONE -S scripts/preview.vim"

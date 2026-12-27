@@ -26,8 +26,8 @@ func main() {
 	entry := PaletteEntry{Name: "nebula_teal", Hex: "#4A9090", Enabled: true}
 	entries := []PaletteEntry{
 		entry,
-		{Name: "stellar_red", Hex: "#C43030", Enabled: true},
-		{Name: "stardust", Hex: "#4A3A6A", Enabled: false},
+		{Name: "stellar_red", Hex: "#E05252", Enabled: true},
+		{Name: "stardust", Hex: "#9986BC", Enabled: false},
 	}
 	raw, err := json.MarshalIndent(entry, "", "  ")
 	if err != nil {

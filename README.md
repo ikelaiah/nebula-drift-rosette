@@ -1,5 +1,9 @@
 # 🌸 Nebula Drift - Rosette — A Vim Colour Scheme
 
+[![CI](https://github.com/ikelaiah/nebula-drift-rosette/actions/workflows/test.yml/badge.svg)](https://github.com/ikelaiah/nebula-drift-rosette/actions/workflows/test.yml)
+[![Release](https://img.shields.io/github/v/release/ikelaiah/nebula-drift-rosette)](https://github.com/ikelaiah/nebula-drift-rosette/releases/latest)
+[Changelog](CHANGELOG.md)
+
 > *"A stellar nursery, 5,000 light-years away, in the constellation Monoceros — the unicorn."*
 
 A Vim colour scheme drawn from the cosmic palette of the Rosette Nebula (NGC 2244),
@@ -133,6 +137,10 @@ From the repository root, run either or both commands with Vim 9.1 or Neovim 0.1
 vim -Nu NONE -i NONE -n -es -S tests/smoke.vim
 nvim --headless -u NONE -i NONE -n -S tests/smoke.vim
 ```
+
+CI also exports the active highlight colours in each editor and checks text contrast
+against a 4.5:1 minimum. To run this locally, set `ROSETTE_REPORT` to a temporary
+JSON file before running either command, then run `python3 tests/contrast.py "$ROSETTE_REPORT"`.
 
 ## Publishing a release
 

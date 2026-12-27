@@ -22,7 +22,7 @@ function render_entry(PaletteEntry $entry): string
 }
 
 $entries = [
-    new PaletteEntry('stellar_red', '#C43030'),
+    new PaletteEntry('stellar_red', '#E05252'),
     new PaletteEntry('celestial_blue', '#8AB4E8'),
 ];
 

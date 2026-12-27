@@ -7,10 +7,10 @@
   },
   "palette": {
     "background": "#0D0918",
-    "keyword": "#C43030",
+    "keyword": "#E05252",
     "string": "#E8D080",
-    "function": "#8AB4E8",
-    "comment": "#4A3A6A"
+    "function": "#A06DC8",
+    "comment": "#9986BC"
   },
   "features": [
     "diff-highlighting",
@@ -25,7 +25,7 @@
     "lineNumbers": true,
     "cursorLine": true,
     "diagnostics": {
-      "error": "#C43030",
+      "error": "#E05252",
       "warn": "#C86020",
       "info": "#8AB4E8",
       "hint": "#4A9090"
@@ -46,7 +46,7 @@
       "visual": { "fg": "#0D0918", "bg": "#A06DC8" }
     },
     "diagnostics": [
-      { "kind": "error", "count": 2, "color": "#C43030" },
+      { "kind": "error", "count": 2, "color": "#E05252" },
       { "kind": "warn", "count": 4, "color": "#C86020" },
       { "kind": "info", "count": 7, "color": "#8AB4E8" }
     ]

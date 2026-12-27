@@ -30,149 +30,176 @@ endif
 let g:colors_name = "nebula_drift_rosette"
 
 " ============================================================
-" PALETTE (extracted from the Nebula Drift - Rosette image)
-" ============================================================
-" Void Black       #0D0918   - the deep cosmic dark
-" Nebula Ink       #12091E   - dark purple-black background
-" Dust Gray        #2E2440   - faint dust cloud, subtle UI
-" Stardust         #9986BC   - muted violet, comments
-" Dust Violet      #89769F   - line numbers, inactive tabs
-" Nebula Blue      #3B5EA6   - deep cool blue gas cloud
-" Iris Blue        #5B8FD4   - mid blue, cool tones
-" Celestial Blue   #8AB4E8   - bright blue-white hot gas
-" Nebula Purple    #7B4F9E   - deep purple cloud
-" Violet Flame     #A06DC8   - bright violet-magenta emission
-" Crimson Cloud    #8B2020   - deep red star-forming region
-" Stellar Red      #E05252   - bright emission red
-" Flame Orange     #C86020   - orange-red hot gas
-" Solar Gold       #D4A020   - yellow-gold star light
-" Young Star       #E8D080   - pale yellow, newly born stars
-" White Hot        #F4F0E8   - white-hot stellar core
-" Nebula Teal      #4A9090   - cool teal wisps
+" Palette entries pair a true-colour value with its xterm-256 index.
+let s:dark = {
+      \ 'void': ['#0D0918', 232],
+      \ 'text': ['#D4C8E8', 189],
+      \ 'muted': ['#A090C0', 146],
+      \ 'shade': ['#0A0614', 232],
+      \ 'dust': ['#89769F', 103],
+      \ 'comment': ['#9986BC', 139],
+      \ 'doc': ['#AE97CC', 146],
+      \ 'line': ['#1A0F2E', 234],
+      \ 'panel': ['#1E1040', 234],
+      \ 'quiet': ['#120922', 232],
+      \ 'edge': ['#2E2440', 236],
+      \ 'purple': ['#7B4F9E', 97],
+      \ 'violet': ['#A06DC8', 134],
+      \ 'red': ['#E05252', 203],
+      \ 'orange': ['#C86020', 166],
+      \ 'gold': ['#D4A020', 178],
+      \ 'yellow': ['#E8D080', 222],
+      \ 'blue': ['#8AB4E8', 117],
+      \ 'iris': ['#5B8FD4', 111],
+      \ 'teal': ['#4A9090', 72],
+      \ 'bright': ['#F4F0E8', 231],
+      \ 'selected': ['#59417A', 60],
+      \ 'error': ['#8B2020', 88],
+      \ 'added': ['#1A2A10', 22],
+      \ 'changed': ['#0A1A30', 17],
+      \ 'removed': ['#2A0A0A', 52],
+      \ 'diff': ['#3B5EA6', 25],
+      \ }
+
+let s:palette = s:dark
+
+" Optional arguments are GUI style, terminal style and undercurl colour.
+function! s:paint(group, fg, bg, ...) abort
+  let cmd = 'highlight ' . a:group
+  for [attr, role] in [['fg', a:fg], ['bg', a:bg]]
+    let [rgb, index] = empty(role) ? ['NONE', 'NONE'] : s:palette[role]
+    let cmd .= ' gui' . attr . '=' . rgb . ' cterm' . attr . '=' . index
+  endfor
+  let cmd .= ' gui=' . get(a:000, 0, 'none') . ' cterm=' . get(a:000, 1, 'none')
+  if a:0 >= 3
+    let cmd .= ' guisp=' . s:palette[a:3][0]
+  endif
+  execute cmd
+endfunction
 
 " ============================================================
 " EDITOR CHROME
 " ============================================================
-hi Normal           guifg=#D4C8E8  guibg=#0D0918  ctermfg=189  ctermbg=232
-hi NormalNC         guifg=#A090C0  guibg=#0A0614  ctermfg=146  ctermbg=232
-hi LineNr           guifg=#89769F  guibg=#0D0918  ctermfg=103  ctermbg=232
-hi CursorLine       guifg=NONE     guibg=#1A0F2E  cterm=none   ctermbg=234
-hi CursorLineNr     guifg=#A06DC8  guibg=#1A0F2E  ctermfg=134  ctermbg=234
-hi SignColumn       guifg=#89769F  guibg=#0D0918  ctermfg=103  ctermbg=232
-hi ColorColumn      guifg=NONE     guibg=#1A1030  ctermbg=233
-hi VertSplit        guifg=#2E2440  guibg=#0D0918  ctermfg=236  ctermbg=232
-hi StatusLine       guifg=#D4C8E8  guibg=#1E1040  ctermfg=189  ctermbg=234  cterm=bold gui=bold
-hi StatusLineNC     guifg=#89769F  guibg=#120922  ctermfg=103  ctermbg=232  cterm=none gui=none
-hi Pmenu            guifg=#D4C8E8  guibg=#1E1040  ctermfg=189  ctermbg=234
-hi PmenuSel         guifg=#F4F0E8  guibg=#7B4F9E  ctermfg=231  ctermbg=97
-hi PmenuSbar        guibg=#2E2440  ctermbg=237
-hi PmenuThumb       guibg=#7B4F9E  ctermbg=97
-hi TabLine          guifg=#89769F  guibg=#0D0918  cterm=none  ctermfg=103  ctermbg=232  gui=none
-hi TabLineSel       guifg=#F4F0E8  guibg=#7B4F9E  cterm=bold gui=bold  ctermfg=231  ctermbg=97
-hi TabLineFill      guibg=#0A0614  ctermbg=232  cterm=none gui=none
-hi WildMenu         guifg=#0D0918  guibg=#D4A020  ctermfg=232  ctermbg=178
+call s:paint('Normal', 'text', 'void')
+call s:paint('NormalNC', 'muted', 'shade')
+call s:paint('LineNr', 'dust', 'void')
+call s:paint('CursorLine', '', 'line')
+call s:paint('CursorLineNr', 'violet', 'line')
+call s:paint('SignColumn', 'dust', 'void')
+call s:paint('ColorColumn', '', 'line')
+call s:paint('VertSplit', 'edge', 'void')
+call s:paint('StatusLine', 'text', 'panel', 'bold', 'bold')
+call s:paint('StatusLineNC', 'dust', 'quiet')
+call s:paint('Pmenu', 'text', 'panel')
+call s:paint('PmenuSel', 'bright', 'purple')
+call s:paint('PmenuSbar', '', 'edge')
+call s:paint('PmenuThumb', '', 'purple')
+call s:paint('TabLine', 'dust', 'void')
+call s:paint('TabLineSel', 'bright', 'purple', 'bold', 'bold')
+call s:paint('TabLineFill', '', 'shade')
+call s:paint('WildMenu', 'void', 'gold')
 
 " ============================================================
 " SEARCH & SELECTION
 " ============================================================
-hi Visual           guibg=#2E1A50  ctermbg=237
-hi VisualNOS        guibg=#1E1030  ctermbg=234
-hi Search           guifg=#0D0918  guibg=#D4A020  ctermfg=232  ctermbg=178
-hi IncSearch        guifg=#0D0918  guibg=#E8D080  ctermfg=232  ctermbg=222  cterm=bold gui=bold
-hi MatchParen       guifg=#F4F0E8  guibg=#C86020  ctermfg=231  ctermbg=166  cterm=bold gui=bold
+call s:paint('Visual', 'bright', 'selected')
+call s:paint('VisualNOS', 'bright', 'selected')
+call s:paint('Search', 'void', 'gold')
+call s:paint('IncSearch', 'void', 'yellow', 'bold', 'bold')
+call s:paint('MatchParen', 'void', 'yellow', 'bold,underline', 'bold,underline')
 
 " ============================================================
 " MESSAGES & PROMPTS
 " ============================================================
-hi ModeMsg          guifg=#8AB4E8  cterm=bold gui=bold  ctermfg=117
-hi MoreMsg          guifg=#4A9090  ctermfg=72
-hi Question         guifg=#A06DC8  ctermfg=134
-hi ErrorMsg         guifg=#F4F0E8  guibg=#8B2020  ctermfg=231  ctermbg=88
-hi WarningMsg       guifg=#C86020  ctermfg=166
-hi Directory        guifg=#8AB4E8  ctermfg=117
-hi Title            guifg=#E8D080  cterm=bold gui=bold  ctermfg=222
+call s:paint('ModeMsg', 'blue', '', 'bold', 'bold')
+call s:paint('MoreMsg', 'teal', '')
+call s:paint('Question', 'violet', '')
+call s:paint('ErrorMsg', 'bright', 'error')
+call s:paint('WarningMsg', 'orange', '')
+call s:paint('Directory', 'blue', '')
+call s:paint('Title', 'yellow', '', 'bold', 'bold')
 
 " ============================================================
 " DIFFS
 " ============================================================
-hi DiffAdd          guifg=#E8D080  guibg=#1A2A10  ctermfg=222  ctermbg=22
-hi DiffChange       guifg=#8AB4E8  guibg=#0A1A30  ctermfg=117  ctermbg=17
-hi DiffDelete       guifg=#E05252  guibg=#2A0A0A  ctermfg=203  ctermbg=52
-hi DiffText         guifg=#F4F0E8  guibg=#3B5EA6  ctermfg=231  ctermbg=25
+call s:paint('DiffAdd', 'yellow', 'added')
+call s:paint('DiffChange', 'blue', 'changed')
+call s:paint('DiffDelete', 'red', 'removed')
+call s:paint('DiffText', 'bright', 'diff')
 
 " ============================================================
 " FOLDS & MISC
 " ============================================================
-hi Folded           guifg=#7B4F9E  guibg=#120922  ctermfg=97   ctermbg=232
-hi FoldColumn       guifg=#89769F  guibg=#0D0918  ctermfg=103  ctermbg=232
-hi NonText          guifg=#2E2440  ctermfg=236
-hi SpecialKey       guifg=#89769F  ctermfg=103
-hi Conceal          guifg=#A06DC8  guibg=NONE     ctermfg=134
-hi SpellBad         guisp=#E05252  gui=undercurl  cterm=underline
-hi SpellCap         guisp=#5B8FD4  gui=undercurl  cterm=underline
-hi SpellRare        guisp=#A06DC8  gui=undercurl  cterm=underline
-hi SpellLocal       guisp=#D4A020  gui=undercurl  cterm=underline
-hi Cursor           guifg=#0D0918  guibg=#F4F0E8  ctermfg=232  ctermbg=231
-hi CursorIM         guifg=#0D0918  guibg=#E8D080  ctermfg=232  ctermbg=222
-hi lCursor          guifg=#0D0918  guibg=#D4A020  ctermfg=232  ctermbg=178
+call s:paint('Folded', 'violet', 'quiet')
+call s:paint('FoldColumn', 'dust', 'void')
+call s:paint('NonText', 'dust', '')
+call s:paint('SpecialKey', 'dust', '')
+call s:paint('Conceal', 'violet', '')
+call s:paint('SpellBad', '', '', 'undercurl', 'underline', 'red')
+call s:paint('SpellCap', '', '', 'undercurl', 'underline', 'iris')
+call s:paint('SpellRare', '', '', 'undercurl', 'underline', 'violet')
+call s:paint('SpellLocal', '', '', 'undercurl', 'underline', 'gold')
+call s:paint('Cursor', 'void', 'bright')
+call s:paint('CursorIM', 'void', 'yellow')
+call s:paint('lCursor', 'void', 'gold')
 
 " ============================================================
 " SYNTAX — THE STELLAR MATTER ITSELF
 " ============================================================
 
 " Comments — muted violet against the void
-hi Comment          guifg=#9986BC  ctermfg=139  gui=italic cterm=none
+call s:paint('Comment', 'comment', '', 'italic', 'none')
 
 " Constants — golden starlight, steady and sure
-hi Constant         guifg=#D4A020  ctermfg=178
-hi String           guifg=#E8D080  ctermfg=222
-hi Character        guifg=#C86020  ctermfg=166
-hi Number           guifg=#D4A020  ctermfg=178
-hi Boolean          guifg=#A06DC8  ctermfg=134
-hi Float            guifg=#D4A020  ctermfg=178
+call s:paint('Constant', 'gold', '')
+call s:paint('String', 'yellow', '')
+call s:paint('Character', 'orange', '')
+call s:paint('Number', 'gold', '')
+call s:paint('Boolean', 'violet', '')
+call s:paint('Float', 'gold', '')
 
 " Identifiers — the cool blue gas, calm and expansive
-hi Identifier       guifg=#8AB4E8  ctermfg=117
-hi Function         guifg=#A06DC8  ctermfg=134  gui=bold cterm=bold
+call s:paint('Identifier', 'blue', '')
+call s:paint('Function', 'violet', '', 'bold', 'bold')
 
 " Statements — stellar red, the hot heart of the nebula
-hi Statement        guifg=#E05252  ctermfg=203  gui=bold cterm=bold
-hi Conditional      guifg=#E05252  ctermfg=203
-hi Repeat           guifg=#E05252  ctermfg=203
-hi Label            guifg=#C86020  ctermfg=166
-hi Operator         guifg=#C86020  ctermfg=166
-hi Keyword          guifg=#E05252  ctermfg=203  gui=bold cterm=bold
-hi Exception        guifg=#E05252  ctermfg=203  gui=bold cterm=bold
+call s:paint('Statement', 'red', '', 'bold', 'bold')
+call s:paint('Conditional', 'red', '')
+call s:paint('Repeat', 'red', '')
+call s:paint('Label', 'orange', '')
+call s:paint('Operator', 'orange', '')
+call s:paint('Keyword', 'red', '', 'bold', 'bold')
+call s:paint('Exception', 'red', '', 'bold', 'bold')
 
 " Pre-processor — violet flame, mysterious and powerful
-hi PreProc          guifg=#A06DC8  ctermfg=134
-hi Include          guifg=#A06DC8  ctermfg=134
-hi Define           guifg=#7B4F9E  ctermfg=97
-hi Macro            guifg=#A06DC8  ctermfg=134
-hi PreCondit        guifg=#7B4F9E  ctermfg=97
+call s:paint('PreProc', 'violet', '')
+call s:paint('Include', 'violet', '')
+call s:paint('Define', 'violet', '')
+call s:paint('Macro', 'violet', '')
+call s:paint('PreCondit', 'violet', '')
 
 " Types — nebula teal, structured and cool
-hi Type             guifg=#4A9090  ctermfg=72   gui=bold cterm=bold
-hi StorageClass     guifg=#4A9090  ctermfg=72
-hi Structure        guifg=#4A9090  ctermfg=72
-hi Typedef          guifg=#4A9090  ctermfg=72
+call s:paint('Type', 'teal', '', 'bold', 'bold')
+call s:paint('StorageClass', 'teal', '')
+call s:paint('Structure', 'teal', '')
+call s:paint('Typedef', 'teal', '')
 
 " Special — teal wisps and young-star glow
-hi Special          guifg=#4A9090  ctermfg=72
-hi SpecialChar      guifg=#C86020  ctermfg=166
-hi Tag              guifg=#D4A020  ctermfg=178
-hi Delimiter        guifg=#7B4F9E  ctermfg=97
-hi SpecialComment   guifg=#89769F  ctermfg=103  gui=italic
-hi Debug            guifg=#E05252  ctermfg=203
+call s:paint('Special', 'teal', '')
+call s:paint('SpecialChar', 'orange', '')
+call s:paint('Tag', 'gold', '')
+call s:paint('Delimiter', 'violet', '')
+call s:paint('SpecialComment', 'dust', '', 'italic', 'none')
+call s:paint('Debug', 'red', '')
 
 " Symbols — iris blue, cool and clear
-hi Symbol            guifg=#5B8FD4  ctermfg=111
+call s:paint('Symbol', 'iris', '')
 
 " Underlined & Errors
-hi Underlined       guifg=#8AB4E8  gui=underline  cterm=underline  ctermfg=117
-hi Ignore           guifg=#2E2440  ctermfg=236
-hi Error            guifg=#F4F0E8  guibg=#8B2020  ctermfg=231  ctermbg=88
-hi Todo             guifg=#0D0918  guibg=#D4A020  ctermfg=232  ctermbg=178  gui=bold cterm=bold
+call s:paint('Underlined', 'blue', '', 'underline', 'underline')
+call s:paint('Ignore', 'dust', '')
+call s:paint('Error', 'bright', 'error')
+call s:paint('Todo', 'void', 'gold', 'bold', 'bold')
 
 " Tree-sitter capture links (Neovim)
 if has("nvim")
@@ -357,494 +384,494 @@ hi! link LspCxxHlSymNamespace Include
 " ------------------------------------------------------------
 " SQL (DB2, MySQL, PostgreSQL)
 " ------------------------------------------------------------
-hi sqlKeyword           guifg=#E05252  ctermfg=203  gui=bold
-hi sqlType              guifg=#4A9090  ctermfg=72
-hi sqlString            guifg=#E8D080  ctermfg=222
-hi sqlOperator          guifg=#D4C8E8  ctermfg=189
-hi sqlSpecial           guifg=#A06DC8  ctermfg=134
-hi sqlNumber            guifg=#D4A020  ctermfg=178
-hi sqlComment           guifg=#9986BC  ctermfg=139  gui=italic
-hi sqlFunction          guifg=#A06DC8  ctermfg=134  gui=bold
-hi sqlIdentifier        guifg=#8AB4E8  ctermfg=117
+call s:paint('sqlKeyword', 'red', '', 'bold', 'bold')
+call s:paint('sqlType', 'teal', '')
+call s:paint('sqlString', 'yellow', '')
+call s:paint('sqlOperator', 'orange', '')
+call s:paint('sqlSpecial', 'violet', '')
+call s:paint('sqlNumber', 'gold', '')
+call s:paint('sqlComment', 'comment', '', 'italic', 'none')
+call s:paint('sqlFunction', 'violet', '', 'bold', 'bold')
+call s:paint('sqlIdentifier', 'blue', '')
 
 " ------------------------------------------------------------
 " Python
 " ------------------------------------------------------------
-hi pythonBuiltin        guifg=#4A9090  ctermfg=72
-hi pythonBuiltinObj     guifg=#4A9090  ctermfg=72
-hi pythonBuiltinFunc    guifg=#A06DC8  ctermfg=134  gui=bold
-hi pythonDecorator      guifg=#A06DC8  ctermfg=134  gui=bold
-hi pythonDecoratorName  guifg=#A06DC8  ctermfg=134
-hi pythonDot            guifg=#D4C8E8  ctermfg=189
-hi pythonException      guifg=#E05252  ctermfg=203  gui=bold
-hi pythonExceptions     guifg=#E05252  ctermfg=203
-hi pythonImport         guifg=#A06DC8  ctermfg=134
-hi pythonRun            guifg=#9986BC  ctermfg=139
-hi pythonOperator       guifg=#E05252  ctermfg=203
-hi pythonSelf           guifg=#5B8FD4  ctermfg=111  gui=italic
-hi pythonStatement      guifg=#E05252  ctermfg=203  gui=bold
-hi pythonString         guifg=#E8D080  ctermfg=222
-hi pythonTripleQuotes   guifg=#D4A020  ctermfg=178
-hi pythonDocstring      guifg=#AE97CC  ctermfg=146  gui=italic
-hi pythonNumber         guifg=#D4A020  ctermfg=178
-hi pythonBoolean        guifg=#A06DC8  ctermfg=134
-hi pythonNone           guifg=#A06DC8  ctermfg=134
+call s:paint('pythonBuiltin', 'teal', '')
+call s:paint('pythonBuiltinObj', 'teal', '')
+call s:paint('pythonBuiltinFunc', 'violet', '', 'bold', 'bold')
+call s:paint('pythonDecorator', 'violet', '', 'bold', 'bold')
+call s:paint('pythonDecoratorName', 'violet', '')
+call s:paint('pythonDot', 'text', '')
+call s:paint('pythonException', 'red', '', 'bold', 'bold')
+call s:paint('pythonExceptions', 'red', '')
+call s:paint('pythonImport', 'violet', '')
+call s:paint('pythonRun', 'comment', '')
+call s:paint('pythonOperator', 'orange', '')
+call s:paint('pythonSelf', 'iris', '', 'italic', 'none')
+call s:paint('pythonStatement', 'red', '', 'bold', 'bold')
+call s:paint('pythonString', 'yellow', '')
+call s:paint('pythonTripleQuotes', 'gold', '')
+call s:paint('pythonDocstring', 'doc', '', 'italic', 'none')
+call s:paint('pythonNumber', 'gold', '')
+call s:paint('pythonBoolean', 'violet', '')
+call s:paint('pythonNone', 'violet', '')
 
 " ------------------------------------------------------------
 " JavaScript / TypeScript
 " ------------------------------------------------------------
-hi javaScript           guifg=#D4C8E8  ctermfg=189
-hi javaScriptNumber     guifg=#D4A020  ctermfg=178
-hi javaScriptNull       guifg=#A06DC8  ctermfg=134
-hi javaScriptBoolean    guifg=#A06DC8  ctermfg=134
-hi javaScriptRegexpString guifg=#4A9090 ctermfg=72
-hi jsFunction           guifg=#E05252  ctermfg=203  gui=bold
-hi jsFuncName           guifg=#A06DC8  ctermfg=134  gui=bold
-hi jsArrowFunction      guifg=#E05252  ctermfg=203
-hi jsFuncCall           guifg=#A06DC8  ctermfg=134
-hi jsThis               guifg=#5B8FD4  ctermfg=111  gui=italic
-hi jsSuper              guifg=#5B8FD4  ctermfg=111
-hi jsReturn             guifg=#E05252  ctermfg=203  gui=bold
-hi jsImport             guifg=#A06DC8  ctermfg=134
-hi jsExport             guifg=#A06DC8  ctermfg=134
-hi jsFrom               guifg=#A06DC8  ctermfg=134
-hi jsModuleKeyword      guifg=#A06DC8  ctermfg=134
-hi jsClassKeyword       guifg=#E05252  ctermfg=203  gui=bold
-hi jsClassDefinition    guifg=#4A9090  ctermfg=72   gui=bold
-hi jsTemplateBraces     guifg=#C86020  ctermfg=166
-hi jsTemplateString     guifg=#E8D080  ctermfg=222
-hi jsObjectKey          guifg=#8AB4E8  ctermfg=117
-hi jsObjectValue        guifg=#D4C8E8  ctermfg=189
-hi jsDestructuringBlock guifg=#8AB4E8  ctermfg=117
-hi jsSpreadOperator     guifg=#C86020  ctermfg=166
-hi tsxTagName           guifg=#E05252  ctermfg=203
-hi tsxComponentName     guifg=#4A9090  ctermfg=72
-hi typescriptKeyword    guifg=#E05252  ctermfg=203  gui=bold
-hi typescriptType       guifg=#4A9090  ctermfg=72
-hi typescriptDecorator  guifg=#A06DC8  ctermfg=134
+call s:paint('javaScript', 'text', '')
+call s:paint('javaScriptNumber', 'gold', '')
+call s:paint('javaScriptNull', 'violet', '')
+call s:paint('javaScriptBoolean', 'violet', '')
+call s:paint('javaScriptRegexpString', 'teal', '')
+call s:paint('jsFunction', 'red', '', 'bold', 'bold')
+call s:paint('jsFuncName', 'violet', '', 'bold', 'bold')
+call s:paint('jsArrowFunction', 'red', '')
+call s:paint('jsFuncCall', 'violet', '')
+call s:paint('jsThis', 'iris', '', 'italic', 'none')
+call s:paint('jsSuper', 'iris', '')
+call s:paint('jsReturn', 'red', '', 'bold', 'bold')
+call s:paint('jsImport', 'violet', '')
+call s:paint('jsExport', 'violet', '')
+call s:paint('jsFrom', 'violet', '')
+call s:paint('jsModuleKeyword', 'violet', '')
+call s:paint('jsClassKeyword', 'red', '', 'bold', 'bold')
+call s:paint('jsClassDefinition', 'teal', '', 'bold', 'bold')
+call s:paint('jsTemplateBraces', 'orange', '')
+call s:paint('jsTemplateString', 'yellow', '')
+call s:paint('jsObjectKey', 'blue', '')
+call s:paint('jsObjectValue', 'text', '')
+call s:paint('jsDestructuringBlock', 'blue', '')
+call s:paint('jsSpreadOperator', 'orange', '')
+call s:paint('tsxTagName', 'red', '')
+call s:paint('tsxComponentName', 'teal', '')
+call s:paint('typescriptKeyword', 'red', '', 'bold', 'bold')
+call s:paint('typescriptType', 'teal', '')
+call s:paint('typescriptDecorator', 'violet', '')
 
 " ------------------------------------------------------------
 " PHP
 " ------------------------------------------------------------
 " Variables — flame orange, unmistakably distinct from all else
 " Covering all known group names across php.vim plugin variants:
-hi phpVarSelector           guifg=#E8720A  ctermfg=208  gui=bold
-hi phpVar                   guifg=#E8720A  ctermfg=208  gui=bold
-hi phpVariableSelector      guifg=#E8720A  ctermfg=208  gui=bold
-hi phpVariable              guifg=#E8720A  ctermfg=208  gui=bold
-hi phpSuperGlobal           guifg=#F4900A  ctermfg=214  gui=bold  " brighter for $_SERVER, $_POST etc
-hi phpSuperGlobalArray      guifg=#F4900A  ctermfg=214  gui=bold
-hi phpSuperGlobalValue      guifg=#F4900A  ctermfg=214  gui=bold
-hi phpThis                  guifg=#F4900A  ctermfg=214  gui=bold,italic
+call s:paint('phpVarSelector', 'blue', '', 'bold', 'bold')
+call s:paint('phpVar', 'blue', '', 'bold', 'bold')
+call s:paint('phpVariableSelector', 'blue', '', 'bold', 'bold')
+call s:paint('phpVariable', 'blue', '', 'bold', 'bold')
+call s:paint('phpSuperGlobal', 'iris', '', 'bold', 'bold')
+call s:paint('phpSuperGlobalArray', 'iris', '', 'bold', 'bold')
+call s:paint('phpSuperGlobalValue', 'iris', '', 'bold', 'bold')
+call s:paint('phpThis', 'iris', '', 'bold,italic', 'bold,')
 " Member/object access
-hi phpMemberSelector        guifg=#D4C8E8  ctermfg=189
-hi phpObjectOperator        guifg=#D4C8E8  ctermfg=189
-hi phpNullCoalescing        guifg=#D4C8E8  ctermfg=189
-hi phpParent                guifg=#5B8FD4  ctermfg=111  gui=bold  " parent:: / self:: / static::
-hi phpStaticOperator        guifg=#D4C8E8  ctermfg=189
+call s:paint('phpMemberSelector', 'text', '')
+call s:paint('phpObjectOperator', 'orange', '')
+call s:paint('phpNullCoalescing', 'orange', '')
+call s:paint('phpParent', 'iris', '', 'bold', 'bold')
+call s:paint('phpStaticOperator', 'orange', '')
 " Values
-hi phpNullValue             guifg=#A06DC8  ctermfg=134
-hi phpBoolean               guifg=#A06DC8  ctermfg=134
-hi phpNumber                guifg=#D4A020  ctermfg=178
-hi phpFloat                 guifg=#D4A020  ctermfg=178
-hi phpStringSingle          guifg=#E8D080  ctermfg=222
-hi phpStringDouble          guifg=#E8D080  ctermfg=222
-hi phpStringDelimiter       guifg=#D4A020  ctermfg=178
-hi phpBacktick              guifg=#4A9090  ctermfg=72
-hi phpHereDoc               guifg=#E8D080  ctermfg=222
-hi phpNowDoc                guifg=#E8D080  ctermfg=222
+call s:paint('phpNullValue', 'violet', '')
+call s:paint('phpBoolean', 'violet', '')
+call s:paint('phpNumber', 'gold', '')
+call s:paint('phpFloat', 'gold', '')
+call s:paint('phpStringSingle', 'yellow', '')
+call s:paint('phpStringDouble', 'yellow', '')
+call s:paint('phpStringDelimiter', 'gold', '')
+call s:paint('phpBacktick', 'teal', '')
+call s:paint('phpHereDoc', 'yellow', '')
+call s:paint('phpNowDoc', 'yellow', '')
 " Functions, classes, types
-hi phpFunctions             guifg=#A06DC8  ctermfg=134  gui=bold
-hi phpMethods               guifg=#A06DC8  ctermfg=134  gui=bold
-hi phpClasses               guifg=#4A9090  ctermfg=72   gui=bold
-hi phpKeyword               guifg=#E05252  ctermfg=203  gui=bold
-hi phpType                  guifg=#4A9090  ctermfg=72
-hi phpCast                  guifg=#A06DC8  ctermfg=134
-hi phpOperator              guifg=#D4C8E8  ctermfg=189
-hi phpFatArrow              guifg=#C86020  ctermfg=166  gui=bold  " => pops in arrays
-hi phpAssignByRef           guifg=#C86020  ctermfg=166
+call s:paint('phpFunctions', 'violet', '', 'bold', 'bold')
+call s:paint('phpMethods', 'violet', '', 'bold', 'bold')
+call s:paint('phpClasses', 'teal', '', 'bold', 'bold')
+call s:paint('phpKeyword', 'red', '', 'bold', 'bold')
+call s:paint('phpType', 'teal', '')
+call s:paint('phpCast', 'violet', '')
+call s:paint('phpOperator', 'orange', '')
+call s:paint('phpFatArrow', 'orange', '', 'bold', 'bold')
+call s:paint('phpAssignByRef', 'orange', '')
 " Namespaces
-hi phpDefine                guifg=#A06DC8  ctermfg=134
-hi phpUseNamespaceSeparator guifg=#D4C8E8  ctermfg=189
-hi phpNamespaceSeparator    guifg=#D4C8E8  ctermfg=189
-hi phpUseClass              guifg=#4A9090  ctermfg=72
+call s:paint('phpDefine', 'violet', '')
+call s:paint('phpUseNamespaceSeparator', 'text', '')
+call s:paint('phpNamespaceSeparator', 'text', '')
+call s:paint('phpUseClass', 'teal', '')
 " Docblocks
-hi phpDocTags               guifg=#5B8FD4  ctermfg=111  gui=italic
-hi phpDocParam              guifg=#8AB4E8  ctermfg=117  gui=italic
-hi phpDocIdentifier         guifg=#E8720A  ctermfg=208  gui=italic
+call s:paint('phpDocTags', 'iris', '', 'italic', 'none')
+call s:paint('phpDocParam', 'blue', '', 'italic', 'none')
+call s:paint('phpDocIdentifier', 'blue', '', 'italic', 'none')
 
 " ------------------------------------------------------------
 " C / C++
 " ------------------------------------------------------------
 " Types — nebula teal, clearly distinct from blue identifiers
-hi cType                guifg=#4A9090  ctermfg=72   gui=bold
-hi cStorageClass        guifg=#4A9090  ctermfg=72   gui=bold  " const, static, extern, register
-hi cConditional         guifg=#E05252  ctermfg=203
-hi cRepeat              guifg=#E05252  ctermfg=203
-hi cOperator            guifg=#C86020  ctermfg=166
-hi cStructure           guifg=#4A9090  ctermfg=72   gui=bold  " struct, union, enum
-hi cLabel               guifg=#C86020  ctermfg=166             " case, default labels
+call s:paint('cType', 'teal', '', 'bold', 'bold')
+call s:paint('cStorageClass', 'teal', '', 'bold', 'bold')
+call s:paint('cConditional', 'red', '')
+call s:paint('cRepeat', 'red', '')
+call s:paint('cOperator', 'orange', '')
+call s:paint('cStructure', 'teal', '', 'bold', 'bold')
+call s:paint('cLabel', 'orange', '')
 " C++ — types teal, modifiers violet, keywords red
-hi cppType              guifg=#4A9090  ctermfg=72   gui=bold  " std::string, std::vector etc
-hi cppStorageClass      guifg=#4A9090  ctermfg=72   gui=bold  " static, const, volatile
-hi cppModifier          guifg=#A06DC8  ctermfg=134            " virtual, override, final, explicit
-hi cppAccess            guifg=#E05252  ctermfg=203  gui=bold  " public, private, protected
-hi cppStatement         guifg=#E05252  ctermfg=203  gui=bold  " return, new, delete, throw
-hi cppStructure         guifg=#4A9090  ctermfg=72   gui=bold  " class, struct, namespace, template
-hi cppExceptions        guifg=#E05252  ctermfg=203            " try, catch, throw
-hi cppOperator          guifg=#C86020  ctermfg=166
-hi cppCast              guifg=#A06DC8  ctermfg=134            " static_cast, dynamic_cast etc
-hi cppBoolean           guifg=#A06DC8  ctermfg=134            " true, false
-hi cppRawStringDelimiter guifg=#D4A020 ctermfg=178
-hi cppNumber            guifg=#D4A020  ctermfg=178
+call s:paint('cppType', 'teal', '', 'bold', 'bold')
+call s:paint('cppStorageClass', 'teal', '', 'bold', 'bold')
+call s:paint('cppModifier', 'violet', '')
+call s:paint('cppAccess', 'red', '', 'bold', 'bold')
+call s:paint('cppStatement', 'red', '', 'bold', 'bold')
+call s:paint('cppStructure', 'teal', '', 'bold', 'bold')
+call s:paint('cppExceptions', 'red', '')
+call s:paint('cppOperator', 'orange', '')
+call s:paint('cppCast', 'violet', '')
+call s:paint('cppBoolean', 'violet', '')
+call s:paint('cppRawStringDelimiter', 'gold', '')
+call s:paint('cppNumber', 'gold', '')
 " Preprocessor
-hi cPreCondit           guifg=#7B4F9E  ctermfg=97
-hi cDefine              guifg=#A06DC8  ctermfg=134
-hi cInclude             guifg=#A06DC8  ctermfg=134
-hi cIncluded            guifg=#E8D080  ctermfg=222            " the <filename> in #include
+call s:paint('cPreCondit', 'violet', '')
+call s:paint('cDefine', 'violet', '')
+call s:paint('cInclude', 'violet', '')
+call s:paint('cIncluded', 'yellow', '')
 
 " ------------------------------------------------------------
 " Java
 " ------------------------------------------------------------
-hi javaType             guifg=#4A9090  ctermfg=72   gui=bold
-hi javaTypedef          guifg=#4A9090  ctermfg=72
-hi javaClassDecl        guifg=#E05252  ctermfg=203  gui=bold
-hi javaScopeDecl        guifg=#E05252  ctermfg=203  gui=bold
-hi javaStorageClass     guifg=#4A9090  ctermfg=72
-hi javaBoolean          guifg=#A06DC8  ctermfg=134
-hi javaConstant         guifg=#D4A020  ctermfg=178
-hi javaAnnotation       guifg=#A06DC8  ctermfg=134  gui=bold
-hi javaDocComment       guifg=#AE97CC  ctermfg=146  gui=italic
-hi javaDocTags          guifg=#5B8FD4  ctermfg=111  gui=italic
-hi javaDocParam         guifg=#8AB4E8  ctermfg=117  gui=italic
-hi javaLangObject       guifg=#4A9090  ctermfg=72
-hi javaOperator         guifg=#E05252  ctermfg=203
-hi javaExceptions       guifg=#E05252  ctermfg=203
-hi javaStatement        guifg=#E05252  ctermfg=203  gui=bold
+call s:paint('javaType', 'teal', '', 'bold', 'bold')
+call s:paint('javaTypedef', 'teal', '')
+call s:paint('javaClassDecl', 'red', '', 'bold', 'bold')
+call s:paint('javaScopeDecl', 'red', '', 'bold', 'bold')
+call s:paint('javaStorageClass', 'teal', '')
+call s:paint('javaBoolean', 'violet', '')
+call s:paint('javaConstant', 'gold', '')
+call s:paint('javaAnnotation', 'violet', '', 'bold', 'bold')
+call s:paint('javaDocComment', 'doc', '', 'italic', 'none')
+call s:paint('javaDocTags', 'iris', '', 'italic', 'none')
+call s:paint('javaDocParam', 'blue', '', 'italic', 'none')
+call s:paint('javaLangObject', 'teal', '')
+call s:paint('javaOperator', 'orange', '')
+call s:paint('javaExceptions', 'red', '')
+call s:paint('javaStatement', 'red', '', 'bold', 'bold')
 
 " ------------------------------------------------------------
 " Rust
 " ------------------------------------------------------------
-hi rustKeyword          guifg=#E05252  ctermfg=203  gui=bold
-hi rustModifier         guifg=#A06DC8  ctermfg=134
-hi rustStorage          guifg=#4A9090  ctermfg=72
-hi rustStructure        guifg=#4A9090  ctermfg=72   gui=bold
-hi rustType             guifg=#4A9090  ctermfg=72   gui=bold
-hi rustTrait            guifg=#4A9090  ctermfg=72   gui=bold
-hi rustEnum             guifg=#4A9090  ctermfg=72
-hi rustEnumVariant      guifg=#C86020  ctermfg=166
-hi rustMacro            guifg=#A06DC8  ctermfg=134  gui=bold
-hi rustMacroVariable    guifg=#C86020  ctermfg=166
-hi rustLifetime         guifg=#C86020  ctermfg=166  gui=italic
-hi rustLabel            guifg=#C86020  ctermfg=166
-hi rustSelf             guifg=#5B8FD4  ctermfg=111  gui=italic
-hi rustFuncName         guifg=#A06DC8  ctermfg=134  gui=bold
-hi rustSigil            guifg=#5B8FD4  ctermfg=111
-hi rustOperator         guifg=#C86020  ctermfg=166
-hi rustArrowCharacter   guifg=#C86020  ctermfg=166
-hi rustFatArrowCharacter guifg=#E05252 ctermfg=203
-hi rustString           guifg=#E8D080  ctermfg=222
-hi rustStringDelimiter  guifg=#D4A020  ctermfg=178
-hi rustNumber           guifg=#D4A020  ctermfg=178
-hi rustBoolean          guifg=#A06DC8  ctermfg=134
-hi rustAttribute        guifg=#A06DC8  ctermfg=134
-hi rustDerive           guifg=#A06DC8  ctermfg=134  gui=italic
-hi rustCommentLine      guifg=#9986BC  ctermfg=139  gui=italic
-hi rustCommentLineDoc   guifg=#AE97CC  ctermfg=146  gui=italic
+call s:paint('rustKeyword', 'red', '', 'bold', 'bold')
+call s:paint('rustModifier', 'violet', '')
+call s:paint('rustStorage', 'teal', '')
+call s:paint('rustStructure', 'teal', '', 'bold', 'bold')
+call s:paint('rustType', 'teal', '', 'bold', 'bold')
+call s:paint('rustTrait', 'teal', '', 'bold', 'bold')
+call s:paint('rustEnum', 'teal', '')
+call s:paint('rustEnumVariant', 'orange', '')
+call s:paint('rustMacro', 'violet', '', 'bold', 'bold')
+call s:paint('rustMacroVariable', 'blue', '')
+call s:paint('rustLifetime', 'orange', '', 'italic', 'none')
+call s:paint('rustLabel', 'orange', '')
+call s:paint('rustSelf', 'iris', '', 'italic', 'none')
+call s:paint('rustFuncName', 'violet', '', 'bold', 'bold')
+call s:paint('rustSigil', 'iris', '')
+call s:paint('rustOperator', 'orange', '')
+call s:paint('rustArrowCharacter', 'orange', '')
+call s:paint('rustFatArrowCharacter', 'orange', '')
+call s:paint('rustString', 'yellow', '')
+call s:paint('rustStringDelimiter', 'gold', '')
+call s:paint('rustNumber', 'gold', '')
+call s:paint('rustBoolean', 'violet', '')
+call s:paint('rustAttribute', 'violet', '')
+call s:paint('rustDerive', 'violet', '', 'italic', 'none')
+call s:paint('rustCommentLine', 'comment', '', 'italic', 'none')
+call s:paint('rustCommentLineDoc', 'doc', '', 'italic', 'none')
 
 " ------------------------------------------------------------
 " Go
 " ------------------------------------------------------------
-hi goKeyword            guifg=#E05252  ctermfg=203  gui=bold
-hi goDeclaration        guifg=#E05252  ctermfg=203  gui=bold
-hi goStatement          guifg=#E05252  ctermfg=203
-hi goDeclType           guifg=#4A9090  ctermfg=72   gui=bold
-hi goType               guifg=#4A9090  ctermfg=72
-hi goBuiltins           guifg=#A06DC8  ctermfg=134  gui=bold
-hi goBuiltinVariable    guifg=#8AB4E8  ctermfg=117
-hi goBoolean            guifg=#A06DC8  ctermfg=134
-hi goConst              guifg=#D4A020  ctermfg=178
-hi goVar                guifg=#8AB4E8  ctermfg=117
-hi goField              guifg=#8AB4E8  ctermfg=117
-hi goFunction           guifg=#A06DC8  ctermfg=134  gui=bold
-hi goMethod             guifg=#A06DC8  ctermfg=134  gui=bold
-hi goPackage            guifg=#A06DC8  ctermfg=134
-hi goImport             guifg=#A06DC8  ctermfg=134
-hi goOperator           guifg=#C86020  ctermfg=166
-hi goSignedInts         guifg=#4A9090  ctermfg=72
-hi goUnsignedInts       guifg=#4A9090  ctermfg=72
-hi goFloats             guifg=#4A9090  ctermfg=72
-hi goComplexes          guifg=#4A9090  ctermfg=72
-hi goFormatSpecifier    guifg=#4A9090  ctermfg=72
-hi goVarArgs            guifg=#C86020  ctermfg=166
-hi goReceiverType       guifg=#4A9090  ctermfg=72   gui=italic
-hi goEscapeC            guifg=#C86020  ctermfg=166
+call s:paint('goKeyword', 'red', '', 'bold', 'bold')
+call s:paint('goDeclaration', 'red', '', 'bold', 'bold')
+call s:paint('goStatement', 'red', '')
+call s:paint('goDeclType', 'teal', '', 'bold', 'bold')
+call s:paint('goType', 'teal', '')
+call s:paint('goBuiltins', 'violet', '', 'bold', 'bold')
+call s:paint('goBuiltinVariable', 'blue', '')
+call s:paint('goBoolean', 'violet', '')
+call s:paint('goConst', 'gold', '')
+call s:paint('goVar', 'blue', '')
+call s:paint('goField', 'blue', '')
+call s:paint('goFunction', 'violet', '', 'bold', 'bold')
+call s:paint('goMethod', 'violet', '', 'bold', 'bold')
+call s:paint('goPackage', 'violet', '')
+call s:paint('goImport', 'violet', '')
+call s:paint('goOperator', 'orange', '')
+call s:paint('goSignedInts', 'teal', '')
+call s:paint('goUnsignedInts', 'teal', '')
+call s:paint('goFloats', 'teal', '')
+call s:paint('goComplexes', 'teal', '')
+call s:paint('goFormatSpecifier', 'teal', '')
+call s:paint('goVarArgs', 'orange', '')
+call s:paint('goReceiverType', 'teal', '', 'italic', 'none')
+call s:paint('goEscapeC', 'orange', '')
 
 " ------------------------------------------------------------
 " Pascal / Delphi
 " ------------------------------------------------------------
-hi pascalKeyword        guifg=#E05252  ctermfg=203  gui=bold
-hi pascalString         guifg=#E8D080  ctermfg=222
-hi pascalNumber         guifg=#D4A020  ctermfg=178
-hi pascalFloat          guifg=#D4A020  ctermfg=178
-hi pascalType           guifg=#4A9090  ctermfg=72   gui=bold
-hi pascalBoolean        guifg=#A06DC8  ctermfg=134
-hi pascalOperator       guifg=#D4C8E8  ctermfg=189
-hi pascalLabel          guifg=#C86020  ctermfg=166
-hi pascalFunction       guifg=#A06DC8  ctermfg=134  gui=bold
-hi pascalProcedure      guifg=#A06DC8  ctermfg=134  gui=bold
-hi pascalIdentifier     guifg=#8AB4E8  ctermfg=117
-hi pascalSymbol         guifg=#5B8FD4  ctermfg=111
-hi pascalPreProc        guifg=#A06DC8  ctermfg=134
-hi pascalTodo           guifg=#0D0918  guibg=#D4A020  ctermfg=232  ctermbg=178  gui=bold
+call s:paint('pascalKeyword', 'red', '', 'bold', 'bold')
+call s:paint('pascalString', 'yellow', '')
+call s:paint('pascalNumber', 'gold', '')
+call s:paint('pascalFloat', 'gold', '')
+call s:paint('pascalType', 'teal', '', 'bold', 'bold')
+call s:paint('pascalBoolean', 'violet', '')
+call s:paint('pascalOperator', 'orange', '')
+call s:paint('pascalLabel', 'orange', '')
+call s:paint('pascalFunction', 'violet', '', 'bold', 'bold')
+call s:paint('pascalProcedure', 'violet', '', 'bold', 'bold')
+call s:paint('pascalIdentifier', 'blue', '')
+call s:paint('pascalSymbol', 'iris', '')
+call s:paint('pascalPreProc', 'violet', '')
+call s:paint('pascalTodo', 'void', 'gold', 'bold', 'bold')
 
 " ------------------------------------------------------------
 " JSON
 " ------------------------------------------------------------
-hi jsonKeyword          guifg=#8AB4E8  ctermfg=117
-hi jsonString           guifg=#E8D080  ctermfg=222
-hi jsonBoolean          guifg=#A06DC8  ctermfg=134
-hi jsonNull             guifg=#A06DC8  ctermfg=134
-hi jsonNumber           guifg=#D4A020  ctermfg=178
-hi jsonBraces           guifg=#D4C8E8  ctermfg=189
-hi jsonBrackets         guifg=#C86020  ctermfg=166
-hi jsonComma            guifg=#D4C8E8  ctermfg=189
-hi jsonQuote            guifg=#AE97CC  ctermfg=146
-hi jsonNoise            guifg=#D4C8E8  ctermfg=189
+call s:paint('jsonKeyword', 'blue', '')
+call s:paint('jsonString', 'yellow', '')
+call s:paint('jsonBoolean', 'violet', '')
+call s:paint('jsonNull', 'violet', '')
+call s:paint('jsonNumber', 'gold', '')
+call s:paint('jsonBraces', 'text', '')
+call s:paint('jsonBrackets', 'orange', '')
+call s:paint('jsonComma', 'text', '')
+call s:paint('jsonQuote', 'doc', '')
+call s:paint('jsonNoise', 'text', '')
 
 " ------------------------------------------------------------
 " YAML
 " ------------------------------------------------------------
-hi yamlKey              guifg=#8AB4E8  ctermfg=117  gui=bold
-hi yamlAnchor           guifg=#A06DC8  ctermfg=134
-hi yamlAlias            guifg=#4A9090  ctermfg=72
-hi yamlDocumentStart    guifg=#E05252  ctermfg=203  gui=bold
-hi yamlDocumentEnd      guifg=#E05252  ctermfg=203  gui=bold
-hi yamlBlockCollectionItemStart guifg=#C86020 ctermfg=166
-hi yamlFlowIndicator    guifg=#D4C8E8  ctermfg=189
-hi yamlBool             guifg=#A06DC8  ctermfg=134
-hi yamlNull             guifg=#A06DC8  ctermfg=134
-hi yamlInteger          guifg=#D4A020  ctermfg=178
-hi yamlFloat            guifg=#D4A020  ctermfg=178
-hi yamlString           guifg=#E8D080  ctermfg=222
-hi yamlPlainScalar      guifg=#D4C8E8  ctermfg=189
-hi yamlComment          guifg=#9986BC  ctermfg=139  gui=italic
-hi yamlTag              guifg=#C86020  ctermfg=166
+call s:paint('yamlKey', 'blue', '', 'bold', 'bold')
+call s:paint('yamlAnchor', 'violet', '')
+call s:paint('yamlAlias', 'teal', '')
+call s:paint('yamlDocumentStart', 'red', '', 'bold', 'bold')
+call s:paint('yamlDocumentEnd', 'red', '', 'bold', 'bold')
+call s:paint('yamlBlockCollectionItemStart', 'orange', '')
+call s:paint('yamlFlowIndicator', 'text', '')
+call s:paint('yamlBool', 'violet', '')
+call s:paint('yamlNull', 'violet', '')
+call s:paint('yamlInteger', 'gold', '')
+call s:paint('yamlFloat', 'gold', '')
+call s:paint('yamlString', 'yellow', '')
+call s:paint('yamlPlainScalar', 'text', '')
+call s:paint('yamlComment', 'comment', '', 'italic', 'none')
+call s:paint('yamlTag', 'orange', '')
 
 " ------------------------------------------------------------
 " Markdown
 " ------------------------------------------------------------
-hi markdownH1               guifg=#F4F0E8  ctermfg=231  gui=bold  cterm=bold
-hi markdownH2               guifg=#E8D080  ctermfg=222  gui=bold  cterm=bold
-hi markdownH3               guifg=#D4A020  ctermfg=178  gui=bold
-hi markdownH4               guifg=#C86020  ctermfg=166  gui=bold
-hi markdownH5               guifg=#E05252  ctermfg=203
-hi markdownH6               guifg=#A06DC8  ctermfg=134
-hi markdownHeadingDelimiter guifg=#E05252  ctermfg=203  gui=bold
-hi markdownBold             guifg=#F4F0E8  ctermfg=231  gui=bold  cterm=bold
-hi markdownItalic           guifg=#E8D080  ctermfg=222  gui=italic
-hi markdownBoldItalic       guifg=#F4F0E8  ctermfg=231  gui=bold,italic
-hi markdownCode             guifg=#4A9090  ctermfg=72   guibg=#1A0F2E  ctermbg=234
-hi markdownCodeBlock        guifg=#4A9090  ctermfg=72
-hi markdownCodeDelimiter    guifg=#D4A020  ctermfg=178
-hi markdownBlockquote       guifg=#AE97CC  ctermfg=146  gui=italic
-hi markdownListMarker       guifg=#E05252  ctermfg=203  gui=bold
-hi markdownOrderedListMarker guifg=#C86020 ctermfg=166  gui=bold
-hi markdownRule             guifg=#89769F  ctermfg=103
-hi markdownLinkText         guifg=#8AB4E8  ctermfg=117  gui=underline
-hi markdownLinkDelimiter    guifg=#89769F  ctermfg=103
-hi markdownUrl              guifg=#5B8FD4  ctermfg=111  gui=underline
-hi markdownUrlTitle         guifg=#E8D080  ctermfg=222
-hi markdownIdDeclaration    guifg=#A06DC8  ctermfg=134
-hi markdownId               guifg=#D4A020  ctermfg=178
-hi markdownAutomaticLink    guifg=#5B8FD4  ctermfg=111  gui=underline
+call s:paint('markdownH1', 'bright', '', 'bold', 'bold')
+call s:paint('markdownH2', 'yellow', '', 'bold', 'bold')
+call s:paint('markdownH3', 'gold', '', 'bold', 'bold')
+call s:paint('markdownH4', 'orange', '', 'bold', 'bold')
+call s:paint('markdownH5', 'red', '')
+call s:paint('markdownH6', 'violet', '')
+call s:paint('markdownHeadingDelimiter', 'red', '', 'bold', 'bold')
+call s:paint('markdownBold', 'bright', '', 'bold', 'bold')
+call s:paint('markdownItalic', 'yellow', '', 'italic', 'none')
+call s:paint('markdownBoldItalic', 'bright', '', 'bold,italic', 'bold,')
+call s:paint('markdownCode', 'teal', 'line')
+call s:paint('markdownCodeBlock', 'teal', '')
+call s:paint('markdownCodeDelimiter', 'gold', '')
+call s:paint('markdownBlockquote', 'doc', '', 'italic', 'none')
+call s:paint('markdownListMarker', 'red', '', 'bold', 'bold')
+call s:paint('markdownOrderedListMarker', 'orange', '', 'bold', 'bold')
+call s:paint('markdownRule', 'dust', '')
+call s:paint('markdownLinkText', 'blue', '', 'underline', 'underline')
+call s:paint('markdownLinkDelimiter', 'dust', '')
+call s:paint('markdownUrl', 'iris', '', 'underline', 'underline')
+call s:paint('markdownUrlTitle', 'yellow', '')
+call s:paint('markdownIdDeclaration', 'violet', '')
+call s:paint('markdownId', 'gold', '')
+call s:paint('markdownAutomaticLink', 'iris', '', 'underline', 'underline')
 
 " ------------------------------------------------------------
 " BASH / Shell
 " ------------------------------------------------------------
-hi bashStatement        guifg=#E05252  ctermfg=203  gui=bold
-hi shStatement          guifg=#E05252  ctermfg=203  gui=bold
-hi shCommandSub         guifg=#4A9090  ctermfg=72
-hi shDeref              guifg=#C86020  ctermfg=166
-hi shVariable           guifg=#8AB4E8  ctermfg=117
-hi shVarAssign          guifg=#8AB4E8  ctermfg=117
-hi shSpecialVar         guifg=#C86020  ctermfg=166  gui=bold
-hi shOperator           guifg=#C86020  ctermfg=166
-hi shOption             guifg=#D4C8E8  ctermfg=189
-hi shPipe               guifg=#E05252  ctermfg=203
-hi shCtrlSeq            guifg=#C86020  ctermfg=166
-hi shRange              guifg=#D4A020  ctermfg=178
-hi shTestOpr            guifg=#D4C8E8  ctermfg=189
-hi shCmdSubRegion       guifg=#4A9090  ctermfg=72
-hi shFunctionKey        guifg=#E05252  ctermfg=203  gui=bold
-hi shFunction           guifg=#A06DC8  ctermfg=134  gui=bold
-hi shHereDoc            guifg=#E8D080  ctermfg=222
-hi shQuote              guifg=#E8D080  ctermfg=222
-hi shDoubleQuote        guifg=#E8D080  ctermfg=222
-hi shSingleQuote        guifg=#E8D080  ctermfg=222
-hi shComment            guifg=#9986BC  ctermfg=139  gui=italic
+call s:paint('bashStatement', 'red', '', 'bold', 'bold')
+call s:paint('shStatement', 'red', '', 'bold', 'bold')
+call s:paint('shCommandSub', 'teal', '')
+call s:paint('shDeref', 'blue', '')
+call s:paint('shVariable', 'blue', '')
+call s:paint('shVarAssign', 'blue', '')
+call s:paint('shSpecialVar', 'blue', '', 'bold', 'bold')
+call s:paint('shOperator', 'orange', '')
+call s:paint('shOption', 'text', '')
+call s:paint('shPipe', 'red', '')
+call s:paint('shCtrlSeq', 'orange', '')
+call s:paint('shRange', 'gold', '')
+call s:paint('shTestOpr', 'orange', '')
+call s:paint('shCmdSubRegion', 'teal', '')
+call s:paint('shFunctionKey', 'red', '', 'bold', 'bold')
+call s:paint('shFunction', 'violet', '', 'bold', 'bold')
+call s:paint('shHereDoc', 'yellow', '')
+call s:paint('shQuote', 'yellow', '')
+call s:paint('shDoubleQuote', 'yellow', '')
+call s:paint('shSingleQuote', 'yellow', '')
+call s:paint('shComment', 'comment', '', 'italic', 'none')
 
 " ------------------------------------------------------------
 " PowerShell
 " ------------------------------------------------------------
-hi ps1Keyword           guifg=#E05252  ctermfg=203  gui=bold
-hi ps1Function          guifg=#A06DC8  ctermfg=134  gui=bold
-hi ps1Variable          guifg=#C86020  ctermfg=166
-hi ps1Boolean           guifg=#A06DC8  ctermfg=134
-hi ps1Number            guifg=#D4A020  ctermfg=178
-hi ps1String            guifg=#E8D080  ctermfg=222
-hi ps1Type              guifg=#4A9090  ctermfg=72   gui=bold
-hi ps1CmdletBinding     guifg=#A06DC8  ctermfg=134
-hi ps1Comment           guifg=#9986BC  ctermfg=139  gui=italic
-hi ps1CommentDoc        guifg=#AE97CC  ctermfg=146  gui=italic
-hi ps1Operator          guifg=#C86020  ctermfg=166
-hi ps1BuiltIn           guifg=#4A9090  ctermfg=72
-hi ps1Cmdlet            guifg=#A06DC8  ctermfg=134
-hi ps1Constant          guifg=#D4A020  ctermfg=178
-hi ps1Escape            guifg=#C86020  ctermfg=166
+call s:paint('ps1Keyword', 'red', '', 'bold', 'bold')
+call s:paint('ps1Function', 'violet', '', 'bold', 'bold')
+call s:paint('ps1Variable', 'blue', '')
+call s:paint('ps1Boolean', 'violet', '')
+call s:paint('ps1Number', 'gold', '')
+call s:paint('ps1String', 'yellow', '')
+call s:paint('ps1Type', 'teal', '', 'bold', 'bold')
+call s:paint('ps1CmdletBinding', 'violet', '')
+call s:paint('ps1Comment', 'comment', '', 'italic', 'none')
+call s:paint('ps1CommentDoc', 'doc', '', 'italic', 'none')
+call s:paint('ps1Operator', 'orange', '')
+call s:paint('ps1BuiltIn', 'teal', '')
+call s:paint('ps1Cmdlet', 'violet', '')
+call s:paint('ps1Constant', 'gold', '')
+call s:paint('ps1Escape', 'orange', '')
 
 " ------------------------------------------------------------
 " LISP (Common Lisp, Emacs Lisp)
 " ------------------------------------------------------------
-hi lispKey              guifg=#E05252  ctermfg=203  gui=bold
-hi lispFunc             guifg=#A06DC8  ctermfg=134  gui=bold
-hi lispVar              guifg=#8AB4E8  ctermfg=117
-hi lispDecl             guifg=#E05252  ctermfg=203  gui=bold
-hi lispSymbol           guifg=#5B8FD4  ctermfg=111
-hi lispAtom             guifg=#D4A020  ctermfg=178
-hi lispString           guifg=#E8D080  ctermfg=222
-hi lispNumber           guifg=#D4A020  ctermfg=178
-hi lispSpecial          guifg=#A06DC8  ctermfg=134
-hi lispBracket          guifg=#C86020  ctermfg=166
-hi lispList             guifg=#D4C8E8  ctermfg=189
-hi lispBarSymbol        guifg=#4A9090  ctermfg=72
-hi lispComment          guifg=#9986BC  ctermfg=139  gui=italic
-hi lispCommentString    guifg=#AE97CC  ctermfg=146  gui=italic
+call s:paint('lispKey', 'red', '', 'bold', 'bold')
+call s:paint('lispFunc', 'violet', '', 'bold', 'bold')
+call s:paint('lispVar', 'blue', '')
+call s:paint('lispDecl', 'red', '', 'bold', 'bold')
+call s:paint('lispSymbol', 'iris', '')
+call s:paint('lispAtom', 'gold', '')
+call s:paint('lispString', 'yellow', '')
+call s:paint('lispNumber', 'gold', '')
+call s:paint('lispSpecial', 'violet', '')
+call s:paint('lispBracket', 'orange', '')
+call s:paint('lispList', 'text', '')
+call s:paint('lispBarSymbol', 'iris', '')
+call s:paint('lispComment', 'comment', '', 'italic', 'none')
+call s:paint('lispCommentString', 'doc', '', 'italic', 'none')
 
 " ------------------------------------------------------------
 " Scheme (Racket, Guile, R7RS)
 " ------------------------------------------------------------
-hi schemeKeyword        guifg=#E05252  ctermfg=203  gui=bold
-hi schemeSyntax         guifg=#A06DC8  ctermfg=134  gui=bold
-hi schemeFunc           guifg=#A06DC8  ctermfg=134  gui=bold
-hi schemeBoolean        guifg=#A06DC8  ctermfg=134
-hi schemeNumber         guifg=#D4A020  ctermfg=178
-hi schemeString         guifg=#E8D080  ctermfg=222
-hi schemeCharacter      guifg=#C86020  ctermfg=166
-hi schemeSymbol         guifg=#5B8FD4  ctermfg=111
-hi schemeVector         guifg=#4A9090  ctermfg=72
-hi schemeParen          guifg=#C86020  ctermfg=166
-hi schemeComment        guifg=#9986BC  ctermfg=139  gui=italic
-hi racketKeyword        guifg=#E05252  ctermfg=203  gui=bold
-hi racketSyntax         guifg=#A06DC8  ctermfg=134
-hi racketFunc           guifg=#A06DC8  ctermfg=134  gui=bold
+call s:paint('schemeKeyword', 'red', '', 'bold', 'bold')
+call s:paint('schemeSyntax', 'violet', '', 'bold', 'bold')
+call s:paint('schemeFunc', 'violet', '', 'bold', 'bold')
+call s:paint('schemeBoolean', 'violet', '')
+call s:paint('schemeNumber', 'gold', '')
+call s:paint('schemeString', 'yellow', '')
+call s:paint('schemeCharacter', 'orange', '')
+call s:paint('schemeSymbol', 'iris', '')
+call s:paint('schemeVector', 'teal', '')
+call s:paint('schemeParen', 'orange', '')
+call s:paint('schemeComment', 'comment', '', 'italic', 'none')
+call s:paint('racketKeyword', 'red', '', 'bold', 'bold')
+call s:paint('racketSyntax', 'violet', '')
+call s:paint('racketFunc', 'violet', '', 'bold', 'bold')
 
 " ------------------------------------------------------------
 " Vim script
 " ------------------------------------------------------------
-hi vimCommand           guifg=#E05252  ctermfg=203  gui=bold
-hi vimVar               guifg=#8AB4E8  ctermfg=117
-hi vimString            guifg=#E8D080  ctermfg=222
-hi vimOption            guifg=#5B8FD4  ctermfg=111
-hi vimAutoCmd           guifg=#A06DC8  ctermfg=134
-hi vimFunction          guifg=#A06DC8  ctermfg=134  gui=bold
-hi vimUserFunc          guifg=#A06DC8  ctermfg=134
-hi vimHighlight         guifg=#4A9090  ctermfg=72
-hi vimGroup             guifg=#5B8FD4  ctermfg=111
-hi vimHiGroup           guifg=#5B8FD4  ctermfg=111
-hi vimSet               guifg=#C86020  ctermfg=166
-hi vimSetEqual          guifg=#D4C8E8  ctermfg=189
-hi vimCommentTitle      guifg=#AE97CC  ctermfg=146  gui=italic,bold
-hi vimContinue          guifg=#9986BC  ctermfg=139
+call s:paint('vimCommand', 'red', '', 'bold', 'bold')
+call s:paint('vimVar', 'blue', '')
+call s:paint('vimString', 'yellow', '')
+call s:paint('vimOption', 'iris', '')
+call s:paint('vimAutoCmd', 'violet', '')
+call s:paint('vimFunction', 'violet', '', 'bold', 'bold')
+call s:paint('vimUserFunc', 'violet', '')
+call s:paint('vimHighlight', 'teal', '')
+call s:paint('vimGroup', 'iris', '')
+call s:paint('vimHiGroup', 'iris', '')
+call s:paint('vimSet', 'orange', '')
+call s:paint('vimSetEqual', 'orange', '')
+call s:paint('vimCommentTitle', 'doc', '', 'italic,bold', 'bold')
+call s:paint('vimContinue', 'comment', '')
 
 " ------------------------------------------------------------
 " HTML / HTML5
 " ------------------------------------------------------------
-hi htmlTag              guifg=#89769F  ctermfg=103
-hi htmlEndTag           guifg=#89769F  ctermfg=103
-hi htmlTagName          guifg=#E05252  ctermfg=203  gui=bold
-hi htmlSpecialTagName   guifg=#E05252  ctermfg=203  gui=bold
-hi htmlArg              guifg=#8AB4E8  ctermfg=117
-hi htmlString           guifg=#E8D080  ctermfg=222
-hi htmlValue            guifg=#E8D080  ctermfg=222
-hi htmlTitle            guifg=#F4F0E8  ctermfg=231  gui=bold
-hi htmlH1               guifg=#F4F0E8  ctermfg=231  gui=bold
-hi htmlH2               guifg=#E8D080  ctermfg=222  gui=bold
-hi htmlH3               guifg=#D4A020  ctermfg=178  gui=bold
-hi htmlH4               guifg=#C86020  ctermfg=166
-hi htmlH5               guifg=#E05252  ctermfg=203
-hi htmlH6               guifg=#A06DC8  ctermfg=134
-hi htmlLink             guifg=#5B8FD4  ctermfg=111  gui=underline
-hi htmlBold             guifg=#F4F0E8  ctermfg=231  gui=bold
-hi htmlItalic           guifg=#E8D080  ctermfg=222  gui=italic
-hi htmlBoldItalic       guifg=#F4F0E8  ctermfg=231  gui=bold,italic
-hi htmlComment          guifg=#9986BC  ctermfg=139  gui=italic
-hi htmlCommentPart      guifg=#9986BC  ctermfg=139  gui=italic
-hi htmlSpecialChar      guifg=#C86020  ctermfg=166
-hi htmlEvent            guifg=#A06DC8  ctermfg=134
-hi htmlCSSStyleComment  guifg=#9986BC  ctermfg=139  gui=italic
-hi htmlScriptTag        guifg=#89769F  ctermfg=103
-hi htmlPreStmt          guifg=#A06DC8  ctermfg=134
-hi htmlPreAttr          guifg=#8AB4E8  ctermfg=117
-hi htmlPreError         guifg=#E05252  ctermfg=203
+call s:paint('htmlTag', 'dust', '')
+call s:paint('htmlEndTag', 'dust', '')
+call s:paint('htmlTagName', 'red', '', 'bold', 'bold')
+call s:paint('htmlSpecialTagName', 'red', '', 'bold', 'bold')
+call s:paint('htmlArg', 'blue', '')
+call s:paint('htmlString', 'yellow', '')
+call s:paint('htmlValue', 'yellow', '')
+call s:paint('htmlTitle', 'bright', '', 'bold', 'bold')
+call s:paint('htmlH1', 'bright', '', 'bold', 'bold')
+call s:paint('htmlH2', 'yellow', '', 'bold', 'bold')
+call s:paint('htmlH3', 'gold', '', 'bold', 'bold')
+call s:paint('htmlH4', 'orange', '')
+call s:paint('htmlH5', 'red', '')
+call s:paint('htmlH6', 'violet', '')
+call s:paint('htmlLink', 'iris', '', 'underline', 'underline')
+call s:paint('htmlBold', 'bright', '', 'bold', 'bold')
+call s:paint('htmlItalic', 'yellow', '', 'italic', 'none')
+call s:paint('htmlBoldItalic', 'bright', '', 'bold,italic', 'bold,')
+call s:paint('htmlComment', 'comment', '', 'italic', 'none')
+call s:paint('htmlCommentPart', 'comment', '', 'italic', 'none')
+call s:paint('htmlSpecialChar', 'orange', '')
+call s:paint('htmlEvent', 'violet', '')
+call s:paint('htmlCSSStyleComment', 'comment', '', 'italic', 'none')
+call s:paint('htmlScriptTag', 'dust', '')
+call s:paint('htmlPreStmt', 'violet', '')
+call s:paint('htmlPreAttr', 'blue', '')
+call s:paint('htmlPreError', 'red', '')
 
 " ------------------------------------------------------------
 " CSS / SCSS / SASS
 " ------------------------------------------------------------
-hi cssTagName           guifg=#E05252  ctermfg=203  gui=bold
-hi cssClassName         guifg=#E8D080  ctermfg=222  gui=bold
-hi cssClassNameDot      guifg=#D4A020  ctermfg=178
-hi cssIdentifier        guifg=#E8D080  ctermfg=222
-hi cssIdChar            guifg=#C86020  ctermfg=166
-hi cssPseudoClassId     guifg=#A06DC8  ctermfg=134
-hi cssPseudoClassFn     guifg=#A06DC8  ctermfg=134
-hi cssPseudoClass       guifg=#A06DC8  ctermfg=134
-hi cssAtRule            guifg=#E05252  ctermfg=203  gui=bold
-hi cssAtKeyword         guifg=#E05252  ctermfg=203  gui=bold
-hi cssMediaType         guifg=#4A9090  ctermfg=72
-hi cssProperty          guifg=#8AB4E8  ctermfg=117
-hi cssValueLength       guifg=#D4A020  ctermfg=178
-hi cssValueNumber       guifg=#D4A020  ctermfg=178
-hi cssValueAngle        guifg=#D4A020  ctermfg=178
-hi cssValueTime         guifg=#D4A020  ctermfg=178
-hi cssValueFrequency    guifg=#D4A020  ctermfg=178
-hi cssValueInteger      guifg=#D4A020  ctermfg=178
-hi cssColor             guifg=#4A9090  ctermfg=72
-hi cssColorProp         guifg=#4A9090  ctermfg=72
-hi cssStringQ           guifg=#E8D080  ctermfg=222
-hi cssStringQQ          guifg=#E8D080  ctermfg=222
-hi cssURL               guifg=#5B8FD4  ctermfg=111  gui=underline
-hi cssImportant         guifg=#E05252  ctermfg=203  gui=bold
-hi cssBraces            guifg=#D4C8E8  ctermfg=189
-hi cssBracket           guifg=#D4C8E8  ctermfg=189
-hi cssUnitDecorators    guifg=#C86020  ctermfg=166
-hi cssFunctionName      guifg=#A06DC8  ctermfg=134
-hi cssFunctionComma     guifg=#D4C8E8  ctermfg=189
-hi cssComment           guifg=#9986BC  ctermfg=139  gui=italic
-hi cssVendor            guifg=#7B4F9E  ctermfg=97
-hi cssDefinition        guifg=#8AB4E8  ctermfg=117
-hi cssNoise             guifg=#89769F  ctermfg=103
-hi cssSelectorOp        guifg=#C86020  ctermfg=166
-hi cssSelectorOp2       guifg=#C86020  ctermfg=166
-hi cssAnimationProp     guifg=#8AB4E8  ctermfg=117
-hi cssTransitionProp    guifg=#8AB4E8  ctermfg=117
+call s:paint('cssTagName', 'red', '', 'bold', 'bold')
+call s:paint('cssClassName', 'yellow', '', 'bold', 'bold')
+call s:paint('cssClassNameDot', 'gold', '')
+call s:paint('cssIdentifier', 'yellow', '')
+call s:paint('cssIdChar', 'orange', '')
+call s:paint('cssPseudoClassId', 'violet', '')
+call s:paint('cssPseudoClassFn', 'violet', '')
+call s:paint('cssPseudoClass', 'violet', '')
+call s:paint('cssAtRule', 'red', '', 'bold', 'bold')
+call s:paint('cssAtKeyword', 'red', '', 'bold', 'bold')
+call s:paint('cssMediaType', 'teal', '')
+call s:paint('cssProperty', 'blue', '')
+call s:paint('cssValueLength', 'gold', '')
+call s:paint('cssValueNumber', 'gold', '')
+call s:paint('cssValueAngle', 'gold', '')
+call s:paint('cssValueTime', 'gold', '')
+call s:paint('cssValueFrequency', 'gold', '')
+call s:paint('cssValueInteger', 'gold', '')
+call s:paint('cssColor', 'teal', '')
+call s:paint('cssColorProp', 'teal', '')
+call s:paint('cssStringQ', 'yellow', '')
+call s:paint('cssStringQQ', 'yellow', '')
+call s:paint('cssURL', 'iris', '', 'underline', 'underline')
+call s:paint('cssImportant', 'red', '', 'bold', 'bold')
+call s:paint('cssBraces', 'text', '')
+call s:paint('cssBracket', 'text', '')
+call s:paint('cssUnitDecorators', 'orange', '')
+call s:paint('cssFunctionName', 'violet', '')
+call s:paint('cssFunctionComma', 'text', '')
+call s:paint('cssComment', 'comment', '', 'italic', 'none')
+call s:paint('cssVendor', 'violet', '')
+call s:paint('cssDefinition', 'blue', '')
+call s:paint('cssNoise', 'dust', '')
+call s:paint('cssSelectorOp', 'orange', '')
+call s:paint('cssSelectorOp2', 'orange', '')
+call s:paint('cssAnimationProp', 'blue', '')
+call s:paint('cssTransitionProp', 'blue', '')
 " SCSS extras
-hi scssVariable         guifg=#C86020  ctermfg=166
-hi scssVariableAssignment guifg=#D4C8E8 ctermfg=189
-hi scssMixinName        guifg=#8AB4E8  ctermfg=117  gui=bold
-hi scssInclude          guifg=#A06DC8  ctermfg=134
-hi scssExtend           guifg=#A06DC8  ctermfg=134
-hi scssReturn           guifg=#E05252  ctermfg=203
-hi scssDefault          guifg=#A06DC8  ctermfg=134
-hi scssNestedProperty   guifg=#8AB4E8  ctermfg=117
-hi scssComment          guifg=#9986BC  ctermfg=139  gui=italic
+call s:paint('scssVariable', 'blue', '')
+call s:paint('scssVariableAssignment', 'text', '')
+call s:paint('scssMixinName', 'violet', '', 'bold', 'bold')
+call s:paint('scssInclude', 'violet', '')
+call s:paint('scssExtend', 'violet', '')
+call s:paint('scssReturn', 'red', '')
+call s:paint('scssDefault', 'violet', '')
+call s:paint('scssNestedProperty', 'blue', '')
+call s:paint('scssComment', 'comment', '', 'italic', 'none')
 
 " ============================================================
 " GIT / SIGNS (GitGutter, Signify etc.)
 " ============================================================
-hi GitGutterAdd         guifg=#4A9090  ctermfg=72
-hi GitGutterChange      guifg=#D4A020  ctermfg=178
-hi GitGutterDelete      guifg=#E05252  ctermfg=203
-hi SignifySignAdd        guifg=#4A9090  ctermfg=72
-hi SignifySignChange     guifg=#D4A020  ctermfg=178
-hi SignifySignDelete     guifg=#E05252  ctermfg=203
+call s:paint('GitGutterAdd', 'teal', '')
+call s:paint('GitGutterChange', 'gold', '')
+call s:paint('GitGutterDelete', 'red', '')
+call s:paint('SignifySignAdd', 'teal', '')
+call s:paint('SignifySignChange', 'gold', '')
+call s:paint('SignifySignDelete', 'red', '')

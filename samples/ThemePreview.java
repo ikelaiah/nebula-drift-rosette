@@ -23,8 +23,8 @@ public class ThemePreview {
 
     public static void main(String[] args) {
         List<PaletteEntry> entries = List.of(
-            new PaletteEntry("stellar_red", "#C43030", true),
-            new PaletteEntry("stardust", "#4A3A6A", false),
+            new PaletteEntry("stellar_red", "#E05252", true),
+            new PaletteEntry("stardust", "#9986BC", false),
             new PaletteEntry("celestial_blue", "#8AB4E8", true),
             new PaletteEntry("violet_flame", "#A06DC8", true)
         );
