@@ -30,9 +30,10 @@ jobs:
 
           mkdir dist
           archive="nebula-drift-rosette-$version.zip"
-          git archive --format=zip -o "dist/$archive" HEAD colors LICENSE
+          git archive --format=zip -o "dist/$archive" HEAD colors lua LICENSE
           unzip -q "dist/$archive" -d "$RUNNER_TEMP/plugin"
           diff -r colors "$RUNNER_TEMP/plugin/colors"
+          diff -r lua "$RUNNER_TEMP/plugin/lua"
           cmp LICENSE "$RUNNER_TEMP/plugin/LICENSE"
           cp colors/nebula_drift_rosette.vim dist/
           cd dist

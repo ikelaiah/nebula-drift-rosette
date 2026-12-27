@@ -51,9 +51,10 @@ jobs:
 
           # Only install files from the ZIP. Keep the tests and samples from the tag.
           mkdir -p installed/colors
-          git ls-files colors LICENSE | sort > "$downloads/expected"
+          git ls-files colors lua LICENSE | sort > "$downloads/expected"
           unzip -Z1 "$downloads/$archive" | grep -v '/$' | sort | diff -u "$downloads/expected" -
           while IFS= read -r path; do
+            mkdir -p "installed/$(dirname "$path")"
             unzip -p "$downloads/$archive" "$path" > "installed/$path"
             cmp "$path" "installed/$path"
           done < "$downloads/expected"

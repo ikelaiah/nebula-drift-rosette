@@ -910,3 +910,139 @@ call s:paint('GitGutterDelete', 'red', '')
 call s:paint('SignifySignAdd', 'teal', '')
 call s:paint('SignifySignChange', 'gold', '')
 call s:paint('SignifySignDelete', 'red', '')
+
+" Neovim UI and optional plugin groups. No plugin is loaded by the theme.
+if has('nvim')
+  call s:paint('NormalFloat', 'text', 'panel')
+  call s:paint('FloatBorder', 'doc', 'panel')
+  call s:paint('FloatTitle', 'blue', 'panel', 'bold', 'bold')
+  call s:paint('FloatFooter', 'doc', 'panel')
+  call s:paint('PmenuKind', 'violet', 'panel')
+  call s:paint('PmenuExtra', 'doc', 'panel')
+  call s:paint('PmenuMatch', 'gold', 'panel', 'bold', 'bold')
+  call s:paint('PmenuMatchSel', 'bright', 'purple', 'bold,underline', 'bold,underline')
+  call s:paint('RosetteAccent', 'blue', '')
+  call s:paint('RosetteHint', 'teal', '')
+  call s:paint('RosetteMuted', 'dust', '')
+  call s:paint('RosetteFocus', 'orange', '')
+  call s:paint('DiagnosticError', 'red', '')
+  call s:paint('DiagnosticWarn', 'orange', '')
+  call s:paint('DiagnosticInfo', 'blue', '')
+  call s:paint('DiagnosticHint', 'teal', '')
+  call s:paint('DiagnosticOk', 'teal', '')
+  call s:paint('GitSignsAdd', 'teal', '')
+  call s:paint('GitSignsChange', 'gold', '')
+  call s:paint('GitSignsDelete', 'red', '')
+  call s:paint('DiagnosticUnderlineError', '', '', 'undercurl', 'underline', 'red')
+  call s:paint('DiagnosticUnderlineWarn', '', '', 'undercurl', 'underline', 'orange')
+  call s:paint('DiagnosticUnderlineInfo', '', '', 'undercurl', 'underline', 'blue')
+  call s:paint('DiagnosticUnderlineHint', '', '', 'undercurl', 'underline', 'teal')
+  call s:paint('DiagnosticUnderlineOk', '', '', 'undercurl', 'underline', 'teal')
+  hi! link PmenuKindSel PmenuSel
+  hi! link PmenuExtraSel PmenuSel
+  hi! link PmenuBorder FloatBorder
+  hi! link PmenuSelBorder FloatBorder
+  hi! link WinSeparator VertSplit
+  hi! link TelescopeNormal NormalFloat
+  hi! link TelescopeBorder FloatBorder
+  hi! link TelescopeTitle FloatTitle
+  hi! link TelescopePromptPrefix RosetteFocus
+  hi! link TelescopeMatching PmenuMatch
+  hi! link TelescopeSelection PmenuSel
+  hi! link TelescopeSelectionCaret PmenuSel
+  hi! link TelescopeMultiSelection Visual
+  hi! link TelescopeResultsComment Comment
+  hi! link GitSignsTopdelete GitSignsDelete
+  hi! link GitSignsChangedelete GitSignsChange
+  hi! link GitSignsUntracked GitSignsAdd
+  hi! link NvimTreeGitFileDirtyHL GitSignsChange
+  hi! link NvimTreeGitFileNewHL GitSignsAdd
+  hi! link NvimTreeGitFileDeletedHL GitSignsDelete
+  hi! link NvimTreeGitFileIgnoredHL RosetteMuted
+  hi! link NvimTreeGitFileMergeHL DiagnosticError
+  hi! link NeoTreeFileName Normal
+  hi! link NeoTreeGitRenamed RosetteHint
+  hi! link NeoTreeGitStaged GitSignsAdd
+  hi! link WhichKey RosetteAccent
+  hi! link WhichKeyGroup Function
+  hi! link WhichKeyDesc NormalFloat
+  hi! link WhichKeySeparator RosetteMuted
+  hi! link WhichKeyValue String
+  hi! link WhichKeyNormal NormalFloat
+  hi! link WhichKeyBorder FloatBorder
+  hi! link WhichKeyTitle FloatTitle
+  hi! link WhichKeyIcon RosetteHint
+  hi! link CmpItemAbbr NormalFloat
+  hi! link CmpItemAbbrMatch PmenuMatch
+  hi! link CmpItemAbbrMatchFuzzy PmenuMatch
+  hi! link CmpItemAbbrDeprecated RosetteMuted
+  hi! link CmpItemKind PmenuKind
+  hi! link CmpItemMenu PmenuExtra
+  hi! link CmpItemKindFunction Function
+  hi! link CmpItemKindMethod Function
+  hi! link CmpItemKindVariable Identifier
+  hi! link CmpItemKindClass Type
+  hi! link CmpItemKindKeyword Keyword
+  hi! link BlinkCmpMenu Pmenu
+  hi! link BlinkCmpMenuBorder FloatBorder
+  hi! link BlinkCmpMenuSelection PmenuSel
+  hi! link BlinkCmpLabel NormalFloat
+  hi! link BlinkCmpLabelMatch PmenuMatch
+  hi! link BlinkCmpKind PmenuKind
+  hi! link BlinkCmpDoc NormalFloat
+  hi! link BlinkCmpDocBorder FloatBorder
+  hi! link BlinkCmpGhostText Comment
+  hi! link NeoTreeNormal Normal
+  hi! link NeoTreeNormalNC NormalNC
+  hi! link NeoTreeCursorLine CursorLine
+  hi! link NeoTreeRootFolder Function
+  hi! link NeoTreeDirectoryName Directory
+  hi! link NeoTreeDirectoryIcon RosetteAccent
+  hi! link NeoTreeIndentMarker RosetteMuted
+  hi! link NeoTreeGitAdded GitSignsAdd
+  hi! link NeoTreeGitModified GitSignsChange
+  hi! link NeoTreeGitDeleted GitSignsDelete
+  hi! link NeoTreeGitIgnored RosetteMuted
+  hi! link NeoTreeGitUntracked RosetteHint
+  hi! link NeoTreeGitConflict DiagnosticError
+  hi! link NeoTreeSymbolicLink RosetteHint
+  hi! link NeoTreeFloatBorder FloatBorder
+  hi! link NeoTreeWinSeparator WinSeparator
+  hi! link NvimTreeNormal Normal
+  hi! link NvimTreeNormalNC NormalNC
+  hi! link NvimTreeCursorLine CursorLine
+  hi! link NvimTreeRootFolder Function
+  hi! link NvimTreeFolderName Directory
+  hi! link NvimTreeFolderIcon RosetteAccent
+  hi! link NvimTreeOpenedFolderName Function
+  hi! link NvimTreeIndentMarker RosetteMuted
+  hi! link NvimTreeGitNew GitSignsAdd
+  hi! link NvimTreeGitDirty GitSignsChange
+  hi! link NvimTreeGitDeleted GitSignsDelete
+  hi! link NvimTreeGitIgnored RosetteMuted
+  hi! link NvimTreeGitUntracked RosetteHint
+  hi! link NvimTreeGitConflict DiagnosticError
+  hi! link NvimTreeSymbolicLink RosetteHint
+  hi! link NvimTreeFloatBorder FloatBorder
+  hi! link NvimTreeWinSeparator WinSeparator
+  hi! link DiagnosticSignError DiagnosticError
+  hi! link DiagnosticFloatingError DiagnosticError
+  hi! link DiagnosticVirtualTextError DiagnosticError
+  hi! link DiagnosticVirtualLinesError DiagnosticError
+  hi! link DiagnosticSignWarn DiagnosticWarn
+  hi! link DiagnosticFloatingWarn DiagnosticWarn
+  hi! link DiagnosticVirtualTextWarn DiagnosticWarn
+  hi! link DiagnosticVirtualLinesWarn DiagnosticWarn
+  hi! link DiagnosticSignInfo DiagnosticInfo
+  hi! link DiagnosticFloatingInfo DiagnosticInfo
+  hi! link DiagnosticVirtualTextInfo DiagnosticInfo
+  hi! link DiagnosticVirtualLinesInfo DiagnosticInfo
+  hi! link DiagnosticSignHint DiagnosticHint
+  hi! link DiagnosticFloatingHint DiagnosticHint
+  hi! link DiagnosticVirtualTextHint DiagnosticHint
+  hi! link DiagnosticVirtualLinesHint DiagnosticHint
+  hi! link DiagnosticSignOk DiagnosticOk
+  hi! link DiagnosticFloatingOk DiagnosticOk
+  hi! link DiagnosticVirtualTextOk DiagnosticOk
+  hi! link DiagnosticVirtualLinesOk DiagnosticOk
+endif

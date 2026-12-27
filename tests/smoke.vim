@@ -46,12 +46,20 @@ try
     endfor
     call assert_equal(s:mode ==# 'dark' ? '232' : '255', synIDattr(hlID('TabLineFill'), 'bg', 'cterm'))
     if has('nvim')
+      luafile tests/lualine.lua
       for [s:target, s:captures] in items({
             \ 'Identifier': ['@variable', '@variable.parameter', '@lsp.type.variable', '@lsp.type.property'],
             \ 'Function': ['@function.call', '@function.method', '@lsp.type.function', '@lsp.type.method.cpp'],
             \ 'Type': ['@type', '@type.builtin', '@lsp.type.class', '@lsp.type.struct'],
             \ 'Operator': ['@operator', '@lsp.type.operator'],
-            \ 'Symbol': ['@symbol']})
+            \ 'Symbol': ['@symbol'],
+            \ 'NormalFloat': ['TelescopeNormal', 'WhichKeyNormal', 'BlinkCmpDoc'],
+            \ 'PmenuSel': ['TelescopeSelection', 'BlinkCmpMenuSelection'],
+            \ 'PmenuMatch': ['CmpItemAbbrMatch', 'TelescopeMatching'],
+            \ 'GitSignsAdd': ['NeoTreeGitAdded', 'NvimTreeGitFileNewHL'],
+            \ 'DiagnosticError': ['DiagnosticSignError', 'DiagnosticVirtualTextError'],
+            \ 'DiagnosticWarn': ['DiagnosticFloatingWarn'],
+            \ 'FloatBorder': ['TelescopeBorder', 'WhichKeyBorder']})
         for s:capture in s:captures
           call assert_equal(hlID(s:target), synIDtrans(hlID(s:capture)), s:capture)
         endfor
@@ -61,7 +69,7 @@ try
     " Inspect actual editor attributes, including each language's overrides.
     let s:colours = {}
     for s:line in readfile('colors/nebula_drift_rosette.vim')
-      let s:group = matchstr(s:line, "^call s:paint('\\zs\\w\\+")
+      let s:group = matchstr(has('nvim') ? trim(s:line) : s:line, "^call s:paint('\\zs\\w\\+")
       if empty(s:group)
         continue
       endif

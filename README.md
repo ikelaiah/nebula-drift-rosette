@@ -138,6 +138,24 @@ vim.cmd.colorscheme("nebula_drift_rosette")
 - Diff colours
 - Spell-check highlighting
 
+### Neovim integrations
+
+Rosette provides highlight groups for native diagnostics, floating windows,
+completion menus, Telescope, Gitsigns, Neo-tree, nvim-tree, which-key, nvim-cmp
+and blink.cmp. The theme never installs or loads these plugins.
+
+For Lualine, install the whole plugin or extract the release ZIP into a directory
+on your runtime path. The standalone Vim file contains all colour groups.
+The Lualine module lives separately under `lua/lualine/themes/` and uses
+Neovim 0.9 or later. Load Rosette before configuring Lualine.
+
+```lua
+vim.cmd.colorscheme("nebula_drift_rosette")
+require("lualine").setup({
+  options = { theme = "nebula_drift_rosette" },
+})
+```
+
 ### Language Support
 
 Dedicated, language-specific highlight groups for:
@@ -181,7 +199,7 @@ git push origin refs/tags/v1.0.1
 ```
 
 The [workflow](.github/workflows/test.yml) tests Vim and Neovim, builds the
-plugin ZIP with both colour scheme filenames and the licence, and verifies the
+plugin ZIP with both colour scheme filenames, the Lualine module and the licence, and verifies the
 archive. Only tags matching `vMAJOR.MINOR.PATCH` publish a stable GitHub release.
 Branches, pull requests and other tags produce a preview artifact for seven days.
 

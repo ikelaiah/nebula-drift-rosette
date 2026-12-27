@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.2.0
+
+- Added optional Neovim highlight groups for Telescope, Gitsigns, Neo-tree, nvim-tree, which-key, nvim-cmp and blink.cmp.
+- Styled diagnostics, floating windows and completion menus in both variants.
+- Added a Lualine theme to plugin installations and the ZIP. The standalone colourscheme remains dependency-free.
+
 ## v1.1.0
 
 - Added Rosette Light and live switching with Vim's background option.
