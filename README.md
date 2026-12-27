@@ -134,6 +134,26 @@ vim -Nu NONE -i NONE -n -es -S tests/smoke.vim
 nvim --headless -u NONE -i NONE -n -S tests/smoke.vim
 ```
 
+## Publishing a release
+
+Push a stable version tag from the commit you want to release. For example, to
+publish version 1.0.1 from an up-to-date main branch:
+
+```sh
+git tag -a v1.0.1 -m "Nebula Drift: Rosette v1.0.1"
+git push origin refs/tags/v1.0.1
+```
+
+The [workflow](.github/workflows/test.yml) tests Vim and Neovim, builds the
+plugin ZIP with both colour scheme filenames and the licence, and verifies the
+archive. Only tags matching `vMAJOR.MINOR.PATCH` publish a stable GitHub release.
+Branches, pull requests and other tags produce a preview artifact for seven days.
+
+The release includes generated notes, the ZIP, the standalone Vim file and
+`SHA256SUMS`. Download all three files into one directory and run
+`sha256sum --check SHA256SUMS` to verify them. Publishing uses the built-in
+GitHub Actions token. No personal access token is needed.
+
 ---
 
 ## Inspiration
