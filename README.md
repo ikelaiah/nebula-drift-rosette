@@ -8,7 +8,9 @@ celestial blue emission regions, and solar gold starlight — all at your finger
 
 ---
 
-## Screenshot
+## Screenshots
+
+These previews show the earlier palette. The current version brightens comments, line numbers and keywords.
 
 ![Nebula Drift: Rosette screenshot 01](assets/screenshot_01.png)
 ![Nebula Drift: Rosette screenshot 02](assets/screenshot_02.png)
@@ -19,83 +21,87 @@ celestial blue emission regions, and solar gold starlight — all at your finger
 
 | Name           | Hex       | Used For                          |
 |----------------|-----------|-----------------------------------|
-| Void Black     | `#0D0918` | Background                        |
-| Stellar Red    | `#C43030` | Keywords, statements              |
-| Solar Gold     | `#D4A020` | Constants, numbers                |
-| Young Star     | `#E8D080` | Strings                           |
-| Celestial Blue | `#8AB4E8` | Identifiers, functions            |
-| Iris Blue      | `#5B8FD4` | References (self, this, links)    |
-| Nebula Teal    | `#4A9090` | Types, structures, Git additions  |
-| Violet Flame   | `#A06DC8` | Preprocessor, macros, decorators  |
-| Flame Orange   | `#C86020` | Characters, labels, variables     |
-| Stardust       | `#4A3A6A` | Comments                          |
-| White Hot      | `#F4F0E8` | Selected text, cursor             |
-
----
-
-## Installation
-
-### [vim-plug](https://github.com/junegunn/vim-plug)
-
-```vim
-Plug 'ikelaiah/nebula-drift-rosette.vim'
-```
-
-Then in your `.vimrc`:
-
-```vim
-colorscheme nebula_drift_rosette
-```
-
-### [Packer.nvim](https://github.com/wbthomason/packer.nvim)
-
-```lua
-use 'ikelaiah/nebula-drift-rosette.vim'
-```
-
-### [Lazy.nvim](https://github.com/folke/lazy.nvim)
-
-```lua
-{ 'ikelaiah/nebula-drift-rosette.vim' }
-```
-
-### Manual
-
-Copy `colors/nebula_drift_rosette.vim` into your `~/.vim/colors/` directory (or
-`~\vimfiles\colors\` on Windows), then add to your `.vimrc`:
-
-```vim
-colorscheme nebula_drift_rosette
-```
+| Void Black     | `#0D0918` | Background                       |
+| Stellar Red    | `#E05252` | Keywords, statements             |
+| Solar Gold     | `#D4A020` | Constants, numbers               |
+| Young Star     | `#E8D080` | Strings                          |
+| Celestial Blue | `#8AB4E8` | Identifiers, semantic variables  |
+| Iris Blue      | `#5B8FD4` | Symbols, some references         |
+| Nebula Teal    | `#4A9090` | Types, structures, Git additions |
+| Violet Flame   | `#A06DC8` | Functions, macros, decorators    |
+| Flame Orange   | `#C86020` | Characters, labels, operators    |
+| Stardust       | `#9986BC` | Comments                         |
+| Dust Violet    | `#89769F` | Line numbers, inactive tabs      |
+| White Hot      | `#F4F0E8` | Selected menu item, cursor       |
 
 ---
 
 ## Requirements
 
-- Vim 7.0+ or Neovim
-- A terminal with 256-colour support (for best results, a true-colour terminal with `set termguicolors`)
+- Vim or Neovim with syntax highlighting enabled
+- A GUI, a 256-colour terminal or a true-colour terminal
 
-For the richest rendering of the nebula's hues, add this to your `.vimrc`:
+## Installation
+
+Choose one installation method. The scheme sets a dark background automatically.
+
+### [vim-plug](https://github.com/junegunn/vim-plug)
+
+Add this line between `plug#begin()` and `plug#end()`, then run `:PlugInstall`.
 
 ```vim
-set termguicolors
+Plug 'ikelaiah/nebula-drift-rosette'
 ```
 
-> **Note on `background`:** You do not need to manually set `set background=dark` — the theme sets it automatically when loaded. Be careful not to place `set background=dark` *after* the `colorscheme` line in your `.vimrc`, as this can cause Vim to reload the scheme unexpectedly. The safe order is always:
-> ```vim
-> " ✅ Correct
-> colorscheme nebula_drift_rosette
->
-> " ❌ Avoid
-> set background=dark
-> colorscheme nebula_drift_rosette
-> ```
+After `plug#end()`, add the activation command shown below.
+
+### [Packer.nvim](https://github.com/wbthomason/packer.nvim)
+
+```lua
+use {
+  'ikelaiah/nebula-drift-rosette',
+  config = function()
+    vim.cmd('colorscheme nebula_drift_rosette')
+  end,
+}
+```
+
+### [lazy.nvim](https://github.com/folke/lazy.nvim)
+
+```lua
+{
+  'ikelaiah/nebula-drift-rosette',
+  lazy = false,
+  priority = 1000,
+  config = function()
+    vim.cmd('colorscheme nebula_drift_rosette')
+  end,
+}
+```
+
+### Manual
+
+Copy [nebula_drift_rosette.vim](colors/nebula_drift_rosette.vim) into
+`~/.vim/colors/` (Vim), `~\vimfiles\colors\` (Vim on Windows) or the
+`colors/` directory under Neovim's `stdpath('config')`.
+
+### Activation for vim-plug and manual installs
+
+In `.vimrc` or `init.vim`:
+
+```vim
+" Optional in a true-colour terminal: set termguicolors
+colorscheme nebula_drift_rosette
+```
+
+In `init.lua`, use `vim.cmd('colorscheme nebula_drift_rosette')`.
+Plugin installs also accept the original `nebula-drift-rosette` name.
 
 ---
 
 ## Features
 
-- Full syntax highlighting coverage for all standard Vim groups
+- Standard Vim syntax groups and Neovim Tree-sitter and LSP highlights
 - Supports GitGutter / Signify signs
 - Diff colours
 - Spell-check highlighting
@@ -114,9 +120,19 @@ Dedicated, language-specific highlight groups for:
 | LISP | Scheme / Racket | HTML / HTML5 |
 | CSS / SCSS / SASS | Vim script | |
 
-All other languages fall back gracefully to the universal highlight groups.
+Highlighting depends on the syntax groups your editor or plugins supply.
+For example, a basic syntax file may treat class names and variables alike.
+When Neovim receives distinct Tree-sitter captures or LSP semantic tokens,
+the theme can colour types, variables and functions separately.
 
-> **Note on user-defined type names:** Vim's built-in syntax engine does not distinguish between a user-defined class or struct name (e.g. `ColorEntry`, `StarCluster`) and a regular variable name — both are treated as plain identifiers. This is a fundamental limitation shared by all zero-dependency Vim colour schemes. Built-in types (`int`, `string`, `size_t` etc.) are correctly coloured in **Nebula Teal**. For full semantic separation of user-defined types, an LSP plugin such as `nvim-lsp` or `coc.nvim` is required — but that is intentionally outside the scope of this scheme.
+## Testing
+
+From the repository root, run either or both commands with Vim 9.1 or Neovim 0.11:
+
+```sh
+vim -Nu NONE -i NONE -n -es -S tests/smoke.vim
+nvim --headless -u NONE -i NONE -n -S tests/smoke.vim
+```
 
 ---
 
