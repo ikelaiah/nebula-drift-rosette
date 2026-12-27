@@ -12,14 +12,14 @@ CREATE TABLE IF NOT EXISTS theme_preview (
 
 INSERT INTO theme_preview (theme_name, token_name, hex_code, is_bold)
 VALUES
-  ('Nebula Drift: Omega', 'keyword',  '#E8A838', TRUE),
-  ('Nebula Drift: Omega', 'string',   '#5AAA88', FALSE),
-  ('Nebula Drift: Omega', 'function', '#6AB8C8', FALSE);
+  ('Nebula Drift: Rosette', 'keyword',  '#E05252', TRUE),
+  ('Nebula Drift: Rosette', 'string',   '#E8D080', FALSE),
+  ('Nebula Drift: Rosette', 'function', '#A06DC8', FALSE);
 
 UPDATE theme_preview
    SET is_bold = TRUE
  WHERE token_name = 'function'
-   AND hex_code = '#6AB8C8';
+   AND hex_code = '#A06DC8';
 
 -- Subquery with CASE expression
 SELECT
@@ -50,10 +50,10 @@ BEGIN;
 
 DELETE FROM theme_preview
  WHERE token_name = 'string'
-   AND hex_code = '#5AAA88';
+   AND hex_code = '#E8D080';
 
 INSERT INTO theme_preview (theme_name, token_name, hex_code, is_bold)
-SELECT 'Nebula Drift: Omega', 'comment', '#7A7060', FALSE
+SELECT 'Nebula Drift: Rosette', 'comment', '#9986BC', FALSE
  WHERE NOT EXISTS (
    SELECT 1 FROM theme_preview WHERE token_name = 'comment'
  );

@@ -10,10 +10,10 @@ celestial blue emission regions, and solar gold starlight — all at your finger
 
 ## Screenshots
 
-These previews show the earlier palette. The current version brightens comments, line numbers and keywords.
+Python and SQL in Vim 9.1 with true colour enabled.
 
-![Nebula Drift: Rosette screenshot 01](assets/screenshot_01.png)
-![Nebula Drift: Rosette screenshot 02](assets/screenshot_02.png)
+![Python dataclass and functions in Rosette](assets/screenshot_01.png)
+![SQL table definition and queries in Rosette](assets/screenshot_02.png)
 
 ---
 
