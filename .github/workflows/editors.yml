@@ -38,16 +38,31 @@ jobs:
           theme=nebula_drift_rosette.vim
           url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/$VERSION"
           downloads=$(mktemp -d)
-          for file in "$archive" "$theme" SHA256SUMS; do
+          assets=("$theme" "$archive")
+          # Earlier tags only shipped the editor assets.
+          if test -d terminals/windows-terminal; then
+            profiles="rosette-terminals-$VERSION.zip"
+            assets+=("$profiles")
+          fi
+          for file in "${assets[@]}" SHA256SUMS; do
             curl -fsSL --retry 5 --retry-all-errors --max-time 60 "$url/$file" -o "$downloads/$file"
           done
 
-          # Require both entries, even if the downloaded manifest is incomplete.
+          # Require all expected entries, even if the downloaded manifest is incomplete.
           (
             cd "$downloads"
-            sha256sum "$theme" "$archive" | diff -u SHA256SUMS -
+            sha256sum "${assets[@]}" | diff -u SHA256SUMS -
           )
           cmp "colors/$theme" "$downloads/$theme"
+
+          if test -n "${profiles:-}"; then
+            git ls-files terminals LICENSE | sort > "$downloads/profiles"
+            unzip -Z1 "$downloads/$profiles" | grep -v '/$' | sort | diff -u "$downloads/profiles" -
+            unzip -q "$downloads/$profiles" -d "$downloads/themes"
+            diff -r terminals "$downloads/themes/terminals"
+            cmp LICENSE "$downloads/themes/LICENSE"
+            python3 tests/terminals.py
+          fi
 
           # Only install files from the ZIP. Keep the tests and samples from the tag.
           mkdir -p installed/colors

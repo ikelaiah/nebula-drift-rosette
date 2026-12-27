@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## v1.3.0
+
+- Added Git Bash (Mintty) and Windows Terminal profiles in both variants.
+- Packaged all eight terminal profiles in a separate ZIP with SHA-256 and post-release checks.
 
 - Added dark and light Alacritty and kitty profiles with checks for palette consistency.
 - Improved the active row in Neo-tree and nvim-tree and the visibility of split separators.

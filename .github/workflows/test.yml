@@ -38,8 +38,13 @@ jobs:
           diff -r lua "$RUNNER_TEMP/plugin/lua"
           cmp LICENSE "$RUNNER_TEMP/plugin/LICENSE"
           cp colors/nebula_drift_rosette.vim dist/
+          profiles="rosette-terminals-$version.zip"
+          git archive --format=zip -o "dist/$profiles" HEAD terminals LICENSE
+          unzip -q "dist/$profiles" -d "$RUNNER_TEMP/profiles"
+          diff -r terminals "$RUNNER_TEMP/profiles/terminals"
+          cmp LICENSE "$RUNNER_TEMP/profiles/LICENSE"
           cd dist
-          sha256sum nebula_drift_rosette.vim "$archive" > SHA256SUMS
+          sha256sum nebula_drift_rosette.vim "$archive" "$profiles" > SHA256SUMS
           sha256sum --check SHA256SUMS
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -69,8 +74,8 @@ jobs:
           test "$(gh api "repos/$GH_REPO/commits/refs/tags/$VERSION" --jq .sha)" = "$GITHUB_SHA"
           gh release create "$VERSION" --verify-tag --generate-notes \
             --title "Nebula Drift: Rosette $VERSION" \
-            --notes 'Install the plugin ZIP or copy `nebula_drift_rosette.vim` into your `colors/` directory. Activate with `:colorscheme nebula_drift_rosette`.' \
-            "nebula-drift-rosette-$VERSION.zip" nebula_drift_rosette.vim SHA256SUMS
+            --notes 'Install the plugin ZIP or copy `nebula_drift_rosette.vim` into your `colors/` directory. Activate with `:colorscheme nebula_drift_rosette`. The separate terminal ZIP includes dark and light profiles for Git Bash (Mintty), Windows Terminal, Alacritty and kitty.' \
+            "nebula-drift-rosette-$VERSION.zip" nebula_drift_rosette.vim "rosette-terminals-$VERSION.zip" SHA256SUMS
 
   verify-release:
     needs: publish

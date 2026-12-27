@@ -12,7 +12,7 @@ celestial blue emission regions, and solar gold starlight — all at your finger
 
 ---
 
-[Neovim plugin gallery](#plugin-gallery) · [Alacritty and kitty](#alacritty-and-kitty)
+[Neovim plugin gallery](#plugin-gallery) · [Git Bash and Windows Terminal](#git-bash-and-windows-terminal) · [Alacritty and kitty](#alacritty-and-kitty)
 
 ## Screenshots
 
@@ -209,6 +209,50 @@ For example, a basic syntax file may treat class names and variables alike.
 When Neovim receives distinct Tree-sitter captures or LSP semantic tokens,
 the theme can colour types, variables and functions separately.
 
+## Git Bash and Windows Terminal
+
+Git Bash is a shell. Choose the colours for the application that displays it.
+The default Git for Windows shortcut usually opens Mintty. If you open Git Bash
+in a Windows Terminal tab, use the Windows Terminal instructions.
+
+Download the [terminal ZIP](https://github.com/ikelaiah/nebula-drift-rosette/releases/latest)
+and extract it, or save the raw files below.
+
+| Terminal | Dark | Light |
+|---|---|---|
+| Mintty | [rosette-dark.minttyrc](terminals/mintty/rosette-dark.minttyrc) | [rosette-light.minttyrc](terminals/mintty/rosette-light.minttyrc) |
+| Windows Terminal | [rosette-dark.json](terminals/windows-terminal/rosette-dark.json) | [rosette-light.json](terminals/windows-terminal/rosette-light.json) |
+
+| Rosette Dark | Rosette Light |
+|---|---|
+| ![Git Bash in Mintty with Rosette Dark](assets/dark/mintty.png) | ![Git Bash in Mintty with Rosette Light](assets/light/mintty.png) |
+| ![Git Bash in Windows Terminal with Rosette Dark](assets/dark/windows-terminal.png) | ![Git Bash in Windows Terminal with Rosette Light](assets/light/windows-terminal.png) |
+
+### Git Bash in Mintty
+
+From the extracted folder containing `terminals/`, run these commands in Git Bash.
+They leave your current `~/.minttyrc` intact.
+
+```bash
+mkdir -p ~/.mintty/themes
+cp terminals/mintty/rosette-dark.minttyrc ~/.mintty/themes/Rosette-Dark
+cp terminals/mintty/rosette-light.minttyrc ~/.mintty/themes/Rosette-Light
+```
+
+Right-click the title bar, open **Options → Looks → Theme**, select
+**Rosette-Dark** or **Rosette-Light**, and click **Save**.
+
+### Windows Terminal
+
+1. Open **Settings → Open JSON file**. Find the top-level `"schemes"` array.
+2. Paste each downloaded JSON object inside that array. Separate objects with commas
+   and keep any existing schemes. Save the file.
+3. Under **Settings → Profiles**, choose Git Bash, PowerShell or another profile.
+   Open **Appearance → Color scheme**, select **Rosette Dark** or **Rosette Light** and save.
+
+Both formats share all 16 ANSI colours, foreground, background, cursor and selection
+background. Windows Terminal controls the selected text colour.
+
 ## Alacritty and kitty
 
 Both terminals use the same 16 ANSI colours, foreground, background, cursor and
@@ -244,7 +288,7 @@ Replace `dark` with `light` to switch variants and reload the terminal configura
 
 ## Testing
 
-Run `python3 tests/terminals.py` with Python 3.11+ to check that the two terminal formats agree and match the editor palette.
+Run `python3 tests/terminals.py` with Python 3.11+ to check that all four terminal formats agree and match the editor palette.
 
 From the repository root, run either or both commands with Vim 9.1 or Neovim 0.11:
 
@@ -268,17 +312,16 @@ git push origin refs/tags/v1.0.1
 ```
 
 The [workflow](.github/workflows/test.yml) tests Vim and Neovim, builds the
-plugin ZIP with both colour scheme filenames, the Lualine module and the licence, and verifies the
-archive. Only tags matching `vMAJOR.MINOR.PATCH` publish a stable GitHub release.
+plugin ZIP with both colour scheme filenames, the Lualine module and the licence, and verifies both the plugin and terminal archives. Only tags matching `vMAJOR.MINOR.PATCH` publish a stable GitHub release.
 Branches, pull requests and other tags produce a preview artifact for seven days.
 
-The release includes generated notes, the ZIP, the standalone Vim file and
-`SHA256SUMS`. Download all three files into one directory and run
+The release includes generated notes, the plugin ZIP, the terminal ZIP, the standalone Vim file and
+`SHA256SUMS`. Download all four files into one directory and run
 `sha256sum --check SHA256SUMS` to verify them. Publishing uses the built-in
 GitHub Actions token. No personal access token is needed.
 
-After publication, the workflow downloads the three public assets for that tag,
-checks both SHA-256 entries, compares the standalone file and ZIP contents with
+After publication, the workflow downloads the public assets for that tag,
+checks all SHA-256 entries, compares the standalone file and both ZIP archives with
 the tagged source, and reruns the Vim and Neovim tests on the downloaded plugin.
 A failed check marks the run as failed and leaves the release published.
 

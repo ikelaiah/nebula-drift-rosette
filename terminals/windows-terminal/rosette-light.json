@@ -1,0 +1,23 @@
+{
+  "name": "Rosette Light",
+  "foreground": "#352C40",
+  "background": "#FAF7F5",
+  "cursorColor": "#271930",
+  "selectionBackground": "#E5D9EF",
+  "black": "#352C40",
+  "red": "#A52535",
+  "green": "#336A36",
+  "yellow": "#875100",
+  "blue": "#4356A0",
+  "magenta": "#7742A0",
+  "cyan": "#246B69",
+  "white": "#EDE5F2",
+  "brightBlack": "#756580",
+  "brightRed": "#BE233C",
+  "brightGreen": "#397740",
+  "brightYellow": "#985800",
+  "brightBlue": "#285A91",
+  "brightMagenta": "#8A3397",
+  "brightCyan": "#007979",
+  "brightWhite": "#FFFFFF"
+}

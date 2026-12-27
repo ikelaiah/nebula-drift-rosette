@@ -1,0 +1,23 @@
+{
+  "name": "Rosette Dark",
+  "foreground": "#D4C8E8",
+  "background": "#0D0918",
+  "cursorColor": "#F4F0E8",
+  "selectionBackground": "#59417A",
+  "black": "#20182F",
+  "red": "#E05252",
+  "green": "#80B879",
+  "yellow": "#D4A020",
+  "blue": "#5B8FD4",
+  "magenta": "#A06DC8",
+  "cyan": "#4A9090",
+  "white": "#D4C8E8",
+  "brightBlack": "#9986BC",
+  "brightRed": "#FF8080",
+  "brightGreen": "#ADE49C",
+  "brightYellow": "#E8D080",
+  "brightBlue": "#8AB4E8",
+  "brightMagenta": "#D9A3F0",
+  "brightCyan": "#82D4CE",
+  "brightWhite": "#F4F0E8"
+}
