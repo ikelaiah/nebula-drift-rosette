@@ -12,16 +12,33 @@ celestial blue emission regions, and solar gold starlight — all at your finger
 
 ---
 
-[Ecosystem](#ecosystem) · [Neovim plugin gallery](#plugin-gallery) · [Git Bash and Windows Terminal](#git-bash-and-windows-terminal) · [Alacritty and kitty](#alacritty-and-kitty)
+[Accessibility and customisation](#accessibility-and-customisation) · [Ecosystem](#ecosystem) · [Neovim plugin gallery](#plugin-gallery) · [Git Bash and Windows Terminal](#git-bash-and-windows-terminal) · [Alacritty and kitty](#alacritty-and-kitty)
 
 ## Screenshots
 
-Python and SQL in GVim. Select a preview to see it at full size.
+GVim in standard and [high contrast](#high-contrast) modes. Select a preview to see it at full size.
 
 | Rosette Dark | Rosette Light |
 |---|---|
 | ![Python in Rosette Dark](assets/dark/py.png) | ![Python in Rosette Light](assets/light/py.png) |
 | ![SQL in Rosette Dark](assets/dark/sql.png) | ![SQL in Rosette Light](assets/light/sql.png) |
+
+| High contrast dark | High contrast light |
+|---|---|
+| ![Python in high contrast in Rosette dark](assets/dark/py-hc.png) | ![Python in high contrast in Rosette light](assets/light/py-hc.png) |
+
+<details>
+<summary>Compare Lua, INI and SQL</summary>
+
+| Dark | Light |
+|---|---|
+| ![Lua in Rosette dark](assets/dark/lua.png) | ![Lua in Rosette light](assets/light/lua.png) |
+| ![Lua in high contrast in Rosette dark](assets/dark/lua-hc.png) | ![Lua in high contrast in Rosette light](assets/light/lua-hc.png) |
+| ![INI in Rosette dark](assets/dark/ini.png) | ![INI in Rosette light](assets/light/ini.png) |
+| ![INI in high contrast in Rosette dark](assets/dark/ini-hc.png) | ![INI in high contrast in Rosette light](assets/light/ini-hc.png) |
+| ![SQL in high contrast in Rosette dark](assets/dark/sql-hc.png) | ![SQL in high contrast in Rosette light](assets/light/sql-hc.png) |
+
+</details>
 
 ## Ecosystem
 
@@ -147,6 +164,75 @@ vim.opt.background = "light"
 vim.cmd.colorscheme("nebula_drift_rosette")
 ```
 
+## Accessibility and customisation
+
+Set options before loading Rosette. After editing an option, run
+`:colorscheme nebula_drift_rosette` to apply it. See `:help nebula-drift-rosette`
+for the full reference.
+
+### High contrast
+
+Both variants support high contrast. Choose `dark` or `light` as usual.
+
+```vim
+set background=dark
+let g:nebula_drift_rosette_high_contrast = 1
+colorscheme nebula_drift_rosette
+```
+
+```lua
+vim.opt.background = "light"
+vim.g.nebula_drift_rosette_high_contrast = true
+vim.cmd.colorscheme("nebula_drift_rosette")
+```
+
+The high-contrast tests require **7:1** for primary text, syntax and diagnostics
+on the opaque editor background in true colour and standard xterm-256.
+Other tested text pairs, including menus and selections, retain a 4.5:1 minimum.
+To restore standard colours, set the option to `0` in Vim or `false` in Lua.
+Transparency, user overrides and terminal colour remapping can change these ratios.
+
+### Transparent background
+
+Set `let g:nebula_drift_rosette_transparent = 1` or
+`vim.g.nebula_drift_rosette_transparent = true`. The editor and gutters inherit
+the terminal background. The cursor line, menus and selections keep their colours.
+Set opacity in the terminal itself. The default is opaque.
+
+### Custom colours
+
+Use `g:nebula_drift_rosette_colors` to override roles from [palette.toml](palette.toml)
+per variant. Each pair contains a six-digit RGB colour and a terminal index from
+0 to 255. For example, change functions and other violet highlights with either
+of these configurations.
+
+```vim
+let g:nebula_drift_rosette_colors = {
+      \ 'dark':  {'violet': ['#D7AFFF', 183]},
+      \ 'light': {'violet': ['#5F0087', 54]}}
+colorscheme nebula_drift_rosette
+```
+
+```lua
+vim.g.nebula_drift_rosette_colors = {
+  dark = { violet = { "#D7AFFF", 183 } },
+  light = { violet = { "#5F0087", 54 } },
+}
+vim.cmd.colorscheme("nebula_drift_rosette")
+```
+
+Overrides take precedence over high contrast. Unknown roles and malformed
+pairs are ignored. Clear the dictionary and reload to restore the palette.
+
+### Neovim terminal buffers
+
+New `:terminal` buffers use Rosette's 16 ANSI colours by default. Slots linked
+to palette roles follow variant changes, high contrast and your overrides.
+Existing terminal buffers keep their colours. Switching away restores previous
+slots, including unset ones, and preserves edits made after Rosette loaded.
+To keep your own terminal palette, set `vim.g.nebula_drift_rosette_terminal = false`
+before loading Rosette. The external terminal presets remain independent.
+
 ## Features
 
 - Standard Vim syntax groups and Neovim Tree-sitter and LSP highlights
@@ -216,7 +302,7 @@ Dedicated, language-specific highlight groups for:
 | Pascal / Delphi | JSON | YAML |
 | Markdown | Bash / Shell | PowerShell |
 | LISP | Scheme / Racket | HTML / HTML5 |
-| CSS / SCSS / SASS | Vim script | |
+| CSS / SCSS / SASS | Vim script | Lua / INI |
 
 Highlighting depends on the syntax groups your editor or plugins supply.
 For example, a basic syntax file may treat class names and variables alike.
@@ -308,7 +394,7 @@ installs copy the help file into your runtime directory under `doc/` and run
 
 ## Maintaining the palette
 
-Edit [palette.toml](palette.toml) to change the shared colours. Each editor role has
+Edit [palette.toml](palette.toml) to change the shared colours. The high-contrast tables override standard roles. Each editor role has
 an RGB value and a fixed xterm-256 index. ANSI slots can reference roles or specify
 terminal-only colours. With Python 3.11 or later, run `python3 scripts/generate.py`
 to refresh the embedded Vim palettes and all eight terminal profiles. Lualine
@@ -339,8 +425,8 @@ JSON file before running either command, then run `python3 tests/contrast.py "$R
 
 ### Visual regression tests
 
-CI captures Python and SQL in both GVim variants on Ubuntu 24.04. It compares
-them with the four screenshots above and uploads captures and any difference
+CI captures Python, SQL, Lua and INI in both variants with high contrast on and off
+in GVim on Ubuntu 24.04. It compares them with the 16 screenshots above and uploads captures and any difference
 images as the `gvim-screenshots` artifact. Plugin and terminal gallery images
 are reviewed separately. To reproduce with GVim, Xvfb, xauth, xdotool, ImageMagick,
 DejaVu Sans Mono and Pillow installed, run these commands from the repository root.

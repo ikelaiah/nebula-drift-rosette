@@ -28,9 +28,10 @@ def xterm(value):
     return "#" + "".join(f"{cube[i]:02x}" for i in (n // 36, n // 6 % 6, n % 6))
 
 
-def audit(groups):
+def audit(groups, enhanced):
     errors = []
     ratios = []
+    primary = []
     for group, (fg, bg) in groups.items():
         if not fg or group == "VertSplit":
             continue  # Background-only groups and decorative separators.
@@ -40,7 +41,13 @@ def audit(groups):
         for surface, colour in surfaces.items():
             ratio = contrast(fg, colour)
             ratios.append(ratio)
-            if ratio < 4.5:
+            # Primary text, syntax and diagnostics on the opaque editor canvas.
+            if surface == "default" and (not bg or bg == groups["Normal"][1]):
+                primary.append(ratio)
+                minimum = 7 if enhanced else 4.5
+            else:
+                minimum = 4.5
+            if ratio < minimum:
                 errors.append(f"{group} on {surface}: {ratio:.2f}:1")
     for base, names in {
         "Identifier": "phpVariable goVar shVariable ps1Variable scssVariable rustMacroVariable",
@@ -54,15 +61,15 @@ def audit(groups):
                 errors.append(f"{name} should match {base}")
     if errors:
         sys.exit("\n".join(errors))
-    print(f"{len(ratios)} text pairs, minimum {min(ratios):.2f}:1")
+    print(f"{len(ratios)} text pairs, minimum {min(ratios):.2f}:1, canvas {min(primary):.2f}:1")
 
 
 reports = json.loads(Path(sys.argv[1]).read_text())
-assert set(reports) == {"dark", "light"}
+assert set(reports) == {"dark", "light", "dark_hc", "light_hc"}
 for mode, report in reports.items():
     for backend in ("gui", "cterm"):
         groups = report[backend]
         if backend == "cterm":
             groups = {key: [xterm(v) for v in values] for key, values in groups.items()}
         print(mode, backend, end=" ")
-        audit(groups)
+        audit(groups, mode.endswith("_hc"))

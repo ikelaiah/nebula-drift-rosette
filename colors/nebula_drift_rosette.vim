@@ -66,6 +66,26 @@ let s:dark = {
       \ 'diff': ['#3B5EA6', 25],
       \ }
 
+let s:dark_hc = {
+      \ 'muted': ['#AC9ACE', 146],
+      \ 'void': ['#080512', 16],
+      \ 'text': ['#F4ECFF', 255],
+      \ 'dust': ['#B19ACD', 146],
+      \ 'comment': ['#C2ADDA', 182],
+      \ 'doc': ['#D7C2F2', 225],
+      \ 'violet': ['#D29AFF', 183],
+      \ 'red': ['#FF888B', 210],
+      \ 'orange': ['#FF995A', 215],
+      \ 'gold': ['#F7C447', 221],
+      \ 'yellow': ['#FFE89C', 229],
+      \ 'blue': ['#AAD5FF', 153],
+      \ 'iris': ['#90B5FF', 111],
+      \ 'teal': ['#70D5CC', 80],
+      \ 'bright': ['#FFFFFF', 231],
+      \ }
+
+let s:dark_ansi = ['#20182F', 'red', '#80B879', 'gold', 'iris', 'violet', 'teal', 'text', 'comment', '#FF8080', '#ADE49C', 'yellow', 'blue', '#D9A3F0', '#82D4CE', 'bright']
+
 let s:light = {
       \ 'void': ['#FAF7F5', 255],
       \ 'text': ['#352C40', 235],
@@ -96,12 +116,59 @@ let s:light = {
       \ 'diff': ['#C4DDF1', 153],
       \ }
 
-let s:palette = &background ==# 'light' ? s:light : s:dark
+let s:light_hc = {
+      \ 'muted': ['#594965', 239],
+      \ 'void': ['#FFFCFA', 231],
+      \ 'text': ['#21172C', 234],
+      \ 'dust': ['#584766', 239],
+      \ 'comment': ['#594668', 239],
+      \ 'doc': ['#51335F', 53],
+      \ 'violet': ['#60217F', 54],
+      \ 'red': ['#89132C', 88],
+      \ 'orange': ['#853000', 52],
+      \ 'gold': ['#6C3A00', 52],
+      \ 'yellow': ['#5D4200', 52],
+      \ 'blue': ['#164476', 24],
+      \ 'iris': ['#333E87', 18],
+      \ 'teal': ['#075250', 23],
+      \ 'bright': ['#150C20', 233],
+      \ }
+
+let s:light_ansi = ['text', 'red', '#336A36', 'gold', 'iris', 'violet', 'teal', 'panel', 'comment', '#BE233C', '#397740', '#985800', 'blue', '#8A3397', '#007979', '#FFFFFF']
+" End generated palettes
+let s:light_mode = &background ==# 'light'
+let s:palette = copy(s:light_mode ? s:light : s:dark)
+if get(g:, 'nebula_drift_rosette_high_contrast', 0)
+  call extend(s:palette, s:light_mode ? s:light_hc : s:dark_hc)
+endif
+let s:transparent = get(g:, 'nebula_drift_rosette_transparent', 0)
+
+" Validate user data before interpolating any value into :highlight.
+function! s:customize(options) abort
+  if type(a:options) != v:t_dict
+    return
+  endif
+  let overrides = get(a:options, &background, {})
+  if type(overrides) != v:t_dict
+    return
+  endif
+  for [role, pair] in items(overrides)
+    if has_key(s:palette, role) && type(pair) == v:t_list && len(pair) == 2
+          \ && type(pair[0]) == v:t_string && pair[0] =~# '^#\x\{6}$'
+          \ && type(pair[1]) == v:t_number && pair[1] >= 0 && pair[1] <= 255
+      let s:palette[role] = pair
+    endif
+  endfor
+endfunction
+call s:customize(get(g:, 'nebula_drift_rosette_colors', {}))
 
 " Optional arguments are GUI style, terminal style and undercurl colour.
 function! s:paint(group, fg, bg, ...) abort
   let cmd = 'highlight ' . a:group
   for [attr, role] in [['fg', a:fg], ['bg', a:bg]]
+    if s:transparent && attr ==# 'bg' && index(['Normal', 'NormalNC', 'LineNr', 'SignColumn', 'FoldColumn'], a:group) >= 0
+      let role = ''
+    endif
     let [rgb, index] = empty(role) ? ['NONE', 'NONE'] : s:palette[role]
     let cmd .= ' gui' . attr . '=' . rgb . ' cterm' . attr . '=' . index
   endfor
@@ -418,6 +485,24 @@ hi! link LspCxxHlSymNamespace Include
 " ============================================================
 
 " ------------------------------------------------------------
+" Lua and INI (Vim's dosini filetype).
+hi! link luaFunction Function
+hi! link luaFunc Function
+hi! link luaMetaMethod Function
+hi! link luaStatement Statement
+hi! link luaOperator Operator
+hi! link luaSymbolOperator Operator
+hi! link luaConstant Constant
+hi! link luaTable Structure
+hi! link luaNumber Number
+hi! link luaString String
+hi! link luaComment Comment
+hi! link dosiniHeader Title
+hi! link dosiniLabel Identifier
+hi! link dosiniNumber Number
+hi! link dosiniValue String
+hi! link dosiniComment Comment
+
 " SQL (DB2, MySQL, PostgreSQL)
 " ------------------------------------------------------------
 call s:paint('sqlKeyword', 'red', '', 'bold', 'bold')
@@ -1050,4 +1135,45 @@ if has('nvim')
   hi! link DiagnosticFloatingOk DiagnosticOk
   hi! link DiagnosticVirtualTextOk DiagnosticOk
   hi! link DiagnosticVirtualLinesOk DiagnosticOk
+endif
+
+" New Neovim terminals inherit the active palette. Preserve unset slots and
+" leave subsequent user edits alone when the next colourscheme takes over.
+if has('nvim')
+  function! s:restore_terminal() abort
+    for [key, colour] in items(s:installed)
+      if get(g:, key, '') ==# colour
+        if has_key(s:previous, key)
+          let g:[key] = s:previous[key]
+        else
+          unlet g:[key]
+        endif
+      endif
+    endfor
+    let s:installed = {}
+  endfunction
+
+  if exists('s:installed')
+    call s:restore_terminal()
+  endif
+  let s:installed = {}
+  let s:previous = {}
+  augroup nebula_drift_rosette_terminal
+    autocmd!
+    if get(g:, 'nebula_drift_rosette_terminal', 1)
+      autocmd ColorSchemePre * ++once call <SID>restore_terminal()
+    endif
+  augroup END
+  if get(g:, 'nebula_drift_rosette_terminal', 1)
+    let s:slots = s:light_mode ? s:light_ansi : s:dark_ansi
+    for s:i in range(16)
+      let s:key = 'terminal_color_' . s:i
+      if has_key(g:, s:key)
+        let s:previous[s:key] = g:[s:key]
+      endif
+      let s:slot = s:slots[s:i]
+      let s:installed[s:key] = get(s:palette, s:slot, [s:slot])[0]
+      let g:[s:key] = s:installed[s:key]
+    endfor
+  endif
 endif

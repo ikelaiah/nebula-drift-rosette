@@ -73,29 +73,40 @@ try
       endfor
     endif
 
-    " Inspect actual editor attributes, including each language's overrides.
-    let s:colours = {}
-    let s:indices = {}
-    for s:line in readfile('colors/nebula_drift_rosette.vim')
-      let s:group = matchstr(has('nvim') ? trim(s:line) : s:line, "^call s:paint('\\zs\\w\\+")
-      if empty(s:group)
-        continue
-      endif
-      let s:id = hlID(s:group)
-      let s:colours[s:group] = []
-      let s:indices[s:group] = []
-      for s:attr in ['fg', 'bg']
-        let s:rgb = synIDattr(s:id, s:attr . '#', 'gui')
-        let s:index = synIDattr(s:id, s:attr, 'cterm')
-        if s:rgb =~# '^#'
-          call assert_match('^\d\+$', s:index, s:group)
-        endif
-        call add(s:colours[s:group], s:rgb)
-        call add(s:indices[s:group], s:index)
-      endfor
+    for [s:language, s:target] in items({'dosiniHeader': 'Title', 'dosiniLabel': 'Identifier',
+          \ 'dosiniValue': 'String', 'luaFunction': 'Function', 'luaNumber': 'Number', 'luaOperator': 'Operator'})
+      call assert_equal(hlID(s:target), synIDtrans(hlID(s:language)), s:language)
     endfor
-    call assert_true(len(s:colours) > 300)
-    let s:reports[s:mode] = {"gui": s:colours, "cterm": s:indices}
+    for s:hc in [0, 1]
+      let g:nebula_drift_rosette_high_contrast = s:hc
+      colorscheme nebula_drift_rosette
+      let s:variant = s:mode . (s:hc ? '_hc' : '')
+      " Inspect actual editor attributes, including each language's overrides.
+      let s:colours = {}
+      let s:indices = {}
+      for s:line in readfile('colors/nebula_drift_rosette.vim')
+        let s:group = matchstr(has('nvim') ? trim(s:line) : s:line, "^call s:paint('\\zs\\w\\+")
+        if empty(s:group)
+          continue
+        endif
+        let s:id = hlID(s:group)
+        let s:colours[s:group] = []
+        let s:indices[s:group] = []
+        for s:attr in ['fg', 'bg']
+          let s:rgb = synIDattr(s:id, s:attr . '#', 'gui')
+          let s:index = synIDattr(s:id, s:attr, 'cterm')
+          if s:rgb =~# '^#'
+            call assert_match('^\d\+$', s:index, s:group)
+          endif
+          call add(s:colours[s:group], s:rgb)
+          call add(s:indices[s:group], s:index)
+        endfor
+      endfor
+      call assert_true(len(s:colours) > 300)
+      let s:reports[s:variant] = {"gui": s:colours, "cterm": s:indices}
+    endfor
+    unlet g:nebula_drift_rosette_high_contrast
+    colorscheme nebula_drift_rosette
 
     let s:files = filter(glob('samples/**/*', 0, 1), 'filereadable(v:val)')
     call assert_false(empty(s:files))
@@ -111,6 +122,7 @@ try
   call assert_equal('#0d0918', tolower(synIDattr(hlID('Normal'), 'bg#', 'gui')))
   set background=light
   call assert_equal('#faf7f5', tolower(synIDattr(hlID('Normal'), 'bg#', 'gui')))
+  source tests/options.vim
   if !empty($ROSETTE_REPORT)
     call writefile([json_encode(s:reports)], $ROSETTE_REPORT)
   endif

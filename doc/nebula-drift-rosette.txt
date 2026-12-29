@@ -10,6 +10,36 @@ Use :set background=light or :set background=dark to switch while the scheme
 is active. Enable 'termguicolors' in true-colour terminals. A 256-colour
 fallback is included. The standalone file provides the editor highlights.
 
+OPTIONS                                           *nebula-drift-rosette-options*
+
+Set options before loading the scheme. Reload it to apply changes. >
+    let g:nebula_drift_rosette_high_contrast = 1
+    colorscheme nebula_drift_rosette
+<
+                                      *g:nebula_drift_rosette_high_contrast*
+Set to 1 for high contrast in either variant. The default is 0. Primary
+syntax, text and diagnostics target 7:1 against the opaque background.
+Custom colours or transparency can change the effective contrast.
+
+                                         *g:nebula_drift_rosette_transparent*
+Set to 1 to inherit the terminal background for the buffer and gutters.
+Menus, selections and the cursor line stay coloured. The default is 0.
+
+                                              *g:nebula_drift_rosette_colors*
+Override palette roles per variant after high contrast is applied. >
+    let g:nebula_drift_rosette_colors = {
+          \ 'dark':  {'violet': ['#D7AFFF', 183]},
+          \ 'light': {'violet': ['#5F0087', 54]}}
+<
+Each pair contains #RRGGBB and a terminal index (0 to 255). See palette.toml
+for role names. Unrecognised roles and malformed pairs are ignored. Set to
+{} and reload to clear. The default is {}.
+
+                                            *g:nebula_drift_rosette_terminal*
+Neovim uses 16 palette slots for new :terminal buffers by default. Set to 0
+to opt out. Switching schemes restores previous values, including absent
+slots, and preserves user edits made while Rosette was active.
+
 LUALINE                                        *nebula-drift-rosette-lualine*
 
 Install the full plugin and load the scheme before setting up Lualine. >

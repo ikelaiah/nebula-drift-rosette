@@ -7,6 +7,9 @@ end
 
 local text = colour('Normal', 'fg')
 local background = colour('Normal', 'bg')
+-- Transparent buffers have no background. Cursor uses the palette background
+-- as its foreground, so the mode labels can still use an opaque colour.
+if background == 'bg' then background = colour('Cursor', 'fg') end
 local panel = colour('StatusLine', 'bg')
 local function mode(group)
   local accent = colour(group, 'fg')

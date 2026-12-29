@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.4.0
+
+- Added optional high contrast, transparent backgrounds and per-variant palette overrides.
+- Applied the active ANSI palette to new Neovim terminals and restored previous slots on theme changes. Set `g:nebula_drift_rosette_terminal` to 0 to opt out.
+- Added Lua and INI highlighting, samples and Vim help for all four options.
+- Extended the regression suite to 16 GVim screenshots and checked primary high-contrast text at 7:1 in true colour and xterm-256.
+
 ## v1.3.2
 
 - Added Vim help, the shared engineering baseline and cross-platform, plugin, parser and live language-server checks.

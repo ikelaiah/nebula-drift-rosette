@@ -1,5 +1,6 @@
 """Compare isolated GVim captures against the reviewed README screenshots."""
 import sys
+from itertools import product
 from pathlib import Path
 
 from PIL import Image, ImageChops
@@ -26,8 +27,8 @@ def compare(reference, capture):
 if __name__ == "__main__":
     errors = []
     for mode in ("dark", "light"):
-        for name in ("py.png", "sql.png"):
-            path = Path(mode) / name
+        for ext, suffix in product(("py", "sql", "lua", "ini"), ("", "-hc")):
+            path = Path(mode) / f"{ext}{suffix}.png"
             error = compare(Path("assets") / path, Path(sys.argv[1]) / path)
             if error:
                 errors.append(f"{path}: {error}")

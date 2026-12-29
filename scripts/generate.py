@@ -54,33 +54,41 @@ def terminals(mode, rgb, ansi):
     yield f"windows-terminal/{stem}.json", json.dumps(windows, indent=2) + "\n"
 
 
+def vim_palette(name, roles):
+    lines = [f"let s:{name} = {{"]
+    for key, (colour, index) in roles.items():
+        if not re.fullmatch(r"#[0-9A-F]{6}", colour) or not 16 <= index <= 255:
+            raise ValueError(f"Invalid {name} role {key}")
+        lines.append(f"      \\ '{key}': ['{colour}', {index}],")
+    lines.append("      \\ }")
+    return "\n".join(lines)
+
+
 def generate():
     data = tomllib.loads((ROOT / "palette.toml").read_text())
     vim = ROOT / "colors/nebula_drift_rosette.vim"
     source = vim.read_text()
+    blocks = []
     for mode in ("dark", "light"):
         roles = data[mode]
         slots = roles.pop("ansi")
-        rgb = {}
-        lines = [f"let s:{mode} = {{"]
-        for key, (colour, index) in roles.items():
-            if not re.fullmatch(r"#[0-9A-F]{6}", colour) or not 16 <= index <= 255:
-                raise ValueError(f"Invalid {mode} role {key}")
-            rgb[key] = colour
-            lines.append(f"      \\ '{key}': ['{colour}', {index}],")
-        lines.append("      \\ }")
-        start = source.index(lines[0])
-        end = source.index("\n", source.index(lines[-1], start))
-        source = source[:start] + "\n".join(lines) + source[end:]
+        enhanced = roles.pop("high_contrast")
+        if enhanced.keys() - roles.keys():
+            raise ValueError(f"Unknown high-contrast roles in {mode}")
+        blocks.extend([vim_palette(mode, roles), vim_palette(mode + "_hc", enhanced)])
+        rgb = {key: pair[0] for key, pair in roles.items()}
         ansi = []
         for row in ("normal", "bright"):
             if len(slots[row]) != 8:
                 raise ValueError(f"Expected eight {mode} {row} slots")
-            for slot in slots[row]:
-                ansi.append(slot if re.fullmatch(r"#[0-9A-F]{6}", slot) else rgb[slot])
-        for path, content in terminals(mode, rgb, ansi):
+            ansi.extend(slots[row])
+        blocks.append(f"let s:{mode}_ansi = {ansi!r}")
+        resolved = [v if re.fullmatch(r"#[0-9A-F]{6}", v) else rgb[v] for v in ansi]
+        for path, content in terminals(mode, rgb, resolved):
             yield ROOT / "terminals" / path, content
-    yield vim, source
+    start = source.index("let s:dark = {")
+    end = source.index('" End generated palettes', start)
+    yield vim, source[:start] + "\n\n".join(blocks) + "\n" + source[end:]
 
 
 if __name__ == "__main__":
