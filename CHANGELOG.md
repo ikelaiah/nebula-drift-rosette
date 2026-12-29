@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.5.0
+
+- Added mini.statusline, mini.diff, Fugitive, fzf, vim-indent-guides and vim-illuminate highlights.
+- Extended coc.nvim support to diagnostic signs, underlines, floating windows and completion.
+- Added opt-in syntax matches for calls, assignment targets and punctuation in C, C++, Java, JavaScript and TypeScript.
+- Added pinned plugin tests and regression checks for syntax cleanup across buffers and colour schemes.
+
 ## v1.4.0
 
 - Added optional high contrast, transparent backgrounds and per-variant palette overrides.

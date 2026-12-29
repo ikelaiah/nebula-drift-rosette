@@ -40,6 +40,23 @@ Neovim uses 16 palette slots for new :terminal buffers by default. Set to 0
 to opt out. Switching schemes restores previous values, including absent
 slots, and preserves user edits made while Rosette was active.
 
+                                    *g:nebula_drift_rosette_heuristic_syntax*
+Set to 1 before loading Rosette for additional matches on calls, assignment
+targets and punctuation in C, C++, Java, JavaScript and TypeScript. These
+patterns may override native syntax. The default is 0. To remove them, set
+the option to 0 and reload Rosette or switch to a different colour scheme.
+
+PLUGINS                                      *nebula-drift-rosette-plugins*
+
+Rosette highlights mini.statusline, mini.diff, Fugitive, coc.nvim and
+vim-illuminate when installed. Set g:indent_guides_auto_colors to 0 before
+loading vim-indent-guides to preserve Rosette's guide colours.
+
+For fzf, add these entries to g:fzf_colors to style the prompt, pointer
+and information line. >
+    let g:fzf_colors = {'prompt': ['fg', 'fzf1'],
+          \ 'pointer': ['fg', 'fzf2'], 'info': ['fg', 'fzf3']}
+<
 LUALINE                                        *nebula-drift-rosette-lualine*
 
 Install the full plugin and load the scheme before setting up Lualine. >

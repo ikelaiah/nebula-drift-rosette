@@ -47,9 +47,10 @@ All integrations support dark and light variants.
 | Area | Integrations |
 |---|---|
 | [Editors](#installation) | Vim, GVim and Neovim |
-| [File navigation and shortcuts](#plugin-gallery) | Telescope, Neo-tree, nvim-tree and which-key |
-| [Completion and status](#neovim-integrations) | nvim-cmp, blink.cmp and Lualine |
-| Version control | Gitsigns, GitGutter, Signify and built-in diffs |
+| [File navigation and shortcuts](#plugin-gallery) | Telescope, Neo-tree, nvim-tree, which-key and fzf |
+| [Completion and status](#neovim-integrations) | nvim-cmp, blink.cmp, coc.nvim, Lualine and mini.statusline |
+| Version control | Gitsigns, GitGutter, Signify, Fugitive, mini.diff and built-in diffs |
+| [Code navigation](#plugin-colours) | vim-illuminate and vim-indent-guides |
 | Native highlighting | Tree-sitter, LSP semantic tokens, diagnostics, completion, floats and [language syntax](#language-support) |
 | [Terminal profiles](#alacritty-and-kitty) | Alacritty and kitty |
 | [Git Bash and Windows](#git-bash-and-windows-terminal) | Mintty and Windows Terminal |
@@ -240,6 +241,52 @@ before loading Rosette. The external terminal presets remain independent.
 - Diff colours
 - Spell-check highlighting
 
+### Plugin colours
+
+- **mini.statusline** uses a distinct colour for each mode. **mini.diff** uses
+  the same addition, change and deletion colours as Gitsigns.
+- **Fugitive** distinguishes staged, unstaged and untracked files.
+  **vim-illuminate** underlines references and adds bold emphasis to writes.
+- **coc.nvim** uses Rosette for diagnostic signs, underlines, virtual text,
+  floating windows, menu selections and semantic tokens.
+
+If you use mini.nvim, load the theme before setting up your modules.
+
+```lua
+vim.cmd.colorscheme("nebula_drift_rosette")
+require("mini.statusline").setup()
+require("mini.diff").setup()
+```
+
+For **vim-indent-guides**, set `let g:indent_guides_auto_colors = 0` before
+the plugin loads so it keeps Rosette's alternating guide colours.
+
+For the **fzf Vim plugin**, map the picker elements to Rosette highlights.
+Merge these entries with any existing `g:fzf_colors` settings.
+
+```vim
+let g:fzf_colors = {
+      \ 'fg': ['fg', 'Normal'], 'bg': ['bg', 'Normal'],
+      \ 'fg+': ['fg', 'PmenuSel'], 'bg+': ['bg', 'PmenuSel'],
+      \ 'prompt': ['fg', 'fzf1'], 'pointer': ['fg', 'fzf2'],
+      \ 'info': ['fg', 'fzf3']}
+```
+
+### Optional syntax matching
+
+If your syntax files leave function calls, simple assignments or punctuation
+uncoloured, try this option in C, C++, Java, JavaScript or TypeScript.
+
+```vim
+let g:nebula_drift_rosette_heuristic_syntax = 1
+colorscheme nebula_drift_rosette
+```
+
+In Neovim use `vim.g.nebula_drift_rosette_heuristic_syntax = true` before loading
+the theme. These approximate matches are off by default. They can override native
+syntax and mistake declarations for calls. Set the option to `0` or `false` and
+reload Rosette to remove them. Switching themes also removes the matches.
+
 ### Neovim integrations
 
 Rosette provides highlight groups for native diagnostics, floating windows,
@@ -260,12 +307,14 @@ require("lualine").setup({
 
 #### Plugin gallery
 
-Captured in Neovim 0.11.5 running in kitty. The examples use a modified Python buffer, sample diagnostics and a small completion source. Lualine appears along the bottom. The which-key example uses text labels and hides the help footer with `show_help = false` for fonts without icon glyphs.
+Captured in Neovim 0.11.5 running in kitty. The Python examples use Lualine, sample diagnostics and a small completion source. The Lua example shows mini.diff against a sample revision and vim-illuminate highlighting references to `names`. The Fugitive example uses sample Git status data. Both new examples use mini.statusline. The which-key example uses text labels and hides the help footer with `show_help = false` for fonts without icon glyphs.
 
 | Rosette Dark | Rosette Light |
 |---|---|
 | **Telescope**<br>![Telescope in Rosette dark](assets/dark/telescope.png) | **Telescope**<br>![Telescope in Rosette light](assets/light/telescope.png) |
 | **Gitsigns, diagnostics and Lualine**<br>![Gitsigns, diagnostics and Lualine in Rosette dark](assets/dark/git.png) | **Gitsigns, diagnostics and Lualine**<br>![Gitsigns, diagnostics and Lualine in Rosette light](assets/light/git.png) |
+| **mini.diff, vim-illuminate and mini.statusline**<br>![mini.diff, vim-illuminate and mini.statusline in Rosette dark](assets/dark/mini.png) | **mini.diff, vim-illuminate and mini.statusline**<br>![mini.diff, vim-illuminate and mini.statusline in Rosette light](assets/light/mini.png) |
+| **Fugitive and mini.statusline**<br>![Fugitive and mini.statusline in Rosette dark](assets/dark/fugitive.png) | **Fugitive and mini.statusline**<br>![Fugitive and mini.statusline in Rosette light](assets/light/fugitive.png) |
 
 <details>
 <summary>File trees and which-key</summary>
@@ -442,7 +491,7 @@ affected captures into `assets/dark/` or `assets/light/`.
 
 ### Integration tests
 
-Linux CI checks the plugins in `tests/ecosystem.lock` and exercises live
+Linux CI checks the plugins in `tests/ecosystem.lock` and `tests/rosette.lock` and exercises live
 language servers. With Neovim 0.11.5, Git, Node.js, npm, a C compiler, clangd
 and rust-analyzer with a Rust toolchain installed, run these from the root.
 

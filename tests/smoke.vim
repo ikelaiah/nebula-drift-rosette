@@ -123,6 +123,7 @@ try
   set background=light
   call assert_equal('#faf7f5', tolower(synIDattr(hlID('Normal'), 'bg#', 'gui')))
   source tests/options.vim
+  source tests/heuristics.vim
   if !empty($ROSETTE_REPORT)
     call writefile([json_encode(s:reports)], $ROSETTE_REPORT)
   endif

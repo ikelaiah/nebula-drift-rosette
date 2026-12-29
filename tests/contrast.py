@@ -36,7 +36,7 @@ def audit(groups, enhanced):
         if not fg or group == "VertSplit":
             continue  # Background-only groups and decorative separators.
         surfaces = {"default": bg or groups["Normal"][1]}
-        if not bg and group.startswith(("Diagnostic", "Rosette")):
+        if not bg and group.startswith(("Diagnostic", "Rosette", "Coc")):
             surfaces["popup"] = groups["Pmenu"][1]
         for surface, colour in surfaces.items():
             ratio = contrast(fg, colour)

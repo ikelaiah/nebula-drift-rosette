@@ -1,0 +1,6 @@
+nvim-mini/mini.nvim 94cae4660a8b2d95dbbd56e1fbc6fcfa2716d152
+junegunn/fzf f344eab223f217f3ab2bad8005c4eedb19a96634
+tpope/vim-fugitive 3b753cf8c6a4dcde6edee8827d464ba9b8c4a6f0
+RRethy/vim-illuminate 1cc33d347c574c3bd21a4852fc9ffed677c1c58c
+neoclide/coc.nvim 2314ea9892c93a190c35b9aad0a0e069aac19076
+nathanaelkane/vim-indent-guides a1e1390c0136e63e813d051de2003bf0ee18ae30

@@ -997,6 +997,60 @@ call s:paint('SignifySignAdd', 'teal', '')
 call s:paint('SignifySignChange', 'gold', '')
 call s:paint('SignifySignDelete', 'red', '')
 
+" Fugitive status sections, headings and file modifiers.
+hi! link fugitiveHash Identifier
+hi! link fugitiveHeader Title
+hi! link fugitiveHeading Title
+hi! link fugitiveSymbolicRef Function
+hi! link fugitiveCount Number
+hi! link fugitiveStagedHeading GitGutterAdd
+hi! link fugitiveStagedModifier GitGutterAdd
+hi! link fugitiveUnstagedHeading GitGutterChange
+hi! link fugitiveUnstagedModifier GitGutterChange
+hi! link fugitiveUntrackedHeading Comment
+hi! link fugitiveUntrackedModifier Comment
+" Keep paths at normal text contrast, using colour on their status markers.
+hi! link fugitiveStagedSection Normal
+hi! link fugitiveUnstagedSection Normal
+hi! link fugitiveUntrackedSection Normal
+
+" CoC diagnostics, completion and floating windows in Vim and Neovim.
+call s:paint('CocErrorSign', 'red', '', 'bold', 'bold')
+call s:paint('CocWarningSign', 'orange', '', 'bold', 'bold')
+call s:paint('CocInfoSign', 'blue', '')
+call s:paint('CocHintSign', 'teal', '')
+call s:paint('CocErrorHighlight', '', '', 'undercurl', 'underline', 'red')
+call s:paint('CocWarningHighlight', '', '', 'undercurl', 'underline', 'orange')
+call s:paint('CocInfoHighlight', '', '', 'undercurl', 'underline', 'blue')
+call s:paint('CocHintHighlight', '', '', 'undercurl', 'underline', 'teal')
+for s:severity in ['Error', 'Warning', 'Info', 'Hint']
+  for s:surface in ['VirtualText', 'Float']
+    execute 'highlight! link Coc' . s:severity . s:surface . ' Coc' . s:severity . 'Sign'
+  endfor
+endfor
+hi! link CocMenuSel PmenuSel
+hi! link CocFloating Pmenu
+hi! link CocPumMenu Pmenu
+call s:paint('CocSelectedText', '', '', 'bold,underline', 'bold,underline')
+hi! link CocSearch CocSelectedText
+hi! link CocPumSearch CocSelectedText
+call s:paint('CocPumDetail', 'doc', '')
+hi! link CocPumShortcut CocPumDetail
+
+" fzf's Vim adapter reads these groups through g:fzf_colors.
+call s:paint('fzf1', 'gold', 'panel', 'bold', 'bold')
+call s:paint('fzf2', 'blue', 'panel')
+call s:paint('fzf3', 'doc', 'panel')
+
+" Indentation and symbol references. Preserve syntax foregrounds.
+call s:paint('IndentGuidesOdd', '', 'line')
+call s:paint('IndentGuidesEven', '', 'edge')
+call s:paint('IlluminatedWordText', '', '', 'underline', 'underline', 'violet')
+call s:paint('IlluminatedWordRead', '', '', 'underline', 'underline', 'blue')
+call s:paint('IlluminatedWordWrite', '', '', 'bold,underline', 'bold,underline', 'orange')
+hi! link illuminatedWord IlluminatedWordText
+hi! link illuminatedCurWord IlluminatedWordWrite
+
 " Neovim UI and optional plugin groups. No plugin is loaded by the theme.
 if has('nvim')
   call s:paint('NormalFloat', 'text', 'panel')
@@ -1024,6 +1078,25 @@ if has('nvim')
   call s:paint('DiagnosticUnderlineInfo', '', '', 'undercurl', 'underline', 'blue')
   call s:paint('DiagnosticUnderlineHint', '', '', 'undercurl', 'underline', 'teal')
   call s:paint('DiagnosticUnderlineOk', '', '', 'undercurl', 'underline', 'teal')
+  hi! link MiniDiffSignAdd GitSignsAdd
+  hi! link MiniDiffSignChange GitSignsChange
+  hi! link MiniDiffSignDelete GitSignsDelete
+  hi! link MiniDiffOverAdd DiffAdd
+  hi! link MiniDiffOverChange DiffText
+  hi! link MiniDiffOverChangeBuf DiffChange
+  hi! link MiniDiffOverContext DiffChange
+  hi! link MiniDiffOverContextBuf DiffChange
+  hi! link MiniDiffOverDelete DiffDelete
+  call s:paint('MiniStatuslineModeNormal', 'void', 'blue', 'bold', 'bold')
+  call s:paint('MiniStatuslineModeInsert', 'void', 'teal', 'bold', 'bold')
+  call s:paint('MiniStatuslineModeVisual', 'void', 'violet', 'bold', 'bold')
+  call s:paint('MiniStatuslineModeReplace', 'void', 'red', 'bold', 'bold')
+  call s:paint('MiniStatuslineModeCommand', 'void', 'gold', 'bold', 'bold')
+  hi! link MiniStatuslineModeOther IncSearch
+  hi! link MiniStatuslineDevinfo StatusLine
+  hi! link MiniStatuslineFileinfo StatusLine
+  hi! link MiniStatuslineFilename StatusLine
+  hi! link MiniStatuslineInactive StatusLineNC
   hi! link PmenuKindSel PmenuSel
   hi! link PmenuExtraSel PmenuSel
   hi! link PmenuBorder FloatBorder
@@ -1176,4 +1249,61 @@ if has('nvim')
       let g:[s:key] = s:installed[s:key]
     endfor
   endif
+endif
+
+" Optional legacy syntax fallback. Keep native keyword, string and comment rules.
+hi! link RosetteCall Function
+hi! link RosetteAssignment Identifier
+hi! link RosettePunctuation Symbol
+
+function! s:clear_matches() abort
+  if exists('b:rosette_matches')
+    unlet b:rosette_matches
+    for group in ['RosetteCall', 'RosetteAssignment', 'RosettePunctuation']
+      execute 'silent! syntax clear ' . group
+    endfor
+  endif
+endfunction
+
+function! s:apply_matches() abort
+  call s:clear_matches()
+  if !exists('b:current_syntax') || index(['c', 'cpp', 'java', 'javascript', 'typescript'], &l:syntax) < 0
+    return
+  endif
+  let b:rosette_matches = 1
+  syntax match RosettePunctuation display /[(){}\[\],.;]/
+  syntax match RosetteAssignment display /\<\h\w*\>\ze\s*\%([+\-*\/%&|^]\)\?=[=>]\@!/
+  syntax match RosetteCall display containedin=typescriptIdentifierName,typescriptProp /\<\%(\%(if\|for\|while\|switch\|return\|sizeof\|catch\|throw\|new\|delete\|typeof\|function\)\>\)\@!\h\w*\ze\s*(/
+endfunction
+
+function! s:stop_matches() abort
+  autocmd! rosette_syntax
+  for win in getwininfo()
+    if getbufvar(win.bufnr, 'rosette_matches', 0)
+      call win_execute(win.winid, 'call ' . expand('<SID>') . 'clear_matches()')
+    endif
+  endfor
+  " Hidden buffers cannot be edited without changing the user's window.
+  for buf in getbufinfo({'bufloaded': 1})
+    if getbufvar(buf.bufnr, 'rosette_matches', 0)
+      execute 'autocmd rosette_cleanup BufEnter <buffer=' . buf.bufnr
+            \ . '> ++once call ' . expand('<SID>') . 'clear_matches()'
+    endif
+  endfor
+endfunction
+
+augroup rosette_cleanup
+augroup END
+augroup rosette_syntax
+  autocmd!
+  if get(g:, 'nebula_drift_rosette_heuristic_syntax', 0)
+    autocmd Syntax * call <SID>apply_matches()
+    autocmd BufEnter * if !exists('b:rosette_matches') | call <SID>apply_matches() | endif
+    autocmd ColorSchemePre * call <SID>stop_matches()
+  endif
+augroup END
+if get(g:, 'nebula_drift_rosette_heuristic_syntax', 0)
+  for s:win in getwininfo()
+    call win_execute(s:win.winid, 'call ' . expand('<SID>') . 'apply_matches()')
+  endfor
 endif

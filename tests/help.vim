@@ -5,7 +5,7 @@ try
   call assert_equal('nebula-drift-rosette.txt', expand('%:t'))
   help nebula-drift-rosette-lualine
   call assert_match('rosette-lualine', getline('.'))
-  for option in ['high_contrast', 'transparent', 'colors', 'terminal']
+  for option in ['high_contrast', 'transparent', 'colors', 'terminal', 'heuristic_syntax']
     execute 'help g:nebula_drift_rosette_' . option
     call assert_match('rosette_' . option, getline('.'))
   endfor
