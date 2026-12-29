@@ -1,0 +1,11 @@
+Saghen/blink.cmp 327fff91fe6af358e990be7be1ec8b78037d2138
+nvim-lualine/lualine.nvim 221ce6b2d999187044529f49da6554a92f740a96
+nvim-neo-tree/neo-tree.nvim 0375b1b63cf86310840abe85cd55aa2a4317bba3
+MunifTanjim/nui.nvim a2ef3bb6d871dc920af900fd653b8338f3339920
+hrsh7th/nvim-cmp fe29aba4117227a6df637bc41e4b4fb4e98864a0
+nvim-tree/nvim-tree.lua db38ab66edea53ca56d85e462b661d889973d607
+nvim-lua/plenary.nvim 74b06c6c75e4eeb3108ec01852001636d85a932b
+nvim-telescope/telescope.nvim 1e1bab730218eaf97fce743be3f56e51075928ac
+airblade/vim-gitgutter 90b75207bd9b55d8ac4af15f72b4e935462014d0
+mhinz/vim-signify e7557022f94270e887cbb391a746c1818e570d7f
+folke/which-key.nvim 3aab2147e74890957785941f0c1ad87d0a44c15a

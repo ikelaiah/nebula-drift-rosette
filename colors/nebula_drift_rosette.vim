@@ -255,6 +255,7 @@ if has("nvim")
 
   hi! link @symbol Symbol
 
+  hi! link @number Number
   hi! link @function Function
   hi! link @function.builtin Function
   hi! link @function.call Function

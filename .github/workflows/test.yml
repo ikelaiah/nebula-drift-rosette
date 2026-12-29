@@ -30,8 +30,83 @@ jobs:
           path: captures/*/*.png
           retention-days: 7
 
+  platforms:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-2022
+            archive: nvim-win64.zip
+            sha: 718e731326e7759cf17bbbb33f38975707a2ac85642614686b818ef5fde38f48
+          - os: macos-15
+            archive: nvim-macos-arm64.tar.gz
+            sha: 79143d3b408f7034f90b7cf59af2276de09ef8a4c2f1a28e4c99581b249d3107
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Install official Neovim 0.11.5 archive
+        env:
+          ARCHIVE: ${{ matrix.archive }}
+          SHA: ${{ matrix.sha }}
+        shell: python
+        run: |
+          import hashlib, os, pathlib, shutil, urllib.request
+          archive = os.environ['ARCHIVE']
+          tmp = pathlib.Path(os.environ['RUNNER_TEMP'])
+          path = tmp / archive
+          urllib.request.urlretrieve('https://github.com/neovim/neovim/releases/download/v0.11.5/' + archive, path)
+          assert hashlib.sha256(path.read_bytes()).hexdigest() == os.environ['SHA']
+          shutil.unpack_archive(path, tmp)
+          with open(os.environ['GITHUB_PATH'], 'a') as env:
+              print(tmp / archive.split('.')[0] / 'bin', file=env)
+      - name: Run the shared Neovim baseline
+        env:
+          PYTHONUTF8: '1'
+        run: python tests/check.py --nvim-only
+
+  integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update -qq
+      - name: Install pinned Neovim with bundled parsers
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 https://github.com/neovim/neovim/releases/download/v0.11.5/nvim-linux-x86_64.tar.gz -o nvim.tar.gz
+          echo 'b2f91117be5b5ea39edd7297156dc2a4a8df4add6c95a90809a8df19e7ab6f52  nvim.tar.gz' | sha256sum -c -
+          tar xzf nvim.tar.gz
+          echo "$RUNNER_TEMP/nvim-linux-x86_64/bin" >> "$GITHUB_PATH"
+      - name: Verify explorer, completion, navigation and status plugins
+        env:
+          ROSETTE_PLUGINS: ${{ runner.temp }}/rosette-plugins
+        run: sh tests/ecosystem.sh
+      - name: Install language servers and grammar sources
+        run: |
+          sudo apt-get install -y clangd
+          rustc --version
+          curl -fsSL --retry 3 https://github.com/rust-lang/rust-analyzer/releases/download/2025-06-23/rust-analyzer-x86_64-unknown-linux-gnu.gz -o "$RUNNER_TEMP/ra.gz"
+          echo "aa4cf9defcede931e465f441bcf14a2780aa5405cda3a38b6dbf6181c85484a2  $RUNNER_TEMP/ra.gz" | sha256sum -c -
+          gzip -dc "$RUNNER_TEMP/ra.gz" > "$RUNNER_TEMP/rust-analyzer"
+          chmod +x "$RUNNER_TEMP/rust-analyzer"
+          npm ci --prefix tests/integration --ignore-scripts --no-audit --no-fund
+      - name: Check Python, JavaScript and Lua Tree-sitter captures
+        run: sh tests/integration/parsers.sh
+      - name: Check live clangd, Pyright and rust-analyzer responses
+        run: |
+          export PATH="$RUNNER_TEMP:$PWD/tests/integration/node_modules/.bin:$PATH"
+          nvim --headless -u NONE -i NONE -l tests/integration/servers.lua
+
   package:
-    needs: [smoke, visual]
+    needs: [smoke, visual, platforms, integration]
     if: github.event.deleted != true
     runs-on: ubuntu-24.04
     outputs:
@@ -40,10 +115,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Check terminal palettes
-        run: |
-          python3 scripts/generate.py --check
-          python3 tests/terminals.py
       - name: Build and verify plugin
         id: build
         shell: bash
@@ -57,10 +128,11 @@ jobs:
 
           mkdir dist
           archive="nebula-drift-rosette-$version.zip"
-          git archive --format=zip -o "dist/$archive" HEAD colors lua LICENSE
+          git archive --format=zip -o "dist/$archive" HEAD colors lua doc LICENSE
           unzip -q "dist/$archive" -d "$RUNNER_TEMP/plugin"
           diff -r colors "$RUNNER_TEMP/plugin/colors"
           diff -r lua "$RUNNER_TEMP/plugin/lua"
+          diff -r doc "$RUNNER_TEMP/plugin/doc"
           cmp LICENSE "$RUNNER_TEMP/plugin/LICENSE"
           cp colors/nebula_drift_rosette.vim dist/
           profiles="rosette-terminals-$version.zip"

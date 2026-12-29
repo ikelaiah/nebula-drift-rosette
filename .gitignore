@@ -24,3 +24,4 @@ desktop.ini
 *.local.json
 .nvimlog
 /captures/
+/tests/integration/node_modules/

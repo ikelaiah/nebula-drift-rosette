@@ -1,0 +1,21 @@
+*nebula-drift-rosette.txt*  Nebula Drift Rosette for Vim and Neovim
+
+USAGE                                                  *nebula-drift-rosette*
+
+Load the scheme after installing the plugin on 'runtimepath'. >
+    set background=dark
+    colorscheme nebula_drift_rosette
+<
+Use :set background=light or :set background=dark to switch while the scheme
+is active. Enable 'termguicolors' in true-colour terminals. A 256-colour
+fallback is included. The standalone file provides the editor highlights.
+
+LUALINE                                        *nebula-drift-rosette-lualine*
+
+Install the full plugin and load the scheme before setting up Lualine. >
+    lua require('lualine').setup({options={theme='nebula_drift_rosette'}})
+<
+Rosette does not install any optional plugins. The terminal presets are
+distributed separately. See README.md for installation instructions.
+
+vim:tw=78:ts=8:noet:ft=help:norl:

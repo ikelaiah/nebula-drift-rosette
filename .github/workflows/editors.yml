@@ -66,7 +66,7 @@ jobs:
 
           # Only install files from the ZIP. Keep the tests and samples from the tag.
           mkdir -p installed/colors
-          git ls-files colors lua LICENSE | sort > "$downloads/expected"
+          git ls-files colors lua doc LICENSE | sort > "$downloads/expected"
           unzip -Z1 "$downloads/$archive" | grep -v '/$' | sort | diff -u "$downloads/expected" -
           while IFS= read -r path; do
             mkdir -p "installed/$(dirname "$path")"
@@ -80,13 +80,23 @@ jobs:
         run: |
           export ROSETTE_REPORT="$RUNNER_TEMP/vim.json"
           vim -Nu NONE -i NONE -n -es -S tests/smoke.vim
+          if test -f tests/help.vim; then vim -Nu NONE -n -i NONE -es -S tests/help.vim; fi
           if test -f tests/contrast.py; then python3 tests/contrast.py "$ROSETTE_REPORT"; fi
       - name: Test Neovim 0.11.5
+        env:
+          RELEASE: ${{ inputs.release }}
         working-directory: ${{ inputs.release != '' && 'installed' || '.' }}
         run: |
           curl -fsSL --retry 3 https://github.com/neovim/neovim/releases/download/v0.11.5/nvim-linux-x86_64.tar.gz -o "$RUNNER_TEMP/nvim.tar.gz"
           echo "b2f91117be5b5ea39edd7297156dc2a4a8df4add6c95a90809a8df19e7ab6f52  $RUNNER_TEMP/nvim.tar.gz" | sha256sum -c -
           tar -xzf "$RUNNER_TEMP/nvim.tar.gz" -C "$RUNNER_TEMP"
-          export ROSETTE_REPORT="$RUNNER_TEMP/nvim.json"
-          "$RUNNER_TEMP/nvim-linux-x86_64/bin/nvim" --headless -u NONE -i NONE -n -S tests/smoke.vim
-          if test -f tests/contrast.py; then python3 tests/contrast.py "$ROSETTE_REPORT"; fi
+          export PATH="$RUNNER_TEMP/nvim-linux-x86_64/bin:$PATH"
+          if test -z "$RELEASE"; then
+            python3 tests/check.py --nvim-only
+          else
+            export ROSETTE_REPORT="$RUNNER_TEMP/nvim.json"
+            nvim --headless -u NONE -i NONE -n -S tests/smoke.vim
+            if test -f tests/help.vim; then nvim --headless -u NONE -i NONE -n -S tests/help.vim; fi
+            if test -f tests/highlights.lua; then nvim --headless -u NONE -i NONE -l tests/highlights.lua; fi
+            if test -f tests/contrast.py; then python3 tests/contrast.py "$ROSETTE_REPORT"; fi
+          fi

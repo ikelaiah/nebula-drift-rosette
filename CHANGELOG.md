@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added Vim help, the shared engineering baseline and cross-platform, plugin, parser and live language-server checks.
+
 ## v1.3.1
 
 - Improved dark popup contrast and adjusted the xterm-256 fallbacks for orange and violet.

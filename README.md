@@ -300,6 +300,12 @@ Replace `dark` with `light` to switch variants and reload the terminal configura
 | **Alacritty**<br>![Alacritty in Rosette dark](assets/dark/alacritty.png) | **Alacritty**<br>![Alacritty in Rosette light](assets/light/alacritty.png) |
 | **kitty**<br>![kitty in Rosette dark](assets/dark/kitty.png) | **kitty**<br>![kitty in Rosette light](assets/light/kitty.png) |
 
+## Vim help
+
+With the full plugin installed, run `:help nebula-drift-rosette`. For manual
+installs copy the help file into your runtime directory under `doc/` and run
+`:helptags` with that directory as the argument.
+
 ## Maintaining the palette
 
 Edit [palette.toml](palette.toml) to change the shared colours. Each editor role has
@@ -309,6 +315,10 @@ to refresh the embedded Vim palettes and all eight terminal profiles. Lualine
 reads the active editor colours. Installed themes need no generator or Python.
 
 ## Testing
+
+Follow the [shared engineering standard](ENGINEERING.md). Run
+`python3 tests/check.py` with Python 3.11+, Vim 9.1 and Neovim 0.11.5 for
+the local baseline. Use `--nvim-only` to skip Vim on Windows or macOS.
 
 Run `python3 scripts/generate.py --check` to detect stale generated files.
 
@@ -344,6 +354,19 @@ A size change or more than 32 pixels differing by over 12 levels in any RGB
 channel fails the comparison. Review intentional changes before copying the
 affected captures into `assets/dark/` or `assets/light/`.
 
+### Integration tests
+
+Linux CI checks the plugins in `tests/ecosystem.lock` and exercises live
+language servers. With Neovim 0.11.5, Git, Node.js, npm, a C compiler, clangd
+and rust-analyzer with a Rust toolchain installed, run these from the root.
+
+```sh
+ROSETTE_PLUGINS="$(mktemp -d)" sh tests/ecosystem.sh
+npm ci --prefix tests/integration --ignore-scripts
+sh tests/integration/parsers.sh
+PATH="$PWD/tests/integration/node_modules/.bin:$PATH" nvim --headless -u NONE -i NONE -l tests/integration/servers.lua
+```
+
 ## Publishing a release
 
 Push a stable version tag from the commit you want to release. For example, to
@@ -355,7 +378,7 @@ git push origin refs/tags/v1.0.1
 ```
 
 The [workflow](.github/workflows/test.yml) tests Vim and Neovim, builds the
-plugin ZIP with both colour scheme filenames, the Lualine module and the licence, and verifies both the plugin and terminal archives. Only tags matching `vMAJOR.MINOR.PATCH` publish a stable GitHub release.
+plugin ZIP with both colour scheme filenames, the Lualine module, Vim help and the licence, and verifies both the plugin and terminal archives. Only tags matching `vMAJOR.MINOR.PATCH` publish a stable GitHub release.
 Branches, pull requests and other tags produce a preview artifact for seven days.
 
 The release includes generated notes, the plugin ZIP, the terminal ZIP, the standalone Vim file and
