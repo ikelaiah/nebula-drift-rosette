@@ -1,12 +1,13 @@
 # 🌸 Nebula Drift - Rosette — A Vim Colour Scheme
 
-> [!NOTE]
-> **Upgrading to Nebula Drift v2.0.0**
-> Omega and Rosette now share [one plugin](https://github.com/ikelaiah/nebula-drift).
-> Before removing this version, confirm you can access the [v2 release](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.0.0).
+> [!IMPORTANT]
+> **Development has moved to [Nebula Drift](https://github.com/ikelaiah/nebula-drift).**
+> Omega and Rosette now ship together. Use the unified repository for [new releases](https://github.com/ikelaiah/nebula-drift/releases/latest), [issues](https://github.com/ikelaiah/nebula-drift/issues) and pull requests.
+>
 > Replace the individual plugin with `ikelaiah/nebula-drift`. Change `nebula_drift_rosette` to `nebula-drift-rosette` in your colourscheme command, Lualine theme and `ColorScheme` callbacks. Keep underscores in `g:nebula_drift_rosette_*` options.
-> See the [migration guide](https://github.com/ikelaiah/nebula-drift/blob/v2.0.0/MIGRATION.md).
-> To keep using v1, follow the instructions below and pin [v1.5.0](https://github.com/ikelaiah/nebula-drift-rosette/releases/tag/v1.5.0).
+> See the [migration guide](https://github.com/ikelaiah/nebula-drift/blob/main/MIGRATION.md).
+>
+> The instructions below cover the legacy plugin. To stay on v1, pin [v1.5.0](https://github.com/ikelaiah/nebula-drift-rosette/releases/tag/v1.5.0).
 
 [![CI](https://github.com/ikelaiah/nebula-drift-rosette/actions/workflows/test.yml/badge.svg)](https://github.com/ikelaiah/nebula-drift-rosette/actions/workflows/test.yml)
 [![Release](https://img.shields.io/github/v/release/ikelaiah/nebula-drift-rosette)](https://github.com/ikelaiah/nebula-drift-rosette/releases/latest)
