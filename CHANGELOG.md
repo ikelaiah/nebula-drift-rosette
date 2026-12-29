@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v1.3.2
 
 - Added Vim help, the shared engineering baseline and cross-platform, plugin, parser and live language-server checks.
 
