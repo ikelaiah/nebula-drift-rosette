@@ -7,8 +7,31 @@ jobs:
   smoke:
     uses: ./.github/workflows/editors.yml
 
+  visual:
+    if: github.event.deleted != true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install GVim and capture tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq vim-gtk3 xvfb xauth xdotool imagemagick fonts-dejavu-core python3-pil
+      - name: Compare Python and SQL in both variants
+        run: |
+          xvfb-run -a bash scripts/screenshots.sh captures
+          /usr/bin/python3 tests/visual.py captures
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: gvim-screenshots
+          path: captures/*/*.png
+          retention-days: 7
+
   package:
-    needs: smoke
+    needs: [smoke, visual]
     if: github.event.deleted != true
     runs-on: ubuntu-24.04
     outputs:
@@ -18,7 +41,9 @@ jobs:
         with:
           persist-credentials: false
       - name: Check terminal palettes
-        run: python3 tests/terminals.py
+        run: |
+          python3 scripts/generate.py --check
+          python3 tests/terminals.py
       - name: Build and verify plugin
         id: build
         shell: bash

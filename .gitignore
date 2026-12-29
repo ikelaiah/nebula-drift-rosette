@@ -22,3 +22,5 @@ desktop.ini
 .vscode/
 .idea/
 *.local.json
+.nvimlog
+/captures/

@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.3.1
+
+- Improved dark popup contrast and adjusted the xterm-256 fallbacks for orange and violet.
+- Audited editor text in both variants in true colour and xterm-256.
+- Centralised palette definitions and added generation checks for Vim and all terminal profiles.
+- Added a README ecosystem overview and automated GVim screenshot comparisons for Python and SQL.
+
 ## v1.3.0
 
 - Added Git Bash (Mintty) and Windows Terminal profiles in both variants.

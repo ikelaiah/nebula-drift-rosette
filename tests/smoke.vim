@@ -33,9 +33,9 @@ try
             \ ['Symbol', '4356a0', '25']]
     else
       let s:expected = [
-            \ ['Comment', '9986bc', '139'], ['LineNr', '89769f', '103'],
-            \ ['Keyword', 'e05252', '203'], ['TabLine', '89769f', '103'],
-            \ ['TabLineSel', 'f4f0e8', '231'], ['Function', 'a06dc8', '134'],
+            \ ['Comment', '9986bc', '139'], ['LineNr', '907da6', '103'],
+            \ ['Keyword', 'e05252', '203'], ['TabLine', '907da6', '103'],
+            \ ['TabLineSel', 'f4f0e8', '231'], ['Function', 'a06dc8', '135'],
             \ ['Type', '4a9090', '72'], ['Identifier', '8ab4e8', '117'],
             \ ['Symbol', '5b8fd4', '111']]
     endif
@@ -75,6 +75,7 @@ try
 
     " Inspect actual editor attributes, including each language's overrides.
     let s:colours = {}
+    let s:indices = {}
     for s:line in readfile('colors/nebula_drift_rosette.vim')
       let s:group = matchstr(has('nvim') ? trim(s:line) : s:line, "^call s:paint('\\zs\\w\\+")
       if empty(s:group)
@@ -82,6 +83,7 @@ try
       endif
       let s:id = hlID(s:group)
       let s:colours[s:group] = []
+      let s:indices[s:group] = []
       for s:attr in ['fg', 'bg']
         let s:rgb = synIDattr(s:id, s:attr . '#', 'gui')
         let s:index = synIDattr(s:id, s:attr, 'cterm')
@@ -89,10 +91,11 @@ try
           call assert_match('^\d\+$', s:index, s:group)
         endif
         call add(s:colours[s:group], s:rgb)
+        call add(s:indices[s:group], s:index)
       endfor
     endfor
     call assert_true(len(s:colours) > 300)
-    let s:reports[s:mode] = s:colours
+    let s:reports[s:mode] = {"gui": s:colours, "cterm": s:indices}
 
     let s:files = filter(glob('samples/**/*', 0, 1), 'filereadable(v:val)')
     call assert_false(empty(s:files))

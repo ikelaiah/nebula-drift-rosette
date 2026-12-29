@@ -12,7 +12,7 @@ celestial blue emission regions, and solar gold starlight — all at your finger
 
 ---
 
-[Neovim plugin gallery](#plugin-gallery) · [Git Bash and Windows Terminal](#git-bash-and-windows-terminal) · [Alacritty and kitty](#alacritty-and-kitty)
+[Ecosystem](#ecosystem) · [Neovim plugin gallery](#plugin-gallery) · [Git Bash and Windows Terminal](#git-bash-and-windows-terminal) · [Alacritty and kitty](#alacritty-and-kitty)
 
 ## Screenshots
 
@@ -22,6 +22,20 @@ Python and SQL in GVim. Select a preview to see it at full size.
 |---|---|
 | ![Python in Rosette Dark](assets/dark/py.png) | ![Python in Rosette Light](assets/light/py.png) |
 | ![SQL in Rosette Dark](assets/dark/sql.png) | ![SQL in Rosette Light](assets/light/sql.png) |
+
+## Ecosystem
+
+All integrations support dark and light variants.
+
+| Area | Integrations |
+|---|---|
+| [Editors](#installation) | Vim, GVim and Neovim |
+| [File navigation and shortcuts](#plugin-gallery) | Telescope, Neo-tree, nvim-tree and which-key |
+| [Completion and status](#neovim-integrations) | nvim-cmp, blink.cmp and Lualine |
+| Version control | Gitsigns, GitGutter, Signify and built-in diffs |
+| Native highlighting | Tree-sitter, LSP semantic tokens, diagnostics, completion, floats and [language syntax](#language-support) |
+| [Terminal profiles](#alacritty-and-kitty) | Alacritty and kitty |
+| [Git Bash and Windows](#git-bash-and-windows-terminal) | Mintty and Windows Terminal |
 
 ## Dark palette
 
@@ -35,9 +49,9 @@ Python and SQL in GVim. Select a preview to see it at full size.
 | Iris Blue      | `#5B8FD4` | Symbols, some references         |
 | Nebula Teal    | `#4A9090` | Types, structures, Git additions |
 | Violet Flame   | `#A06DC8` | Functions, macros, decorators    |
-| Flame Orange   | `#C86020` | Characters, labels, operators    |
+| Flame Orange   | `#D16A27` | Characters, labels, operators    |
 | Stardust       | `#9986BC` | Comments                         |
-| Dust Violet    | `#89769F` | Line numbers, inactive tabs      |
+| Dust Violet    | `#907DA6` | Line numbers, inactive tabs      |
 | White Hot      | `#F4F0E8` | Selected menu item, cursor       |
 
 ---
@@ -286,7 +300,17 @@ Replace `dark` with `light` to switch variants and reload the terminal configura
 | **Alacritty**<br>![Alacritty in Rosette dark](assets/dark/alacritty.png) | **Alacritty**<br>![Alacritty in Rosette light](assets/light/alacritty.png) |
 | **kitty**<br>![kitty in Rosette dark](assets/dark/kitty.png) | **kitty**<br>![kitty in Rosette light](assets/light/kitty.png) |
 
+## Maintaining the palette
+
+Edit [palette.toml](palette.toml) to change the shared colours. Each editor role has
+an RGB value and a fixed xterm-256 index. ANSI slots can reference roles or specify
+terminal-only colours. With Python 3.11 or later, run `python3 scripts/generate.py`
+to refresh the embedded Vim palettes and all eight terminal profiles. Lualine
+reads the active editor colours. Installed themes need no generator or Python.
+
 ## Testing
+
+Run `python3 scripts/generate.py --check` to detect stale generated files.
 
 Run `python3 tests/terminals.py` with Python 3.11+ to check that all four terminal formats agree and match the editor palette.
 
@@ -298,8 +322,27 @@ nvim --headless -u NONE -i NONE -n -S tests/smoke.vim
 ```
 
 CI checks both variants and live switching. It also exports the active highlight colours in each editor and checks text contrast
-against a 4.5:1 minimum. To run this locally, set `ROSETTE_REPORT` to a temporary
+against a 4.5:1 minimum for true colour and standard xterm-256. The audit covers
+explicit text pairs, inherited editor backgrounds and diagnostic and completion
+text on popup backgrounds. Custom terminal palettes can change the result. To run this locally, set `ROSETTE_REPORT` to a temporary
 JSON file before running either command, then run `python3 tests/contrast.py "$ROSETTE_REPORT"`.
+
+### Visual regression tests
+
+CI captures Python and SQL in both GVim variants on Ubuntu 24.04. It compares
+them with the four screenshots above and uploads captures and any difference
+images as the `gvim-screenshots` artifact. Plugin and terminal gallery images
+are reviewed separately. To reproduce with GVim, Xvfb, xauth, xdotool, ImageMagick,
+DejaVu Sans Mono and Pillow installed, run these commands from the repository root.
+
+```sh
+xvfb-run -a bash scripts/screenshots.sh captures
+python3 tests/visual.py captures
+```
+
+A size change or more than 32 pixels differing by over 12 levels in any RGB
+channel fails the comparison. Review intentional changes before copying the
+affected captures into `assets/dark/` or `assets/light/`.
 
 ## Publishing a release
 

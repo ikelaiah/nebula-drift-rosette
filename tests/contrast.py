@@ -1,4 +1,4 @@
-"""Check the active editor's true-colour highlights against their backgrounds."""
+"""Check the active editor's RGB and xterm-256 highlights against their backgrounds."""
 import json
 import sys
 from pathlib import Path
@@ -15,18 +15,33 @@ def contrast(fg, bg):
     return (hi + .05) / (lo + .05)
 
 
-reports = json.loads(Path(sys.argv[1]).read_text())
-assert set(reports) == {"dark", "light"}
-for mode, groups in reports.items():
-    print(mode)
-    background = groups["Normal"][1]
+def xterm(value):
+    if not value:
+        return ""
+    index = int(value)
+    if not 16 <= index <= 255:
+        raise ValueError(f"Expected a fixed xterm-256 slot, got {index}")
+    if index >= 232:
+        return "#" + f"{8 + (index - 232) * 10:02x}" * 3
+    cube = (0, 95, 135, 175, 215, 255)
+    n = index - 16
+    return "#" + "".join(f"{cube[i]:02x}" for i in (n // 36, n // 6 % 6, n % 6))
+
+
+def audit(groups):
     errors = []
+    ratios = []
     for group, (fg, bg) in groups.items():
-        if not fg.startswith("#") or group == "VertSplit":
+        if not fg or group == "VertSplit":
             continue  # Background-only groups and decorative separators.
-        ratio = contrast(fg, bg if bg.startswith("#") else background)
-        if ratio < 4.5:
-            errors.append(f"{group}: {ratio:.2f}:1")
+        surfaces = {"default": bg or groups["Normal"][1]}
+        if not bg and group.startswith(("Diagnostic", "Rosette")):
+            surfaces["popup"] = groups["Pmenu"][1]
+        for surface, colour in surfaces.items():
+            ratio = contrast(fg, colour)
+            ratios.append(ratio)
+            if ratio < 4.5:
+                errors.append(f"{group} on {surface}: {ratio:.2f}:1")
     for base, names in {
         "Identifier": "phpVariable goVar shVariable ps1Variable scssVariable rustMacroVariable",
         "Operator": "sqlOperator cppOperator pythonOperator javaOperator phpOperator",
@@ -39,4 +54,15 @@ for mode, groups in reports.items():
                 errors.append(f"{name} should match {base}")
     if errors:
         sys.exit("\n".join(errors))
-    print(f"Checked {len(groups)} highlight groups")
+    print(f"{len(ratios)} text pairs, minimum {min(ratios):.2f}:1")
+
+
+reports = json.loads(Path(sys.argv[1]).read_text())
+assert set(reports) == {"dark", "light"}
+for mode, report in reports.items():
+    for backend in ("gui", "cterm"):
+        groups = report[backend]
+        if backend == "cterm":
+            groups = {key: [xterm(v) for v in values] for key, values in groups.items()}
+        print(mode, backend, end=" ")
+        audit(groups)
